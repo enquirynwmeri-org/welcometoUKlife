@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,16 +6,58 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  TextInput,
+  Modal,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../src/context/AuthContext';
 import { checklistItems } from '../../src/data/ukGuideData';
+
+type Region = 'england' | 'scotland' | 'wales' | 'ni';
+
+interface UserProfile {
+  region: Region;
+  visaExpiryDate?: string;
+  visaType?: string;
+  arrivalDate?: string;
+  hasChildren?: boolean;
+}
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { user, logout } = useAuth();
+  const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england' });
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editField, setEditField] = useState<string>('');
+  const [editValue, setEditValue] = useState<string>('');
+
+  useEffect(() => {
+    loadUserProfile();
+  }, []);
+
+  const loadUserProfile = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('user_profile');
+      if (stored) {
+        setUserProfile(JSON.parse(stored));
+      }
+    } catch (error) {
+      console.error('Error loading profile:', error);
+    }
+  };
+
+  const saveUserProfile = async (profile: UserProfile) => {
+    try {
+      await AsyncStorage.setItem('user_profile', JSON.stringify(profile));
+      setUserProfile(profile);
+    } catch (error) {
+      console.error('Error saving profile:', error);
+    }
+  };
 
   const handleLogout = () => {
     Alert.alert(
@@ -41,9 +83,64 @@ export default function ProfileScreen() {
     return Math.round((completed / checklistItems.length) * 100);
   };
 
-  const getFavoritesCount = () => {
-    return user?.favorites?.length || 0;
+  const getVisaCountdown = () => {
+    if (!userProfile.visaExpiryDate) return null;
+    const expiry = new Date(userProfile.visaExpiryDate);
+    const today = new Date();
+    const diffTime = expiry.getTime() - today.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
   };
+
+  const getDaysInUK = () => {
+    if (!userProfile.arrivalDate) return null;
+    const arrival = new Date(userProfile.arrivalDate);
+    const today = new Date();
+    const diffTime = today.getTime() - arrival.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  };
+
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return 'Not set';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+
+  const openEditModal = (field: string, currentValue: string) => {
+    setEditField(field);
+    setEditValue(currentValue || '');
+    setShowEditModal(true);
+  };
+
+  const saveEdit = () => {
+    const updatedProfile = { ...userProfile };
+    
+    if (editField === 'visaExpiryDate' || editField === 'arrivalDate') {
+      // Validate date format (YYYY-MM-DD)
+      const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+      if (editValue && !dateRegex.test(editValue)) {
+        Alert.alert('Invalid Date', 'Please enter date in YYYY-MM-DD format');
+        return;
+      }
+      (updatedProfile as any)[editField] = editValue || undefined;
+    } else if (editField === 'visaType') {
+      updatedProfile.visaType = editValue || undefined;
+    }
+    
+    saveUserProfile(updatedProfile);
+    setShowEditModal(false);
+  };
+
+  const regionInfo: Record<Region, { name: string; flag: string }> = {
+    england: { name: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿' },
+    scotland: { name: 'Scotland', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿' },
+    wales: { name: 'Wales', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿' },
+    ni: { name: 'Northern Ireland', flag: '🇬🇧' },
+  };
+
+  const visaCountdown = getVisaCountdown();
+  const daysInUK = getDaysInUK();
 
   if (!user) {
     return (
@@ -52,29 +149,115 @@ export default function ProfileScreen() {
           <Text style={styles.title}>Profile</Text>
         </View>
 
-        <View style={styles.guestContainer}>
-          <View style={styles.guestIconContainer}>
-            <Ionicons name="person-outline" size={64} color="#64748B" />
+        <ScrollView style={styles.scrollView}>
+          <View style={styles.guestContainer}>
+            <View style={styles.guestIconContainer}>
+              <Ionicons name="person-outline" size={64} color="#64748B" />
+            </View>
+            <Text style={styles.guestTitle}>Welcome, Guest!</Text>
+            <Text style={styles.guestSubtitle}>
+              Sign in to save your progress, track your visa, and personalize your experience
+            </Text>
+
+            <TouchableOpacity
+              style={styles.signInButton}
+              onPress={() => router.push('/(auth)/login')}
+            >
+              <Text style={styles.signInButtonText}>Sign In</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.createAccountButton}
+              onPress={() => router.push('/(auth)/register')}
+            >
+              <Text style={styles.createAccountButtonText}>Create Account</Text>
+            </TouchableOpacity>
           </View>
-          <Text style={styles.guestTitle}>Welcome, Guest!</Text>
-          <Text style={styles.guestSubtitle}>
-            Sign in to save your progress, favorites, and personalize your experience
-          </Text>
 
-          <TouchableOpacity
-            style={styles.signInButton}
-            onPress={() => router.push('/(auth)/login')}
-          >
-            <Text style={styles.signInButtonText}>Sign In</Text>
-          </TouchableOpacity>
+          {/* Still allow profile settings for guests */}
+          <View style={styles.settingsSection}>
+            <Text style={styles.sectionTitle}>Your Settings</Text>
+            <TouchableOpacity
+              style={styles.settingItem}
+              onPress={() => openEditModal('visaExpiryDate', userProfile.visaExpiryDate || '')}
+            >
+              <View style={styles.settingIcon}>
+                <Ionicons name="document-text" size={20} color="#3B82F6" />
+              </View>
+              <View style={styles.settingContent}>
+                <Text style={styles.settingLabel}>Visa Expiry Date</Text>
+                <Text style={styles.settingValue}>{formatDate(userProfile.visaExpiryDate)}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.createAccountButton}
-            onPress={() => router.push('/(auth)/register')}
-          >
-            <Text style={styles.createAccountButtonText}>Create Account</Text>
-          </TouchableOpacity>
-        </View>
+            <TouchableOpacity
+              style={styles.settingItem}
+              onPress={() => openEditModal('arrivalDate', userProfile.arrivalDate || '')}
+            >
+              <View style={styles.settingIcon}>
+                <Ionicons name="airplane" size={20} color="#10B981" />
+              </View>
+              <View style={styles.settingContent}>
+                <Text style={styles.settingLabel}>Arrival Date in UK</Text>
+                <Text style={styles.settingValue}>{formatDate(userProfile.arrivalDate)}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.settingItem}
+              onPress={() => openEditModal('visaType', userProfile.visaType || '')}
+            >
+              <View style={styles.settingIcon}>
+                <Ionicons name="card" size={20} color="#8B5CF6" />
+              </View>
+              <View style={styles.settingContent}>
+                <Text style={styles.settingLabel}>Visa Type</Text>
+                <Text style={styles.settingValue}>{userProfile.visaType || 'Not set'}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+
+        {/* Edit Modal */}
+        <Modal visible={showEditModal} animationType="slide" transparent>
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContent}>
+              <Text style={styles.modalTitle}>
+                {editField === 'visaExpiryDate' && 'Visa Expiry Date'}
+                {editField === 'arrivalDate' && 'Arrival Date'}
+                {editField === 'visaType' && 'Visa Type'}
+              </Text>
+              <Text style={styles.modalSubtitle}>
+                {editField.includes('Date') ? 'Enter date in YYYY-MM-DD format' : 'Enter your visa type'}
+              </Text>
+              <TextInput
+                style={styles.modalInput}
+                value={editValue}
+                onChangeText={setEditValue}
+                placeholder={editField.includes('Date') ? '2025-12-31' : 'e.g., Skilled Worker'}
+                placeholderTextColor="#64748B"
+                autoFocus
+              />
+              <View style={styles.modalButtons}>
+                <TouchableOpacity
+                  style={styles.modalCancelButton}
+                  onPress={() => setShowEditModal(false)}
+                >
+                  <Text style={styles.modalCancelText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.modalSaveButton}
+                  onPress={saveEdit}
+                >
+                  <Text style={styles.modalSaveText}>Save</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
       </SafeAreaView>
     );
   }
@@ -90,19 +273,11 @@ export default function ProfileScreen() {
         {/* User Info Card */}
         <View style={styles.userCard}>
           <View style={styles.avatarContainer}>
-            {user.picture ? (
-              <View style={styles.avatar}>
-                <Text style={styles.avatarText}>
-                  {user.name.charAt(0).toUpperCase()}
-                </Text>
-              </View>
-            ) : (
-              <View style={styles.avatar}>
-                <Text style={styles.avatarText}>
-                  {user.name.charAt(0).toUpperCase()}
-                </Text>
-              </View>
-            )}
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>
+                {user.name.charAt(0).toUpperCase()}
+              </Text>
+            </View>
           </View>
           <Text style={styles.userName}>{user.name}</Text>
           <Text style={styles.userEmail}>{user.email}</Text>
@@ -118,14 +293,71 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* Stats */}
+        {/* Tracking Stats */}
+        <View style={styles.trackingSection}>
+          <Text style={styles.sectionTitle}>Your Journey</Text>
+          
+          {visaCountdown !== null ? (
+            <View style={[
+              styles.trackingCard,
+              visaCountdown < 90 ? styles.trackingCardWarning : styles.trackingCardNormal
+            ]}>
+              <View style={styles.trackingIcon}>
+                <Ionicons
+                  name="document-text"
+                  size={24}
+                  color={visaCountdown < 90 ? '#EF4444' : '#3B82F6'}
+                />
+              </View>
+              <View style={styles.trackingContent}>
+                <Text style={styles.trackingValue}>{visaCountdown} days</Text>
+                <Text style={styles.trackingLabel}>until visa expires</Text>
+              </View>
+              {visaCountdown < 90 && (
+                <View style={styles.warningBadge}>
+                  <Text style={styles.warningText}>Renew Soon!</Text>
+                </View>
+              )}
+            </View>
+          ) : (
+            <TouchableOpacity
+              style={styles.addTrackingCard}
+              onPress={() => openEditModal('visaExpiryDate', '')}
+            >
+              <Ionicons name="add-circle" size={24} color="#3B82F6" />
+              <Text style={styles.addTrackingText}>Add visa expiry date</Text>
+            </TouchableOpacity>
+          )}
+
+          {daysInUK !== null ? (
+            <View style={[styles.trackingCard, styles.trackingCardNormal]}>
+              <View style={styles.trackingIcon}>
+                <Ionicons name="calendar" size={24} color="#10B981" />
+              </View>
+              <View style={styles.trackingContent}>
+                <Text style={styles.trackingValue}>{daysInUK} days</Text>
+                <Text style={styles.trackingLabel}>in the UK</Text>
+              </View>
+            </View>
+          ) : (
+            <TouchableOpacity
+              style={styles.addTrackingCard}
+              onPress={() => openEditModal('arrivalDate', '')}
+            >
+              <Ionicons name="add-circle" size={24} color="#10B981" />
+              <Text style={styles.addTrackingText}>Add arrival date</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        {/* Progress Stats */}
         <View style={styles.statsContainer}>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{getProgress()}%</Text>
             <Text style={styles.statLabel}>Progress</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statValue}>{getFavoritesCount()}</Text>
+            <Text style={styles.statValue}>{user.favorites?.length || 0}</Text>
             <Text style={styles.statLabel}>Favorites</Text>
           </View>
           <View style={styles.statCard}>
@@ -136,57 +368,68 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* Menu Items */}
-        <View style={styles.menuSection}>
-          <Text style={styles.menuSectionTitle}>Quick Actions</Text>
+        {/* Settings */}
+        <View style={styles.settingsSection}>
+          <Text style={styles.sectionTitle}>Settings</Text>
 
           <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => router.push('/(tabs)/checklist')}
+            style={styles.settingItem}
+            onPress={() => openEditModal('visaExpiryDate', userProfile.visaExpiryDate || '')}
           >
-            <View style={[styles.menuIcon, { backgroundColor: 'rgba(16, 185, 129, 0.2)' }]}>
-              <Ionicons name="checkbox" size={20} color="#10B981" />
+            <View style={styles.settingIcon}>
+              <Ionicons name="document-text" size={20} color="#3B82F6" />
             </View>
-            <View style={styles.menuContent}>
-              <Text style={styles.menuTitle}>Settlement Checklist</Text>
-              <Text style={styles.menuSubtitle}>Track your progress</Text>
+            <View style={styles.settingContent}>
+              <Text style={styles.settingLabel}>Visa Expiry Date</Text>
+              <Text style={styles.settingValue}>{formatDate(userProfile.visaExpiryDate)}</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color="#64748B" />
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => router.push('/(tabs)/guide')}
+            style={styles.settingItem}
+            onPress={() => openEditModal('arrivalDate', userProfile.arrivalDate || '')}
           >
-            <View style={[styles.menuIcon, { backgroundColor: 'rgba(59, 130, 246, 0.2)' }]}>
-              <Ionicons name="book" size={20} color="#3B82F6" />
+            <View style={styles.settingIcon}>
+              <Ionicons name="airplane" size={20} color="#10B981" />
             </View>
-            <View style={styles.menuContent}>
-              <Text style={styles.menuTitle}>UK Guide</Text>
-              <Text style={styles.menuSubtitle}>Browse all categories</Text>
+            <View style={styles.settingContent}>
+              <Text style={styles.settingLabel}>Arrival Date in UK</Text>
+              <Text style={styles.settingValue}>{formatDate(userProfile.arrivalDate)}</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color="#64748B" />
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => router.push('/(tabs)/tools')}
+            style={styles.settingItem}
+            onPress={() => openEditModal('visaType', userProfile.visaType || '')}
           >
-            <View style={[styles.menuIcon, { backgroundColor: 'rgba(245, 158, 11, 0.2)' }]}>
-              <Ionicons name="construct" size={20} color="#F59E0B" />
+            <View style={styles.settingIcon}>
+              <Ionicons name="card" size={20} color="#8B5CF6" />
             </View>
-            <View style={styles.menuContent}>
-              <Text style={styles.menuTitle}>Tools</Text>
-              <Text style={styles.menuSubtitle}>Currency, Weather, Phrases</Text>
+            <View style={styles.settingContent}>
+              <Text style={styles.settingLabel}>Visa Type</Text>
+              <Text style={styles.settingValue}>{userProfile.visaType || 'Not set'}</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color="#64748B" />
           </TouchableOpacity>
+
+          <View style={styles.settingItem}>
+            <View style={styles.settingIcon}>
+              <Ionicons name="flag" size={20} color="#F59E0B" />
+            </View>
+            <View style={styles.settingContent}>
+              <Text style={styles.settingLabel}>Region</Text>
+              <Text style={styles.settingValue}>
+                {regionInfo[userProfile.region].flag} {regionInfo[userProfile.region].name}
+              </Text>
+            </View>
+          </View>
         </View>
 
         {/* About Section */}
-        <View style={styles.menuSection}>
-          <Text style={styles.menuSectionTitle}>About</Text>
-
+        <View style={styles.aboutSection}>
+          <Text style={styles.sectionTitle}>About</Text>
           <View style={styles.aboutCard}>
             <View style={styles.aboutHeader}>
               <Ionicons name="earth" size={32} color="#3B82F6" />
@@ -194,9 +437,8 @@ export default function ProfileScreen() {
             </View>
             <Text style={styles.aboutText}>
               Your comprehensive companion for starting a new life in the United Kingdom.
-              From visa information to healthcare, housing, and more.
             </Text>
-            <Text style={styles.versionText}>Version 1.0.0</Text>
+            <Text style={styles.versionText}>Version 1.0.0 • Last updated: Jan 2025</Text>
           </View>
         </View>
 
@@ -208,6 +450,44 @@ export default function ProfileScreen() {
 
         <View style={styles.bottomPadding} />
       </ScrollView>
+
+      {/* Edit Modal */}
+      <Modal visible={showEditModal} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>
+              {editField === 'visaExpiryDate' && 'Visa Expiry Date'}
+              {editField === 'arrivalDate' && 'Arrival Date'}
+              {editField === 'visaType' && 'Visa Type'}
+            </Text>
+            <Text style={styles.modalSubtitle}>
+              {editField.includes('Date') ? 'Enter date in YYYY-MM-DD format' : 'Enter your visa type'}
+            </Text>
+            <TextInput
+              style={styles.modalInput}
+              value={editValue}
+              onChangeText={setEditValue}
+              placeholder={editField.includes('Date') ? '2025-12-31' : 'e.g., Skilled Worker'}
+              placeholderTextColor="#64748B"
+              autoFocus
+            />
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={styles.modalCancelButton}
+                onPress={() => setShowEditModal(false)}
+              >
+                <Text style={styles.modalCancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalSaveButton}
+                onPress={saveEdit}
+              >
+                <Text style={styles.modalSaveText}>Save</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -231,10 +511,9 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   guestContainer: {
-    flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
     paddingHorizontal: 40,
+    paddingVertical: 40,
   },
   guestIconContainer: {
     width: 120,
@@ -334,6 +613,81 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#94A3B8',
   },
+  trackingSection: {
+    paddingHorizontal: 20,
+    marginBottom: 20,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#94A3B8',
+    marginBottom: 12,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  trackingCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 10,
+    gap: 14,
+  },
+  trackingCardNormal: {
+    backgroundColor: 'rgba(59, 130, 246, 0.15)',
+  },
+  trackingCardWarning: {
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(239, 68, 68, 0.3)',
+  },
+  trackingIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  trackingContent: {
+    flex: 1,
+  },
+  trackingValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  trackingLabel: {
+    fontSize: 13,
+    color: '#94A3B8',
+  },
+  warningBadge: {
+    backgroundColor: '#EF4444',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  warningText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  addTrackingCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 10,
+    gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderStyle: 'dashed',
+  },
+  addTrackingText: {
+    fontSize: 15,
+    color: '#94A3B8',
+  },
   statsContainer: {
     flexDirection: 'row',
     paddingHorizontal: 20,
@@ -357,19 +711,11 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     marginTop: 4,
   },
-  menuSection: {
+  settingsSection: {
     paddingHorizontal: 20,
     marginBottom: 24,
   },
-  menuSectionTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#64748B',
-    marginBottom: 12,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  menuItem: {
+  settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -377,26 +723,31 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 8,
   },
-  menuIcon: {
+  settingIcon: {
     width: 40,
     height: 40,
     borderRadius: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  menuContent: {
+  settingContent: {
     flex: 1,
     marginLeft: 12,
   },
-  menuTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
-  },
-  menuSubtitle: {
-    fontSize: 12,
+  settingLabel: {
+    fontSize: 14,
     color: '#94A3B8',
+  },
+  settingValue: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#FFFFFF',
     marginTop: 2,
+  },
+  aboutSection: {
+    paddingHorizontal: 20,
+    marginBottom: 24,
   },
   aboutCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -441,5 +792,64 @@ const styles = StyleSheet.create({
   },
   bottomPadding: {
     height: 20,
+  },
+  // Modal styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    justifyContent: 'flex-end',
+  },
+  modalContent: {
+    backgroundColor: '#1a2744',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  modalSubtitle: {
+    fontSize: 14,
+    color: '#94A3B8',
+    marginBottom: 20,
+  },
+  modalInput: {
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 12,
+    padding: 16,
+    fontSize: 16,
+    color: '#FFFFFF',
+    marginBottom: 20,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  modalCancelButton: {
+    flex: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  modalCancelText: {
+    color: '#94A3B8',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  modalSaveButton: {
+    flex: 1,
+    backgroundColor: '#3B82F6',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  modalSaveText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
