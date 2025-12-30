@@ -906,6 +906,99 @@ export default function ProfileScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Address Modal */}
+      <Modal visible={showAddressModal} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { maxHeight: '80%' }]}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <Text style={styles.modalTitle}>
+                {editingAddress ? 'Edit Address' : 'Add New Address'}
+              </Text>
+              
+              {/* Label Selector */}
+              <Text style={styles.inputLabel}>Location Type</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.labelScroll}>
+                {addressLabels.map((label) => (
+                  <TouchableOpacity
+                    key={label}
+                    style={[
+                      styles.labelChip,
+                      addressForm.label === label && styles.labelChipActive,
+                    ]}
+                    onPress={() => setAddressForm({ ...addressForm, label })}
+                  >
+                    <Ionicons 
+                      name={getAddressIcon(label) as any} 
+                      size={16} 
+                      color={addressForm.label === label ? '#FFFFFF' : '#94A3B8'} 
+                    />
+                    <Text style={[
+                      styles.labelChipText,
+                      addressForm.label === label && styles.labelChipTextActive,
+                    ]}>
+                      {label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+              
+              {/* Address Fields */}
+              <Text style={styles.inputLabel}>Address Line 1 *</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={addressForm.addressLine1}
+                onChangeText={(text) => setAddressForm({ ...addressForm, addressLine1: text })}
+                placeholder="123 High Street"
+                placeholderTextColor="#64748B"
+              />
+              
+              <Text style={styles.inputLabel}>Address Line 2</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={addressForm.addressLine2}
+                onChangeText={(text) => setAddressForm({ ...addressForm, addressLine2: text })}
+                placeholder="Flat 4, Building Name (optional)"
+                placeholderTextColor="#64748B"
+              />
+              
+              <Text style={styles.inputLabel}>Town/City *</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={addressForm.town}
+                onChangeText={(text) => setAddressForm({ ...addressForm, town: text })}
+                placeholder="London"
+                placeholderTextColor="#64748B"
+              />
+              
+              <Text style={styles.inputLabel}>Postcode *</Text>
+              <TextInput
+                style={styles.modalInput}
+                value={addressForm.postcode}
+                onChangeText={(text) => setAddressForm({ ...addressForm, postcode: text.toUpperCase() })}
+                placeholder="SW1A 1AA"
+                placeholderTextColor="#64748B"
+                autoCapitalize="characters"
+              />
+            </ScrollView>
+            
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={styles.modalCancelButton}
+                onPress={() => setShowAddressModal(false)}
+              >
+                <Text style={styles.modalCancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalSaveButton}
+                onPress={saveAddress}
+              >
+                <Text style={styles.modalSaveText}>Save Address</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
