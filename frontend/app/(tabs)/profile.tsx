@@ -346,54 +346,66 @@ export default function ProfileScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* My Location Section */}
+          {/* My Addresses Section */}
           <View style={styles.settingsSection}>
-            <Text style={styles.sectionTitle}>My Location</Text>
-            <Text style={styles.sectionSubtitle}>Add your postcode to get local area information</Text>
+            <View style={styles.addressHeader}>
+              <View>
+                <Text style={styles.sectionTitle}>My Addresses</Text>
+                <Text style={styles.sectionSubtitle}>Save important locations with Google Maps</Text>
+              </View>
+              <TouchableOpacity style={styles.addAddressBtn} onPress={openAddAddress}>
+                <Ionicons name="add" size={20} color="#FFFFFF" />
+              </TouchableOpacity>
+            </View>
             
-            <TouchableOpacity
-              style={styles.settingItem}
-              onPress={() => openEditModal('postcode', userProfile.postcode || '')}
-            >
-              <View style={[styles.settingIcon, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
-                <Ionicons name="location" size={20} color="#EF4444" />
-              </View>
-              <View style={styles.settingContent}>
-                <Text style={styles.settingLabel}>Postcode</Text>
-                <Text style={styles.settingValue}>{userProfile.postcode || 'Not set'}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#64748B" />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.settingItem}
-              onPress={() => openEditModal('town', userProfile.town || '')}
-            >
-              <View style={[styles.settingIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
-                <Ionicons name="business" size={20} color="#10B981" />
-              </View>
-              <View style={styles.settingContent}>
-                <Text style={styles.settingLabel}>Town/City</Text>
-                <Text style={styles.settingValue}>{userProfile.town || 'Not set'}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#64748B" />
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.settingItem}
-              onPress={() => openEditModal('addressLine1', userProfile.addressLine1 || '')}
-            >
-              <View style={[styles.settingIcon, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
-                <Ionicons name="home" size={20} color="#3B82F6" />
-              </View>
-              <View style={styles.settingContent}>
-                <Text style={styles.settingLabel}>Address (Optional)</Text>
-                <Text style={styles.settingValue} numberOfLines={1}>
-                  {userProfile.addressLine1 || 'Not set'}
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#64748B" />
-            </TouchableOpacity>
+            {(!userProfile.addresses || userProfile.addresses.length === 0) ? (
+              <TouchableOpacity style={styles.emptyAddressCard} onPress={openAddAddress}>
+                <Ionicons name="location-outline" size={32} color="#64748B" />
+                <Text style={styles.emptyAddressText}>Add your first address</Text>
+                <Text style={styles.emptyAddressSubtext}>Home, Work, University, GP, etc.</Text>
+              </TouchableOpacity>
+            ) : (
+              userProfile.addresses.map((address) => (
+                <View key={address.id} style={styles.addressCard}>
+                  <View style={styles.addressCardHeader}>
+                    <View style={[styles.addressIcon, { backgroundColor: `${getAddressColor(address.label)}20` }]}>
+                      <Ionicons name={getAddressIcon(address.label) as any} size={20} color={getAddressColor(address.label)} />
+                    </View>
+                    <View style={styles.addressInfo}>
+                      <Text style={styles.addressLabel}>{address.label}</Text>
+                      <Text style={styles.addressText} numberOfLines={1}>{address.addressLine1}</Text>
+                      {address.addressLine2 && (
+                        <Text style={styles.addressText} numberOfLines={1}>{address.addressLine2}</Text>
+                      )}
+                      <Text style={styles.addressText}>{address.town}, {address.postcode}</Text>
+                    </View>
+                  </View>
+                  <View style={styles.addressActions}>
+                    <TouchableOpacity 
+                      style={styles.addressActionBtn}
+                      onPress={() => Linking.openURL(getGoogleMapsUrl(address))}
+                    >
+                      <Ionicons name="map" size={18} color="#3B82F6" />
+                      <Text style={styles.addressActionText}>Maps</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      style={styles.addressActionBtn}
+                      onPress={() => openEditAddress(address)}
+                    >
+                      <Ionicons name="pencil" size={18} color="#F59E0B" />
+                      <Text style={[styles.addressActionText, { color: '#F59E0B' }]}>Edit</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      style={styles.addressActionBtn}
+                      onPress={() => deleteAddress(address.id)}
+                    >
+                      <Ionicons name="trash" size={18} color="#EF4444" />
+                      <Text style={[styles.addressActionText, { color: '#EF4444' }]}>Delete</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              ))
+            )}
 
             {/* Postcode format help */}
             <View style={styles.postcodeHelp}>
@@ -404,6 +416,99 @@ export default function ProfileScreen() {
             </View>
           </View>
         </ScrollView>
+
+        {/* Address Modal */}
+        <Modal visible={showAddressModal} animationType="slide" transparent>
+          <View style={styles.modalOverlay}>
+            <View style={[styles.modalContent, { maxHeight: '80%' }]}>
+              <ScrollView showsVerticalScrollIndicator={false}>
+                <Text style={styles.modalTitle}>
+                  {editingAddress ? 'Edit Address' : 'Add New Address'}
+                </Text>
+                
+                {/* Label Selector */}
+                <Text style={styles.inputLabel}>Location Type</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.labelScroll}>
+                  {addressLabels.map((label) => (
+                    <TouchableOpacity
+                      key={label}
+                      style={[
+                        styles.labelChip,
+                        addressForm.label === label && styles.labelChipActive,
+                      ]}
+                      onPress={() => setAddressForm({ ...addressForm, label })}
+                    >
+                      <Ionicons 
+                        name={getAddressIcon(label) as any} 
+                        size={16} 
+                        color={addressForm.label === label ? '#FFFFFF' : '#94A3B8'} 
+                      />
+                      <Text style={[
+                        styles.labelChipText,
+                        addressForm.label === label && styles.labelChipTextActive,
+                      ]}>
+                        {label}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+                
+                {/* Address Fields */}
+                <Text style={styles.inputLabel}>Address Line 1 *</Text>
+                <TextInput
+                  style={styles.modalInput}
+                  value={addressForm.addressLine1}
+                  onChangeText={(text) => setAddressForm({ ...addressForm, addressLine1: text })}
+                  placeholder="123 High Street"
+                  placeholderTextColor="#64748B"
+                />
+                
+                <Text style={styles.inputLabel}>Address Line 2</Text>
+                <TextInput
+                  style={styles.modalInput}
+                  value={addressForm.addressLine2}
+                  onChangeText={(text) => setAddressForm({ ...addressForm, addressLine2: text })}
+                  placeholder="Flat 4, Building Name (optional)"
+                  placeholderTextColor="#64748B"
+                />
+                
+                <Text style={styles.inputLabel}>Town/City *</Text>
+                <TextInput
+                  style={styles.modalInput}
+                  value={addressForm.town}
+                  onChangeText={(text) => setAddressForm({ ...addressForm, town: text })}
+                  placeholder="London"
+                  placeholderTextColor="#64748B"
+                />
+                
+                <Text style={styles.inputLabel}>Postcode *</Text>
+                <TextInput
+                  style={styles.modalInput}
+                  value={addressForm.postcode}
+                  onChangeText={(text) => setAddressForm({ ...addressForm, postcode: text.toUpperCase() })}
+                  placeholder="SW1A 1AA"
+                  placeholderTextColor="#64748B"
+                  autoCapitalize="characters"
+                />
+              </ScrollView>
+              
+              <View style={styles.modalButtons}>
+                <TouchableOpacity
+                  style={styles.modalCancelButton}
+                  onPress={() => setShowAddressModal(false)}
+                >
+                  <Text style={styles.modalCancelText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.modalSaveButton}
+                  onPress={saveAddress}
+                >
+                  <Text style={styles.modalSaveText}>Save Address</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
 
         {/* Edit Modal */}
         <Modal visible={showEditModal} animationType="slide" transparent>
