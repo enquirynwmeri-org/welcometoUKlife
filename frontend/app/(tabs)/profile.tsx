@@ -730,6 +730,76 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        {/* My Addresses Section */}
+        <View style={styles.settingsSection}>
+          <View style={styles.addressHeader}>
+            <View>
+              <Text style={styles.sectionTitle}>My Addresses</Text>
+              <Text style={styles.sectionSubtitle}>Save important locations with Google Maps</Text>
+            </View>
+            <TouchableOpacity style={styles.addAddressBtn} onPress={openAddAddress}>
+              <Ionicons name="add" size={20} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+          
+          {(!userProfile.addresses || userProfile.addresses.length === 0) ? (
+            <TouchableOpacity style={styles.emptyAddressCard} onPress={openAddAddress}>
+              <Ionicons name="location-outline" size={32} color="#64748B" />
+              <Text style={styles.emptyAddressText}>Add your first address</Text>
+              <Text style={styles.emptyAddressSubtext}>Home, Work, University, GP, etc.</Text>
+            </TouchableOpacity>
+          ) : (
+            userProfile.addresses.map((address) => (
+              <View key={address.id} style={styles.addressCard}>
+                <View style={styles.addressCardHeader}>
+                  <View style={[styles.addressIcon, { backgroundColor: `${getAddressColor(address.label)}20` }]}>
+                    <Ionicons name={getAddressIcon(address.label) as any} size={20} color={getAddressColor(address.label)} />
+                  </View>
+                  <View style={styles.addressInfo}>
+                    <Text style={styles.addressLabel}>{address.label}</Text>
+                    <Text style={styles.addressText} numberOfLines={1}>{address.addressLine1}</Text>
+                    {address.addressLine2 && (
+                      <Text style={styles.addressText} numberOfLines={1}>{address.addressLine2}</Text>
+                    )}
+                    <Text style={styles.addressText}>{address.town}, {address.postcode}</Text>
+                  </View>
+                </View>
+                <View style={styles.addressActions}>
+                  <TouchableOpacity 
+                    style={styles.addressActionBtn}
+                    onPress={() => Linking.openURL(getGoogleMapsUrl(address))}
+                  >
+                    <Ionicons name="map" size={18} color="#3B82F6" />
+                    <Text style={styles.addressActionText}>Maps</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity 
+                    style={styles.addressActionBtn}
+                    onPress={() => openEditAddress(address)}
+                  >
+                    <Ionicons name="pencil" size={18} color="#F59E0B" />
+                    <Text style={[styles.addressActionText, { color: '#F59E0B' }]}>Edit</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity 
+                    style={styles.addressActionBtn}
+                    onPress={() => deleteAddress(address.id)}
+                  >
+                    <Ionicons name="trash" size={18} color="#EF4444" />
+                    <Text style={[styles.addressActionText, { color: '#EF4444' }]}>Delete</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ))
+          )}
+
+          {/* Postcode format help */}
+          <View style={styles.postcodeHelp}>
+            <Ionicons name="information-circle" size={16} color="#64748B" />
+            <Text style={styles.postcodeHelpText}>
+              UK postcode format: AA1 1AA or A1 1AA (e.g., SW1A 1AA, M1 1AA)
+            </Text>
+          </View>
+        </View>
+
         {/* Document Backup Section */}
         <View style={styles.backupSection}>
           <Text style={styles.sectionTitle}>Document Backup</Text>
