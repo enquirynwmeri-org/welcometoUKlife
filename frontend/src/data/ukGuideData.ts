@@ -2125,7 +2125,7 @@ export const guideItems: GuideItem[] = [
       'RESTAURANTS: Many restaurants are fully halal or offer halal options. Look for halal certificates.',
       'TAKEAWAYS: Most chicken shops (especially in cities) serve halal chicken. Always ask to confirm.',
       'APPS: Use Halal Food apps (HalalTrip, Zabihah, Muslim Pro) to find certified halal restaurants.',
-      'FAST FOOD: Subway offers halal in selected branches. Nandos varies by location. KFC/McDonalds generally NOT halal in UK.',
+      'FAST FOOD: Some KFC branches are halal (check their website for halal locations). Subway offers halal in selected branches. Nandos varies by location. McDonald\'s is NOT halal in UK - none of their restaurants serve halal meat.',
       'CERTIFICATION: Look for HFA (Halal Food Authority) or HMC (Halal Monitoring Committee) certificates.',
     ],
     tips: [
