@@ -1022,4 +1022,25 @@ const styles = StyleSheet.create({
     marginTop: 10,
     lineHeight: 18,
   },
+  sectionSubtitle: {
+    fontSize: 13,
+    color: '#64748B',
+    marginBottom: 12,
+    marginTop: -8,
+  },
+  postcodeHelp: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(100, 116, 139, 0.1)',
+    borderRadius: 8,
+    padding: 10,
+    gap: 8,
+    marginTop: 4,
+  },
+  postcodeHelpText: {
+    flex: 1,
+    fontSize: 12,
+    color: '#64748B',
+    lineHeight: 16,
+  },
 });
