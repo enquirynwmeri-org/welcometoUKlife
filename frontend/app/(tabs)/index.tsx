@@ -192,7 +192,11 @@ function getCategoryIcon(id: string): any {
     healthcare: 'medical',
     banking: 'card',
     work: 'briefcase',
+    education: 'school',
+    family: 'people',
     transport: 'bus',
+    daily: 'cart',
+    community: 'people-circle',
     legal: 'shield-checkmark',
     useful: 'information-circle',
   };
