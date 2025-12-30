@@ -427,6 +427,51 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        {/* Document Backup Section */}
+        <View style={styles.backupSection}>
+          <Text style={styles.sectionTitle}>Document Backup</Text>
+          <View style={styles.backupCard}>
+            <View style={styles.backupHeader}>
+              <Ionicons name="cloud-upload" size={28} color="#10B981" />
+              <Text style={styles.backupTitle}>Keep Your Documents Safe</Text>
+            </View>
+            <Text style={styles.backupText}>
+              Store important documents (visa, passport, certificates) safely by backing them up to your personal cloud storage.
+            </Text>
+            
+            <TouchableOpacity
+              style={styles.backupLink}
+              onPress={() => Linking.openURL('https://drive.google.com')}
+            >
+              <Ionicons name="logo-google" size={20} color="#4285F4" />
+              <Text style={styles.backupLinkText}>Google Drive</Text>
+              <Ionicons name="open-outline" size={16} color="#64748B" />
+            </TouchableOpacity>
+            
+            <TouchableOpacity
+              style={styles.backupLink}
+              onPress={() => Linking.openURL('https://www.icloud.com')}
+            >
+              <Ionicons name="logo-apple" size={20} color="#FFFFFF" />
+              <Text style={styles.backupLinkText}>iCloud Drive</Text>
+              <Ionicons name="open-outline" size={16} color="#64748B" />
+            </TouchableOpacity>
+            
+            <TouchableOpacity
+              style={styles.backupLink}
+              onPress={() => Linking.openURL('https://onedrive.live.com')}
+            >
+              <Ionicons name="cloud" size={20} color="#0078D4" />
+              <Text style={styles.backupLinkText}>OneDrive</Text>
+              <Ionicons name="open-outline" size={16} color="#64748B" />
+            </TouchableOpacity>
+            
+            <Text style={styles.backupTip}>
+              💡 Tip: Create a folder called "UK Documents" and keep copies of BRP, passport, tenancy agreement, etc.
+            </Text>
+          </View>
+        </View>
+
         {/* About Section */}
         <View style={styles.aboutSection}>
           <Text style={styles.sectionTitle}>About</Text>
