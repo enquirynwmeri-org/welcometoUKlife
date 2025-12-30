@@ -311,6 +311,10 @@ async def save_document_metadata(data: DocumentCreate, current_user: User = Depe
 @api_router.get("/user/documents")
 async def get_documents(current_user: User = Depends(get_current_user)):
     docs = await db.documents.find({"user_id": current_user.id}).to_list(100)
+    # Convert ObjectId to string for JSON serialization
+    for doc in docs:
+        if '_id' in doc:
+            doc['_id'] = str(doc['_id'])
     return {"documents": docs}
 
 @api_router.delete("/user/documents/{doc_id}")
