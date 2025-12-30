@@ -275,6 +275,51 @@ async def update_checklist(data: ChecklistUpdate, current_user: User = Depends(g
 async def get_checklist(current_user: User = Depends(get_current_user)):
     return {"checklist_progress": current_user.checklist_progress}
 
+# ======================= TASK PROGRESS ROUTES =======================
+
+@api_router.post("/user/tasks")
+async def update_task_progress(data: TaskStepUpdate, current_user: User = Depends(get_current_user)):
+    key = f"task_progress.{data.task_id}.{data.step_id}"
+    await db.users.update_one(
+        {"id": current_user.id},
+        {"$set": {key: data.completed}}
+    )
+    updated_user = await db.users.find_one({"id": current_user.id})
+    return {"task_progress": updated_user.get("task_progress", {})}
+
+@api_router.get("/user/tasks")
+async def get_task_progress(current_user: User = Depends(get_current_user)):
+    user = await db.users.find_one({"id": current_user.id})
+    return {"task_progress": user.get("task_progress", {})}
+
+# ======================= DOCUMENT ROUTES =======================
+
+@api_router.post("/user/documents")
+async def save_document_metadata(data: DocumentCreate, current_user: User = Depends(get_current_user)):
+    doc = DocumentMetadata(
+        user_id=current_user.id,
+        task_id=data.task_id,
+        step_id=data.step_id,
+        filename=data.filename,
+        file_type=data.file_type,
+        description=data.description,
+        cloud_backup_url=data.cloud_backup_url
+    )
+    await db.documents.insert_one(doc.dict())
+    return doc.dict()
+
+@api_router.get("/user/documents")
+async def get_documents(current_user: User = Depends(get_current_user)):
+    docs = await db.documents.find({"user_id": current_user.id}).to_list(100)
+    return {"documents": docs}
+
+@api_router.delete("/user/documents/{doc_id}")
+async def delete_document(doc_id: str, current_user: User = Depends(get_current_user)):
+    result = await db.documents.delete_one({"id": doc_id, "user_id": current_user.id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return {"message": "Document deleted"}
+
 # ======================= CONTENT ROUTES =======================
 
 @api_router.get("/")
