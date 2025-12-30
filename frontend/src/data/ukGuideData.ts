@@ -36,6 +36,34 @@ export interface EnrollmentTask {
   icon: string;
 }
 
+// Arrival Journey - Step by step guide for newcomers
+export interface ArrivalJourneyStep {
+  id: string;
+  phase: 'before-arrival' | 'at-airport' | 'first-week' | 'settling';
+  title: string;
+  description: string;
+  tasks: {
+    id: string;
+    title: string;
+    description: string;
+    mandatory: boolean;
+    link?: string;
+    linkedSection?: string;
+  }[];
+  tips: string[];
+}
+
+// User saved addresses
+export interface SavedAddress {
+  id: string;
+  label: string; // 'Home', 'Work', 'University', etc
+  addressLine1: string;
+  addressLine2?: string;
+  town: string;
+  postcode: string;
+  googleMapsUrl?: string;
+}
+
 export const guideCategories: GuideSection[] = [
   { id: 'visa', title: 'Visa & Immigration', icon: 'card-account-details', color: '#4F46E5', description: 'Share codes, visa types, and immigration info' },
   { id: 'housing', title: 'Housing', icon: 'home-city', color: '#059669', description: 'Find accommodation, utilities, council tax' },
