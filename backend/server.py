@@ -88,6 +88,30 @@ class ChecklistUpdate(BaseModel):
     item_id: str
     completed: bool
 
+class TaskStepUpdate(BaseModel):
+    task_id: str
+    step_id: str
+    completed: bool
+
+class DocumentMetadata(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    task_id: Optional[str] = None
+    step_id: Optional[str] = None
+    filename: str
+    file_type: str
+    description: Optional[str] = None
+    cloud_backup_url: Optional[str] = None
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+class DocumentCreate(BaseModel):
+    task_id: Optional[str] = None
+    step_id: Optional[str] = None
+    filename: str
+    file_type: str
+    description: Optional[str] = None
+    cloud_backup_url: Optional[str] = None
+
 class ContentSection(BaseModel):
     id: str
     title: str
