@@ -47,17 +47,22 @@ export default function HomeScreen() {
     fetchWeather();
   }, []);
 
+  const [hasCheckedRegion, setHasCheckedRegion] = useState(false);
+
   const loadUserProfile = async () => {
     try {
       const stored = await AsyncStorage.getItem('user_profile');
       if (stored) {
         setUserProfile(JSON.parse(stored));
-      } else {
-        // First time - show region picker
+      } else if (!hasCheckedRegion) {
+        // First time - show region picker only once per session
         setShowRegionPicker(true);
+        setHasCheckedRegion(true);
       }
     } catch (error) {
       console.error('Error loading profile:', error);
+      // Don't show picker on error
+      setHasCheckedRegion(true);
     }
   };
 
