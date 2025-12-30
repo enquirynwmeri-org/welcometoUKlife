@@ -53,15 +53,10 @@ export default function HomeScreen() {
       const stored = await AsyncStorage.getItem('user_profile');
       if (stored) {
         setUserProfile(JSON.parse(stored));
-      } else if (!hasCheckedRegion) {
-        // First time - show region picker only once per session
-        setShowRegionPicker(true);
-        setHasCheckedRegion(true);
       }
+      // Don't auto-show region picker - users can tap the region badge in header
     } catch (error) {
       console.error('Error loading profile:', error);
-      // Don't show picker on error
-      setHasCheckedRegion(true);
     }
   };
 
