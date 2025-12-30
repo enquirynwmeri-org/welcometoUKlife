@@ -1715,21 +1715,6 @@ export const guideItems: GuideItem[] = [
     ],
   },
 ];
-      'Renting with pets: Many landlords do not allow. Check before signing.',
-      'Pet insurance: Recommended - vet bills can be expensive.',
-    ],
-    tips: [
-      'Check breed restrictions if bringing dogs',
-      'Some breeds banned in UK (Pit Bull, etc.)',
-      'Clean up after your dog - fines for not doing so',
-      'Dogs not allowed in most food shops and restaurants',
-    ],
-    links: [
-      { title: 'Bringing Pets to UK', url: 'https://www.gov.uk/bring-pet-to-great-britain' },
-      { title: 'Dog Microchipping', url: 'https://www.gov.uk/get-your-dog-microchipped' },
-    ],
-  },
-];
 
 // Enrollment Tasks - Step by step with tracking
 export const enrollmentTasks: EnrollmentTask[] = [
