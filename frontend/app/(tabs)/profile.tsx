@@ -81,6 +81,110 @@ export default function ProfileScreen() {
     }
   };
 
+  // Address management functions
+  const openAddAddress = () => {
+    setEditingAddress(null);
+    setAddressForm({
+      id: Date.now().toString(),
+      label: 'Home',
+      addressLine1: '',
+      addressLine2: '',
+      town: '',
+      postcode: '',
+    });
+    setShowAddressModal(true);
+  };
+
+  const openEditAddress = (address: SavedAddress) => {
+    setEditingAddress(address);
+    setAddressForm({ ...address });
+    setShowAddressModal(true);
+  };
+
+  const saveAddress = async () => {
+    if (!addressForm.addressLine1 || !addressForm.town || !addressForm.postcode) {
+      Alert.alert('Error', 'Please fill in Address, Town and Postcode');
+      return;
+    }
+
+    const addresses = userProfile.addresses || [];
+    let updatedAddresses: SavedAddress[];
+
+    if (editingAddress) {
+      updatedAddresses = addresses.map(addr => 
+        addr.id === editingAddress.id ? addressForm : addr
+      );
+    } else {
+      updatedAddresses = [...addresses, addressForm];
+    }
+
+    const updatedProfile = { ...userProfile, addresses: updatedAddresses };
+    await saveUserProfile(updatedProfile);
+    setShowAddressModal(false);
+  };
+
+  const deleteAddress = (addressId: string) => {
+    Alert.alert(
+      'Delete Address',
+      'Are you sure you want to delete this address?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            const updatedAddresses = (userProfile.addresses || []).filter(
+              addr => addr.id !== addressId
+            );
+            const updatedProfile = { ...userProfile, addresses: updatedAddresses };
+            await saveUserProfile(updatedProfile);
+          },
+        },
+      ]
+    );
+  };
+
+  const getGoogleMapsUrl = (address: SavedAddress) => {
+    const fullAddress = [
+      address.addressLine1,
+      address.addressLine2,
+      address.town,
+      address.postcode,
+      'UK'
+    ].filter(Boolean).join(', ');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+  };
+
+  const getAddressIcon = (label: string): string => {
+    const icons: Record<string, string> = {
+      'Home': 'home',
+      'Work': 'briefcase',
+      'University': 'school',
+      'GP Surgery': 'medical',
+      'Hospital': 'fitness',
+      'School': 'book',
+      'Gym': 'barbell',
+      'Supermarket': 'cart',
+      'Other': 'location',
+    };
+    return icons[label] || 'location';
+  };
+
+  const getAddressColor = (label: string): string => {
+    const colors: Record<string, string> = {
+      'Home': '#3B82F6',
+      'Work': '#8B5CF6',
+      'University': '#F59E0B',
+      'GP Surgery': '#EF4444',
+      'Hospital': '#DC2626',
+      'School': '#10B981',
+      'Gym': '#EC4899',
+      'Supermarket': '#06B6D4',
+      'Other': '#64748B',
+    };
+    return colors[label] || '#64748B';
+  };
+
   const handleLogout = () => {
     Alert.alert(
       'Sign Out',
