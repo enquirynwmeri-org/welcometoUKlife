@@ -221,25 +221,31 @@ export default function HomeScreen() {
         )}
 
         {/* Weather Card */}
-        {weather && (
-          <View style={styles.weatherCard}>
-            <View style={styles.weatherLeft}>
-              <Ionicons
-                name={weather.condition?.includes('Cloud') ? 'cloudy' : 'sunny'}
-                size={40}
-                color="#FCD34D"
-              />
-              <View style={styles.weatherInfo}>
-                <Text style={styles.weatherTemp}>{weather.temp_c}°C</Text>
-                <Text style={styles.weatherCondition}>{weather.condition}</Text>
-              </View>
-            </View>
-            <View style={styles.weatherRight}>
-              <Text style={styles.weatherCity}>{weather.city}</Text>
-              <Text style={styles.weatherDetails}>Humidity: {weather.humidity}%</Text>
+        <TouchableOpacity 
+          style={styles.weatherCard}
+          onPress={() => Linking.openURL('https://www.metoffice.gov.uk/weather/forecast')}
+          activeOpacity={0.8}
+        >
+          <View style={styles.weatherLeft}>
+            <Ionicons
+              name={weather?.condition?.includes('Cloud') ? 'cloudy' : weather?.condition?.includes('Rain') ? 'rainy' : 'sunny'}
+              size={40}
+              color="#FCD34D"
+            />
+            <View style={styles.weatherInfo}>
+              <Text style={styles.weatherTemp}>{weather?.temp_c || '--'}°C</Text>
+              <Text style={styles.weatherCondition}>{weather?.condition || 'Loading...'}</Text>
             </View>
           </View>
-        )}
+          <View style={styles.weatherRight}>
+            <Text style={styles.weatherCity}>{weather?.city || 'London'}</Text>
+            <Text style={styles.weatherDetails}>Humidity: {weather?.humidity || '--'}%</Text>
+            <View style={styles.weatherLinkContainer}>
+              <Text style={styles.weatherLink}>Met Office</Text>
+              <Ionicons name="open-outline" size={12} color="#3B82F6" />
+            </View>
+          </View>
+        </TouchableOpacity>
 
         {/* Progress Card */}
         {user && (
