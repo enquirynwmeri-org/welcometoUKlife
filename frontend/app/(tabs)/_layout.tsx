@@ -4,6 +4,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { Platform, View } from 'react-native';
 
 export default function TabLayout() {
+  // Android navigation bar safe padding
+  const androidBottomPadding = Platform.OS === 'android' ? 20 : 0;
+  
   return (
     <Tabs
       screenOptions={{
@@ -11,8 +14,8 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: '#0f1f36',
           borderTopColor: 'rgba(255, 255, 255, 0.1)',
-          height: Platform.OS === 'ios' ? 88 : 65,
-          paddingBottom: Platform.OS === 'ios' ? 28 : 10,
+          height: Platform.OS === 'ios' ? 88 : 75,
+          paddingBottom: Platform.OS === 'ios' ? 28 : androidBottomPadding,
           paddingTop: 10,
         },
         tabBarActiveTintColor: '#3B82F6',
