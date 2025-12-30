@@ -45,6 +45,7 @@ export default function CategoryScreen() {
       community: 'people-circle',
       legal: 'shield-checkmark',
       useful: 'information-circle',
+      wellbeing: 'heart',
     };
     return icons[category as string] || 'help-circle';
   };
