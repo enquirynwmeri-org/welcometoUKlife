@@ -264,15 +264,65 @@ export default function HomeScreen() {
               <Ionicons name="location" size={20} color="#EF4444" />
               <Text style={styles.myAreaTitle}>My Area</Text>
             </View>
-            {userProfile.postcode ? (
-              <Text style={styles.myAreaPostcode}>{userProfile.postcode}</Text>
+            {userProfile.addresses && userProfile.addresses.length > 0 ? (
+              <Text style={styles.myAreaPostcode}>
+                {userProfile.addresses.find(a => a.label === 'Home')?.postcode || userProfile.addresses[0].postcode}
+              </Text>
             ) : (
               <TouchableOpacity onPress={() => router.push('/(tabs)/profile')}>
-                <Text style={styles.myAreaSetup}>Set postcode →</Text>
+                <Text style={styles.myAreaSetup}>Add address →</Text>
               </TouchableOpacity>
             )}
           </View>
+
+          {/* Saved Addresses */}
+          {userProfile.addresses && userProfile.addresses.length > 0 && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.savedAddressesScroll}>
+              {userProfile.addresses.map((address) => (
+                <TouchableOpacity
+                  key={address.id}
+                  style={styles.savedAddressCard}
+                  onPress={() => {
+                    const fullAddress = [address.addressLine1, address.town, address.postcode, 'UK'].join(', ');
+                    Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`);
+                  }}
+                >
+                  <Ionicons 
+                    name={
+                      address.label === 'Home' ? 'home' :
+                      address.label === 'Work' ? 'briefcase' :
+                      address.label === 'University' ? 'school' :
+                      address.label === 'GP Surgery' ? 'medical' :
+                      'location'
+                    } 
+                    size={18} 
+                    color={
+                      address.label === 'Home' ? '#3B82F6' :
+                      address.label === 'Work' ? '#8B5CF6' :
+                      address.label === 'University' ? '#F59E0B' :
+                      address.label === 'GP Surgery' ? '#EF4444' :
+                      '#64748B'
+                    } 
+                  />
+                  <View style={styles.savedAddressInfo}>
+                    <Text style={styles.savedAddressLabel}>{address.label}</Text>
+                    <Text style={styles.savedAddressPostcode}>{address.postcode}</Text>
+                  </View>
+                  <Ionicons name="map-outline" size={14} color="#64748B" />
+                </TouchableOpacity>
+              ))}
+              <TouchableOpacity
+                style={styles.addMoreAddressCard}
+                onPress={() => router.push('/(tabs)/profile')}
+              >
+                <Ionicons name="add" size={20} color="#3B82F6" />
+                <Text style={styles.addMoreAddressText}>Add</Text>
+              </TouchableOpacity>
+            </ScrollView>
+          )}
           
+          {/* Local Services */}
+          <Text style={styles.localServicesTitle}>Local Services</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.localServicesScroll}>
             <TouchableOpacity 
               style={styles.localServiceCard}
