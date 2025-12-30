@@ -784,6 +784,54 @@ const styles = StyleSheet.create({
     color: '#3B82F6',
     fontWeight: '500',
   },
+  // My Area Section styles
+  myAreaSection: {
+    marginHorizontal: 20,
+    marginBottom: 16,
+  },
+  myAreaHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  myAreaTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  myAreaTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  myAreaPostcode: {
+    fontSize: 14,
+    color: '#3B82F6',
+    fontWeight: '500',
+  },
+  myAreaSetup: {
+    fontSize: 13,
+    color: '#3B82F6',
+  },
+  localServicesScroll: {
+    marginLeft: -4,
+  },
+  localServiceCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    marginRight: 10,
+    alignItems: 'center',
+    minWidth: 85,
+  },
+  localServiceText: {
+    fontSize: 11,
+    color: '#94A3B8',
+    marginTop: 6,
+    textAlign: 'center',
+  },
   progressCard: {
     marginHorizontal: 20,
     backgroundColor: 'rgba(16, 185, 129, 0.15)',
