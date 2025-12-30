@@ -293,17 +293,31 @@ export default function ProfileScreen() {
                 {editField === 'visaExpiryDate' && 'Visa Expiry Date'}
                 {editField === 'arrivalDate' && 'Arrival Date'}
                 {editField === 'visaType' && 'Visa Type'}
+                {editField === 'postcode' && 'Postcode'}
+                {editField === 'town' && 'Town/City'}
+                {editField === 'addressLine1' && 'Address'}
               </Text>
               <Text style={styles.modalSubtitle}>
-                {editField.includes('Date') ? 'Enter date in YYYY-MM-DD format' : 'Enter your visa type'}
+                {editField.includes('Date') ? 'Enter date in YYYY-MM-DD format' : 
+                 editField === 'postcode' ? 'Enter your UK postcode (e.g., SW1A 1AA)' :
+                 editField === 'town' ? 'Enter your town or city name' :
+                 editField === 'addressLine1' ? 'Enter your address (optional)' :
+                 'Enter your visa type'}
               </Text>
               <TextInput
                 style={styles.modalInput}
                 value={editValue}
                 onChangeText={setEditValue}
-                placeholder={editField.includes('Date') ? '2025-12-31' : 'e.g., Skilled Worker'}
+                placeholder={
+                  editField.includes('Date') ? '2025-12-31' : 
+                  editField === 'postcode' ? 'SW1A 1AA' :
+                  editField === 'town' ? 'London' :
+                  editField === 'addressLine1' ? '123 High Street' :
+                  'e.g., Skilled Worker'
+                }
                 placeholderTextColor="#64748B"
                 autoFocus
+                autoCapitalize={editField === 'postcode' ? 'characters' : 'words'}
               />
               <View style={styles.modalButtons}>
                 <TouchableOpacity
