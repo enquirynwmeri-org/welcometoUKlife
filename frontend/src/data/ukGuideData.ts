@@ -1234,7 +1234,7 @@ export const guideItems: GuideItem[] = [
       'Use language exchange apps like Tandem',
     ],
     links: [
-      { title: 'Find ESOL Courses', url: 'https://www.gov.uk/improve-english-find-teacher' },
+      { title: 'Find ESOL Courses', url: 'https://nationalcareers.service.gov.uk/find-a-course/searchcourse?searchTerm=esol' },
       { title: 'BBC Learning English', url: 'https://www.bbc.co.uk/learningenglish' },
       { title: 'British Council', url: 'https://learnenglish.britishcouncil.org' },
     ],
