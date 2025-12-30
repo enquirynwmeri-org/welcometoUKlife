@@ -1,30 +1,73 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  RefreshControl,
+  TextInput,
+  Modal,
+  Linking,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../src/context/AuthContext';
-import { guideCategories, checklistItems } from '../../src/data/ukGuideData';
+import { guideCategories, guideItems, checklistItems } from '../../src/data/ukGuideData';
 import axios from 'axios';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+
+type Region = 'england' | 'scotland' | 'wales' | 'ni';
+
+interface UserProfile {
+  region: Region;
+  visaExpiryDate?: string;
+  visaType?: string;
+  arrivalDate?: string;
+  hasChildren?: boolean;
+}
 
 export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuth();
   const [weather, setWeather] = useState<any>(null);
-  const [refreshing, setRefreshing] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [showRegionPicker, setShowRegionPicker] = useState(false);
+  const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england' });
+  const [showEmergency, setShowEmergency] = useState(false);
 
   useEffect(() => {
+    loadUserProfile();
     fetchWeather();
   }, []);
+
+  const loadUserProfile = async () => {
+    try {
+      const stored = await AsyncStorage.getItem('user_profile');
+      if (stored) {
+        setUserProfile(JSON.parse(stored));
+      } else {
+        // First time - show region picker
+        setShowRegionPicker(true);
+      }
+    } catch (error) {
+      console.error('Error loading profile:', error);
+    }
+  };
+
+  const saveUserProfile = async (profile: UserProfile) => {
+    try {
+      await AsyncStorage.setItem('user_profile', JSON.stringify(profile));
+      setUserProfile(profile);
+    } catch (error) {
+      console.error('Error saving profile:', error);
+    }
+  };
 
   const fetchWeather = async () => {
     try {
@@ -35,10 +78,20 @@ export default function HomeScreen() {
     }
   };
 
-  const onRefresh = async () => {
-    setRefreshing(true);
-    await fetchWeather();
-    setRefreshing(false);
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+    if (query.length < 2) {
+      setSearchResults([]);
+      return;
+    }
+    const lowerQuery = query.toLowerCase();
+    const results = guideItems.filter(
+      item =>
+        item.title.toLowerCase().includes(lowerQuery) ||
+        item.summary.toLowerCase().includes(lowerQuery) ||
+        item.content.some(c => c.toLowerCase().includes(lowerQuery))
+    );
+    setSearchResults(results.slice(0, 10));
   };
 
   const getProgress = () => {
@@ -47,37 +100,122 @@ export default function HomeScreen() {
     return Math.round((completed / checklistItems.length) * 100);
   };
 
-  const quickLinks = [
-    { id: 'visa', title: 'Visa', icon: 'card', color: '#4F46E5' },
-    { id: 'housing', title: 'Housing', icon: 'home', color: '#059669' },
-    { id: 'healthcare', title: 'NHS', icon: 'medical', color: '#DC2626' },
-    { id: 'banking', title: 'Banking', icon: 'card', color: '#7C3AED' },
-  ];
+  const getVisaCountdown = () => {
+    if (!userProfile.visaExpiryDate) return null;
+    const expiry = new Date(userProfile.visaExpiryDate);
+    const today = new Date();
+    const diffTime = expiry.getTime() - today.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  };
+
+  const getDaysInUK = () => {
+    if (!userProfile.arrivalDate) return null;
+    const arrival = new Date(userProfile.arrivalDate);
+    const today = new Date();
+    const diffTime = today.getTime() - arrival.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  };
+
+  const makeEmergencyCall = (number: string) => {
+    Linking.openURL(`tel:${number}`);
+  };
+
+  const regionInfo: Record<Region, { name: string; flag: string }> = {
+    england: { name: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿' },
+    scotland: { name: 'Scotland', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿' },
+    wales: { name: 'Wales', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿' },
+    ni: { name: 'N. Ireland', flag: '🇬🇧' },
+  };
+
+  const visaCountdown = getVisaCountdown();
+  const daysInUK = getDaysInUK();
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView
-        style={styles.scrollView}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#3B82F6" />
-        }
-      >
-        {/* Header */}
-        <View style={styles.header}>
+      {/* Header with Search */}
+      <View style={styles.header}>
+        <View style={styles.headerTop}>
           <View>
             <Text style={styles.greeting}>
               {user ? `Hello, ${user.name.split(' ')[0]}!` : 'Welcome!'}
             </Text>
-            <Text style={styles.subGreeting}>Your UK journey starts here</Text>
+            <TouchableOpacity
+              style={styles.regionBadge}
+              onPress={() => setShowRegionPicker(true)}
+            >
+              <Text style={styles.regionFlag}>{regionInfo[userProfile.region].flag}</Text>
+              <Text style={styles.regionText}>{regionInfo[userProfile.region].name}</Text>
+              <Ionicons name="chevron-down" size={14} color="#94A3B8" />
+            </TouchableOpacity>
           </View>
+          <View style={styles.headerActions}>
+            <TouchableOpacity
+              style={styles.emergencyButton}
+              onPress={() => setShowEmergency(true)}
+            >
+              <Ionicons name="warning" size={22} color="#EF4444" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.searchButton}
+              onPress={() => setShowSearch(true)}
+            >
+              <Ionicons name="search" size={22} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+
+      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {/* Personal Tracking Cards */}
+        <View style={styles.trackingCards}>
+          {visaCountdown !== null && (
+            <View style={[
+              styles.trackingCard,
+              visaCountdown < 90 ? styles.trackingCardWarning : styles.trackingCardNormal
+            ]}>
+              <Ionicons
+                name="document-text"
+                size={24}
+                color={visaCountdown < 90 ? '#EF4444' : '#3B82F6'}
+              />
+              <View style={styles.trackingInfo}>
+                <Text style={styles.trackingValue}>{visaCountdown}</Text>
+                <Text style={styles.trackingLabel}>days until visa expires</Text>
+              </View>
+              {visaCountdown < 90 && (
+                <View style={styles.warningBadge}>
+                  <Text style={styles.warningText}>Renew Soon!</Text>
+                </View>
+              )}
+            </View>
+          )}
+          {daysInUK !== null && (
+            <View style={[styles.trackingCard, styles.trackingCardNormal]}>
+              <Ionicons name="calendar" size={24} color="#10B981" />
+              <View style={styles.trackingInfo}>
+                <Text style={styles.trackingValue}>{daysInUK}</Text>
+                <Text style={styles.trackingLabel}>days in UK</Text>
+              </View>
+            </View>
+          )}
+        </View>
+
+        {/* Setup Profile Prompt */}
+        {!userProfile.visaExpiryDate && (
           <TouchableOpacity
-            style={styles.notificationButton}
+            style={styles.setupPrompt}
             onPress={() => router.push('/(tabs)/profile')}
           >
-            <Ionicons name="notifications-outline" size={24} color="#FFFFFF" />
+            <Ionicons name="person-add" size={24} color="#3B82F6" />
+            <View style={styles.setupPromptText}>
+              <Text style={styles.setupPromptTitle}>Set up your profile</Text>
+              <Text style={styles.setupPromptSubtitle}>Track visa expiry, arrival date & more</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#64748B" />
           </TouchableOpacity>
-        </View>
+        )}
 
         {/* Weather Card */}
         {weather && (
@@ -122,7 +260,12 @@ export default function HomeScreen() {
         {/* Quick Links */}
         <Text style={styles.sectionTitle}>Quick Access</Text>
         <View style={styles.quickLinksGrid}>
-          {quickLinks.map((link) => (
+          {[
+            { id: 'visa', title: 'Visa', icon: 'card', color: '#4F46E5' },
+            { id: 'housing', title: 'Housing', icon: 'home', color: '#059669' },
+            { id: 'healthcare', title: 'NHS', icon: 'medical', color: '#DC2626' },
+            { id: 'banking', title: 'Banking', icon: 'card', color: '#7C3AED' },
+          ].map((link) => (
             <TouchableOpacity
               key={link.id}
               style={styles.quickLinkCard}
@@ -135,6 +278,33 @@ export default function HomeScreen() {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* Mental Health Quick Access */}
+        <TouchableOpacity
+          style={styles.mentalHealthCard}
+          onPress={() => router.push('/guide/wellbeing' as any)}
+        >
+          <View style={styles.mentalHealthIcon}>
+            <Ionicons name="heart" size={28} color="#EC4899" />
+          </View>
+          <View style={styles.mentalHealthContent}>
+            <Text style={styles.mentalHealthTitle}>Feeling overwhelmed?</Text>
+            <Text style={styles.mentalHealthSubtitle}>
+              Get support for culture shock, loneliness, or mental health
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color="#64748B" />
+        </TouchableOpacity>
+
+        {/* Regional Notice */}
+        {userProfile.region !== 'england' && (
+          <View style={styles.regionalNotice}>
+            <Ionicons name="information-circle" size={20} color="#F59E0B" />
+            <Text style={styles.regionalNoticeText}>
+              Some info may differ in {regionInfo[userProfile.region].name}. Look for regional notes.
+            </Text>
+          </View>
+        )}
 
         {/* All Categories */}
         <Text style={styles.sectionTitle}>Explore Categories</Text>
@@ -157,30 +327,162 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        {/* Emergency Info */}
-        <View style={styles.emergencyCard}>
-          <View style={styles.emergencyHeader}>
-            <Ionicons name="warning" size={24} color="#EF4444" />
-            <Text style={styles.emergencyTitle}>Emergency Numbers</Text>
-          </View>
-          <View style={styles.emergencyNumbers}>
-            <View style={styles.emergencyItem}>
-              <Text style={styles.emergencyNumber}>999</Text>
-              <Text style={styles.emergencyLabel}>Emergency</Text>
-            </View>
-            <View style={styles.emergencyItem}>
-              <Text style={styles.emergencyNumber}>111</Text>
-              <Text style={styles.emergencyLabel}>NHS</Text>
-            </View>
-            <View style={styles.emergencyItem}>
-              <Text style={styles.emergencyNumber}>101</Text>
-              <Text style={styles.emergencyLabel}>Police</Text>
-            </View>
-          </View>
-        </View>
-
         <View style={styles.bottomPadding} />
       </ScrollView>
+
+      {/* Search Modal */}
+      <Modal visible={showSearch} animationType="slide" transparent>
+        <View style={styles.searchModal}>
+          <SafeAreaView style={styles.searchModalContent}>
+            <View style={styles.searchHeader}>
+              <View style={styles.searchInputContainer}>
+                <Ionicons name="search" size={20} color="#64748B" />
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search guides, topics..."
+                  placeholderTextColor="#64748B"
+                  value={searchQuery}
+                  onChangeText={handleSearch}
+                  autoFocus
+                />
+                {searchQuery.length > 0 && (
+                  <TouchableOpacity onPress={() => handleSearch('')}>
+                    <Ionicons name="close-circle" size={20} color="#64748B" />
+                  </TouchableOpacity>
+                )}
+              </View>
+              <TouchableOpacity
+                style={styles.searchCancel}
+                onPress={() => {
+                  setShowSearch(false);
+                  setSearchQuery('');
+                  setSearchResults([]);
+                }}
+              >
+                <Text style={styles.searchCancelText}>Cancel</Text>
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={styles.searchResults}>
+              {searchResults.map((item) => (
+                <TouchableOpacity
+                  key={item.id}
+                  style={styles.searchResultItem}
+                  onPress={() => {
+                    setShowSearch(false);
+                    router.push(`/guide/detail/${item.id}` as any);
+                  }}
+                >
+                  <Ionicons name="document-text" size={20} color="#3B82F6" />
+                  <View style={styles.searchResultContent}>
+                    <Text style={styles.searchResultTitle}>{item.title}</Text>
+                    <Text style={styles.searchResultSummary} numberOfLines={1}>
+                      {item.summary}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              ))}
+              {searchQuery.length >= 2 && searchResults.length === 0 && (
+                <Text style={styles.noResults}>No results found</Text>
+              )}
+            </ScrollView>
+          </SafeAreaView>
+        </View>
+      </Modal>
+
+      {/* Region Picker Modal */}
+      <Modal visible={showRegionPicker} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.regionModal}>
+            <Text style={styles.regionModalTitle}>Select Your Region</Text>
+            <Text style={styles.regionModalSubtitle}>
+              Rules differ across UK nations
+            </Text>
+            {(['england', 'scotland', 'wales', 'ni'] as Region[]).map((region) => (
+              <TouchableOpacity
+                key={region}
+                style={[
+                  styles.regionOption,
+                  userProfile.region === region && styles.regionOptionSelected,
+                ]}
+                onPress={() => {
+                  saveUserProfile({ ...userProfile, region });
+                  setShowRegionPicker(false);
+                }}
+              >
+                <Text style={styles.regionOptionFlag}>{regionInfo[region].flag}</Text>
+                <Text style={styles.regionOptionName}>{regionInfo[region].name}</Text>
+                {userProfile.region === region && (
+                  <Ionicons name="checkmark" size={20} color="#3B82F6" />
+                )}
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      </Modal>
+
+      {/* Emergency Modal */}
+      <Modal visible={showEmergency} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.emergencyModal}>
+            <View style={styles.emergencyModalHeader}>
+              <Ionicons name="warning" size={32} color="#EF4444" />
+              <Text style={styles.emergencyModalTitle}>Emergency Contacts</Text>
+            </View>
+            
+            <TouchableOpacity
+              style={[styles.emergencyCallButton, { backgroundColor: '#EF4444' }]}
+              onPress={() => makeEmergencyCall('999')}
+            >
+              <Ionicons name="call" size={24} color="#FFFFFF" />
+              <View style={styles.emergencyCallInfo}>
+                <Text style={styles.emergencyCallNumber}>999</Text>
+                <Text style={styles.emergencyCallLabel}>Police, Fire, Ambulance</Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.emergencyCallButton, { backgroundColor: '#3B82F6' }]}
+              onPress={() => makeEmergencyCall('111')}
+            >
+              <Ionicons name="medical" size={24} color="#FFFFFF" />
+              <View style={styles.emergencyCallInfo}>
+                <Text style={styles.emergencyCallNumber}>111</Text>
+                <Text style={styles.emergencyCallLabel}>NHS Non-Emergency</Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.emergencyCallButton, { backgroundColor: '#6366F1' }]}
+              onPress={() => makeEmergencyCall('101')}
+            >
+              <Ionicons name="shield" size={24} color="#FFFFFF" />
+              <View style={styles.emergencyCallInfo}>
+                <Text style={styles.emergencyCallNumber}>101</Text>
+                <Text style={styles.emergencyCallLabel}>Police Non-Emergency</Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.emergencyCallButton, { backgroundColor: '#10B981' }]}
+              onPress={() => makeEmergencyCall('116123')}
+            >
+              <Ionicons name="heart" size={24} color="#FFFFFF" />
+              <View style={styles.emergencyCallInfo}>
+                <Text style={styles.emergencyCallNumber}>116 123</Text>
+                <Text style={styles.emergencyCallLabel}>Samaritans (24/7 Support)</Text>
+              </View>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.emergencyClose}
+              onPress={() => setShowEmergency(false)}
+            >
+              <Text style={styles.emergencyCloseText}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -199,6 +501,7 @@ function getCategoryIcon(id: string): any {
     community: 'people-circle',
     legal: 'shield-checkmark',
     useful: 'information-circle',
+    wellbeing: 'heart',
   };
   return icons[id] || 'help-circle';
 }
@@ -212,30 +515,121 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 12,
+  },
+  headerTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 20,
+    alignItems: 'flex-start',
   },
   greeting: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
-  subGreeting: {
-    fontSize: 14,
-    color: '#94A3B8',
-    marginTop: 4,
+  regionBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    marginTop: 6,
+    gap: 4,
   },
-  notificationButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+  regionFlag: {
+    fontSize: 14,
+  },
+  regionText: {
+    fontSize: 12,
+    color: '#94A3B8',
+  },
+  headerActions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  searchButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: 'rgba(255, 255, 255, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  emergencyButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  trackingCards: {
+    paddingHorizontal: 20,
+    gap: 10,
+    marginBottom: 16,
+  },
+  trackingCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 12,
+    padding: 14,
+    gap: 12,
+  },
+  trackingCardNormal: {
+    backgroundColor: 'rgba(59, 130, 246, 0.15)',
+  },
+  trackingCardWarning: {
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(239, 68, 68, 0.3)',
+  },
+  trackingInfo: {
+    flex: 1,
+  },
+  trackingValue: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  trackingLabel: {
+    fontSize: 12,
+    color: '#94A3B8',
+  },
+  warningBadge: {
+    backgroundColor: '#EF4444',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  warningText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  setupPrompt: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+    marginHorizontal: 20,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 16,
+    gap: 12,
+  },
+  setupPromptText: {
+    flex: 1,
+  },
+  setupPromptTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  setupPromptSubtitle: {
+    fontSize: 12,
+    color: '#94A3B8',
   },
   weatherCard: {
     marginHorizontal: 20,
@@ -245,7 +639,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 16,
   },
   weatherLeft: {
     flexDirection: 'row',
@@ -281,7 +675,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(16, 185, 129, 0.15)',
     borderRadius: 16,
     padding: 16,
-    marginBottom: 24,
+    marginBottom: 20,
   },
   progressHeader: {
     flexDirection: 'row',
@@ -320,13 +714,13 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#FFFFFF',
     marginHorizontal: 20,
-    marginBottom: 16,
+    marginBottom: 14,
   },
   quickLinksGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 12,
-    marginBottom: 24,
+    marginBottom: 16,
   },
   quickLinkCard: {
     width: '25%',
@@ -347,6 +741,52 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#E2E8F0',
   },
+  mentalHealthCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(236, 72, 153, 0.1)',
+    marginHorizontal: 20,
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 16,
+    gap: 12,
+  },
+  mentalHealthIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: 'rgba(236, 72, 153, 0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  mentalHealthContent: {
+    flex: 1,
+  },
+  mentalHealthTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  mentalHealthSubtitle: {
+    fontSize: 12,
+    color: '#94A3B8',
+    marginTop: 2,
+  },
+  regionalNotice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+    marginHorizontal: 20,
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 16,
+    gap: 10,
+  },
+  regionalNoticeText: {
+    flex: 1,
+    fontSize: 13,
+    color: '#F59E0B',
+  },
   categoriesContainer: {
     paddingHorizontal: 20,
     marginBottom: 24,
@@ -356,12 +796,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    padding: 14,
+    marginBottom: 10,
   },
   categoryIcon: {
-    width: 48,
-    height: 48,
+    width: 44,
+    height: 44,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
@@ -371,7 +811,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   categoryTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
     color: '#FFFFFF',
   },
@@ -380,43 +820,168 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     marginTop: 2,
   },
-  emergencyCard: {
-    marginHorizontal: 20,
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    borderRadius: 16,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.3)',
-  },
-  emergencyHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  emergencyTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
-    marginLeft: 8,
-  },
-  emergencyNumbers: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  emergencyItem: {
-    alignItems: 'center',
-  },
-  emergencyNumber: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#EF4444',
-  },
-  emergencyLabel: {
-    fontSize: 12,
-    color: '#94A3B8',
-    marginTop: 4,
-  },
   bottomPadding: {
     height: 20,
+  },
+  // Search Modal
+  searchModal: {
+    flex: 1,
+    backgroundColor: '#0a1628',
+  },
+  searchModalContent: {
+    flex: 1,
+  },
+  searchHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    gap: 12,
+  },
+  searchInputContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    gap: 10,
+  },
+  searchInput: {
+    flex: 1,
+    height: 44,
+    color: '#FFFFFF',
+    fontSize: 16,
+  },
+  searchCancel: {
+    padding: 8,
+  },
+  searchCancelText: {
+    color: '#3B82F6',
+    fontSize: 16,
+  },
+  searchResults: {
+    flex: 1,
+    paddingHorizontal: 16,
+  },
+  searchResultItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 10,
+    padding: 14,
+    marginBottom: 8,
+    gap: 12,
+  },
+  searchResultContent: {
+    flex: 1,
+  },
+  searchResultTitle: {
+    fontSize: 15,
+    fontWeight: '500',
+    color: '#FFFFFF',
+  },
+  searchResultSummary: {
+    fontSize: 13,
+    color: '#94A3B8',
+    marginTop: 2,
+  },
+  noResults: {
+    textAlign: 'center',
+    color: '#64748B',
+    fontSize: 15,
+    marginTop: 40,
+  },
+  // Region Modal
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    justifyContent: 'flex-end',
+  },
+  regionModal: {
+    backgroundColor: '#1a2744',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+  },
+  regionModalTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  regionModalSubtitle: {
+    fontSize: 14,
+    color: '#94A3B8',
+    marginBottom: 20,
+  },
+  regionOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 8,
+    gap: 12,
+  },
+  regionOptionSelected: {
+    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+    borderWidth: 1,
+    borderColor: '#3B82F6',
+  },
+  regionOptionFlag: {
+    fontSize: 24,
+  },
+  regionOptionName: {
+    flex: 1,
+    fontSize: 16,
+    color: '#FFFFFF',
+  },
+  // Emergency Modal
+  emergencyModal: {
+    backgroundColor: '#1a2744',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    padding: 24,
+  },
+  emergencyModalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 20,
+    gap: 12,
+  },
+  emergencyModalTitle: {
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  emergencyCallButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 10,
+    gap: 14,
+  },
+  emergencyCallInfo: {
+    flex: 1,
+  },
+  emergencyCallNumber: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  emergencyCallLabel: {
+    fontSize: 13,
+    color: 'rgba(255, 255, 255, 0.8)',
+  },
+  emergencyClose: {
+    alignItems: 'center',
+    paddingVertical: 16,
+    marginTop: 8,
+  },
+  emergencyCloseText: {
+    fontSize: 16,
+    color: '#64748B',
   },
 });
