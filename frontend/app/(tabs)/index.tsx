@@ -871,6 +871,53 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#3B82F6',
   },
+  savedAddressesScroll: {
+    marginBottom: 12,
+  },
+  savedAddressCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    marginRight: 10,
+    gap: 8,
+  },
+  savedAddressInfo: {
+    marginRight: 4,
+  },
+  savedAddressLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  savedAddressPostcode: {
+    fontSize: 11,
+    color: '#94A3B8',
+  },
+  addMoreAddressCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    gap: 6,
+    borderWidth: 1,
+    borderColor: 'rgba(59, 130, 246, 0.3)',
+    borderStyle: 'dashed',
+  },
+  addMoreAddressText: {
+    fontSize: 12,
+    color: '#3B82F6',
+    fontWeight: '500',
+  },
+  localServicesTitle: {
+    fontSize: 13,
+    color: '#94A3B8',
+    marginBottom: 8,
+  },
   localServicesScroll: {
     marginLeft: -4,
   },
