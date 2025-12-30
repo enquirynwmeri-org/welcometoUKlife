@@ -29,10 +29,7 @@ export default function Index() {
       <View style={styles.content}>
         {/* Hero Section */}
         <View style={styles.heroSection}>
-          <View style={styles.iconContainer}>
-            <Ionicons name="earth" size={80} color="#3B82F6" />
-          </View>
-          <Text style={styles.title}>UK Newcomer Guide</Text>
+          <UKLogo size={90} showText={true} />
           <Text style={styles.subtitle}>
             Your complete companion for starting a new life in the United Kingdom
           </Text>
