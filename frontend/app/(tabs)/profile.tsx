@@ -26,6 +26,11 @@ interface UserProfile {
   visaType?: string;
   arrivalDate?: string;
   hasChildren?: boolean;
+  // Address fields
+  postcode?: string;
+  addressLine1?: string;
+  addressLine2?: string;
+  town?: string;
 }
 
 export default function ProfileScreen() {
