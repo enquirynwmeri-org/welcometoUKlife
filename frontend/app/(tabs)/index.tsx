@@ -687,6 +687,17 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     marginTop: 4,
   },
+  weatherLinkContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 6,
+  },
+  weatherLink: {
+    fontSize: 12,
+    color: '#3B82F6',
+    fontWeight: '500',
+  },
   progressCard: {
     marginHorizontal: 20,
     backgroundColor: 'rgba(16, 185, 129, 0.15)',
