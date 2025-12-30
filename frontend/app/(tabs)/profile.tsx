@@ -16,9 +16,18 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../src/context/AuthContext';
-import { checklistItems } from '../../src/data/ukGuideData';
+import { checklistItems, addressLabels } from '../../src/data/ukGuideData';
 
 type Region = 'england' | 'scotland' | 'wales' | 'ni';
+
+interface SavedAddress {
+  id: string;
+  label: string;
+  addressLine1: string;
+  addressLine2?: string;
+  town: string;
+  postcode: string;
+}
 
 interface UserProfile {
   region: Region;
@@ -26,21 +35,28 @@ interface UserProfile {
   visaType?: string;
   arrivalDate?: string;
   hasChildren?: boolean;
-  // Address fields
-  postcode?: string;
-  addressLine1?: string;
-  addressLine2?: string;
-  town?: string;
+  addresses?: SavedAddress[];
 }
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { user, logout } = useAuth();
-  const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england' });
+  const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england', addresses: [] });
   const [showEditModal, setShowEditModal] = useState(false);
   const [editField, setEditField] = useState<string>('');
   const [editValue, setEditValue] = useState<string>('');
-
+  
+  // Address modal states
+  const [showAddressModal, setShowAddressModal] = useState(false);
+  const [editingAddress, setEditingAddress] = useState<SavedAddress | null>(null);
+  const [addressForm, setAddressForm] = useState<SavedAddress>({
+    id: '',
+    label: 'Home',
+    addressLine1: '',
+    addressLine2: '',
+    town: '',
+    postcode: '',
+  });
   useEffect(() => {
     loadUserProfile();
   }, []);
