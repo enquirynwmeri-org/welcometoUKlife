@@ -1909,7 +1909,7 @@ export const enrollmentTasks: EnrollmentTask[] = [
         id: 'cbt-2',
         title: 'Find CBT provider',
         description: 'Search for approved CBT training centres',
-        link: 'https://www.gov.uk/find-cbt-motorcycle-training',
+        link: 'https://www.gov.uk/find-motorcycle-training',
       },
       {
         id: 'cbt-3',
