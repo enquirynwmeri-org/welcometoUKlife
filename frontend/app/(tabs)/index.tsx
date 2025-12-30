@@ -138,18 +138,21 @@ export default function HomeScreen() {
       {/* Header with Search */}
       <View style={styles.header}>
         <View style={styles.headerTop}>
-          <View>
-            <Text style={styles.greeting}>
-              {user ? `Hello, ${user.name.split(' ')[0]}!` : 'Welcome!'}
-            </Text>
-            <TouchableOpacity
-              style={styles.regionBadge}
-              onPress={() => setShowRegionPicker(true)}
-            >
-              <Text style={styles.regionFlag}>{regionInfo[userProfile.region].flag}</Text>
-              <Text style={styles.regionText}>{regionInfo[userProfile.region].name}</Text>
-              <Ionicons name="chevron-down" size={14} color="#94A3B8" />
-            </TouchableOpacity>
+          <View style={styles.headerLeft}>
+            <UKLogoCompact size={40} />
+            <View style={styles.headerTextContainer}>
+              <Text style={styles.greeting}>
+                {user ? `Hello, ${user.name.split(' ')[0]}!` : 'Welcome!'}
+              </Text>
+              <TouchableOpacity
+                style={styles.regionBadge}
+                onPress={() => setShowRegionPicker(true)}
+              >
+                <Text style={styles.regionFlag}>{regionInfo[userProfile.region].flag}</Text>
+                <Text style={styles.regionText}>{regionInfo[userProfile.region].name}</Text>
+                <Ionicons name="chevron-down" size={14} color="#94A3B8" />
+              </TouchableOpacity>
+            </View>
           </View>
           <View style={styles.headerActions}>
             <TouchableOpacity
