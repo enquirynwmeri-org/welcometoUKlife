@@ -55,8 +55,12 @@ export default function HomeScreen() {
 
   useEffect(() => {
     loadUserProfile();
-    fetchWeather();
   }, []);
+
+  // Fetch weather when user profile loads (to use home town)
+  useEffect(() => {
+    fetchWeather();
+  }, [userProfile]);
 
   const loadUserProfile = async () => {
     try {
@@ -79,9 +83,25 @@ export default function HomeScreen() {
     }
   };
 
+  const getWeatherLocation = (): string => {
+    // Try to get home address town first
+    const homeAddress = userProfile.addresses?.find(addr => addr.label === 'Home');
+    if (homeAddress?.town) {
+      return homeAddress.town;
+    }
+    // Fall back to any address with a town
+    const anyAddress = userProfile.addresses?.find(addr => addr.town);
+    if (anyAddress?.town) {
+      return anyAddress.town;
+    }
+    // Default to London
+    return 'London';
+  };
+
   const fetchWeather = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/weather?city=London`);
+      const location = getWeatherLocation();
+      const response = await axios.get(`${API_URL}/api/weather?city=${encodeURIComponent(location)}`);
       setWeather(response.data);
     } catch (error) {
       console.error('Error fetching weather:', error);
