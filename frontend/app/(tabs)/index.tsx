@@ -41,13 +41,12 @@ export default function HomeScreen() {
   const [showRegionPicker, setShowRegionPicker] = useState(false);
   const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england' });
   const [showEmergency, setShowEmergency] = useState(false);
+  const [hasCheckedRegion, setHasCheckedRegion] = useState(false);
 
   useEffect(() => {
     loadUserProfile();
     fetchWeather();
   }, []);
-
-  const [hasCheckedRegion, setHasCheckedRegion] = useState(false);
 
   const loadUserProfile = async () => {
     try {
