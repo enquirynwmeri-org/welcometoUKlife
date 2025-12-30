@@ -1,73 +1,46 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Svg, { Path, Rect, G, Defs, ClipPath, Circle } from 'react-native-svg';
 
 interface UKLogoProps {
   size?: number;
   showText?: boolean;
 }
 
+// Classic UK themed logo using emoji and text styling
 export const UKLogo: React.FC<UKLogoProps> = ({ size = 80, showText = true }) => {
   return (
     <View style={styles.container}>
-      <View style={[styles.logoWrapper, { width: size, height: size }]}>
-        <Svg width={size} height={size} viewBox="0 0 100 100">
-          {/* Background Circle */}
-          <Circle cx="50" cy="50" r="48" fill="#1a2744" stroke="#3B82F6" strokeWidth="2" />
-          
-          {/* Union Jack Simplified */}
-          <Defs>
-            <ClipPath id="circleClip">
-              <Circle cx="50" cy="50" r="40" />
-            </ClipPath>
-          </Defs>
-          
-          <G clipPath="url(#circleClip)">
-            {/* Blue Background */}
-            <Rect x="10" y="10" width="80" height="80" fill="#012169" />
-            
-            {/* White Diagonal Stripes */}
-            <Path d="M10 10 L90 90" stroke="white" strokeWidth="12" />
-            <Path d="M90 10 L10 90" stroke="white" strokeWidth="12" />
-            
-            {/* Red Diagonal Stripes */}
-            <Path d="M10 10 L90 90" stroke="#C8102E" strokeWidth="4" />
-            <Path d="M90 10 L10 90" stroke="#C8102E" strokeWidth="4" />
-            
-            {/* White Cross */}
-            <Rect x="42" y="10" width="16" height="80" fill="white" />
-            <Rect x="10" y="42" width="80" height="16" fill="white" />
-            
-            {/* Red Cross */}
-            <Rect x="45" y="10" width="10" height="80" fill="#C8102E" />
-            <Rect x="10" y="45" width="80" height="10" fill="#C8102E" />
-          </G>
-          
-          {/* Crown Accent */}
-          <Path
-            d="M50 20 L54 28 L62 28 L56 33 L58 41 L50 36 L42 41 L44 33 L38 28 L46 28 Z"
-            fill="#FCD34D"
-            opacity="0.9"
-          />
-        </Svg>
+      <View style={[styles.logoWrapper, { width: size, height: size, borderRadius: size / 4 }]}>
+        <Text style={[styles.flagEmoji, { fontSize: size * 0.45 }]}>🇬🇧</Text>
+        <View style={styles.crownBadge}>
+          <Text style={[styles.crownEmoji, { fontSize: size * 0.15 }]}>👑</Text>
+        </View>
       </View>
       
       {showText && (
         <View style={styles.textContainer}>
-          <Text style={styles.title}>UK Guide</Text>
-          <Text style={styles.subtitle}>Your Newcomer Companion</Text>
+          <Text style={styles.title}>UK Newcomer Guide</Text>
+          <Text style={styles.subtitle}>Your Settlement Companion</Text>
         </View>
       )}
     </View>
   );
 };
 
-// Simple text-based logo for when SVG is not available
+// Compact logo for header use
+export const UKLogoCompact: React.FC<{ size?: number }> = ({ size = 44 }) => {
+  return (
+    <View style={[styles.compactLogo, { width: size, height: size, borderRadius: size / 4 }]}>
+      <Text style={[styles.compactFlag, { fontSize: size * 0.5 }]}>🇬🇧</Text>
+    </View>
+  );
+};
+
+// Simple text-based logo
 export const UKLogoSimple: React.FC<{ size?: number }> = ({ size = 60 }) => {
   return (
     <View style={[styles.simpleLogo, { width: size, height: size, borderRadius: size / 4 }]}>
-      <Text style={[styles.simpleLogoText, { fontSize: size * 0.3 }]}>🇬🇧</Text>
-      <Text style={[styles.simpleLogoSubtext, { fontSize: size * 0.12 }]}>UK</Text>
+      <Text style={[styles.simpleLogoText, { fontSize: size * 0.35 }]}>🇬🇧</Text>
     </View>
   );
 };
@@ -77,23 +50,60 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logoWrapper: {
+    backgroundColor: '#0f1f36',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 3,
+    borderColor: '#3B82F6',
+    position: 'relative',
+    shadowColor: '#3B82F6',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    elevation: 5,
+  },
+  flagEmoji: {
+    textAlign: 'center',
+  },
+  crownBadge: {
+    position: 'absolute',
+    top: -8,
+    right: -8,
+    backgroundColor: '#FCD34D',
+    borderRadius: 12,
+    padding: 2,
+    minWidth: 24,
+    minHeight: 24,
     justifyContent: 'center',
     alignItems: 'center',
   },
+  crownEmoji: {
+    textAlign: 'center',
+  },
   textContainer: {
     alignItems: 'center',
-    marginTop: 12,
+    marginTop: 16,
   },
   title: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: 'bold',
     color: '#FFFFFF',
-    letterSpacing: 1,
+    letterSpacing: 0.5,
   },
   subtitle: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#94A3B8',
-    marginTop: 2,
+    marginTop: 4,
+  },
+  compactLogo: {
+    backgroundColor: '#1a2744',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#3B82F6',
+  },
+  compactFlag: {
+    textAlign: 'center',
   },
   simpleLogo: {
     backgroundColor: '#1a2744',
@@ -104,11 +114,6 @@ const styles = StyleSheet.create({
   },
   simpleLogoText: {
     textAlign: 'center',
-  },
-  simpleLogoSubtext: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    marginTop: 2,
   },
 });
 
