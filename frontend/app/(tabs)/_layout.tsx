@@ -54,11 +54,11 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="wellbeing"
+        name="documents"
         options={{
-          title: 'Wellbeing',
+          title: 'Docs',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="heart" size={size} color={color} />
+            <Ionicons name="folder" size={size} color={color} />
           ),
         }}
       />
@@ -72,6 +72,12 @@ export default function TabLayout() {
         }}
       />
       {/* Hidden tabs - accessible via navigation but not in tab bar */}
+      <Tabs.Screen
+        name="wellbeing"
+        options={{
+          href: null,
+        }}
+      />
       <Tabs.Screen
         name="tasks"
         options={{
