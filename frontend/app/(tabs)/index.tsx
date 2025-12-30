@@ -29,6 +29,9 @@ interface UserProfile {
   visaType?: string;
   arrivalDate?: string;
   hasChildren?: boolean;
+  postcode?: string;
+  addressLine1?: string;
+  town?: string;
 }
 
 export default function HomeScreen() {
