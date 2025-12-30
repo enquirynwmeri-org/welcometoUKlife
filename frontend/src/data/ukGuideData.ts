@@ -931,6 +931,8 @@ export const guideItems: GuideItem[] = [
       { title: 'Split Tickets', url: 'https://www.splitticketing.com' },
     ],
   },
+  {
+    id: 'transport-cost-effective',
     category: 'transport',
     title: 'Cost-Effective Travel',
     icon: 'piggy-bank',
