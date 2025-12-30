@@ -225,6 +225,64 @@ export default function ProfileScreen() {
               <Ionicons name="chevron-forward" size={20} color="#64748B" />
             </TouchableOpacity>
           </View>
+
+          {/* My Location Section */}
+          <View style={styles.settingsSection}>
+            <Text style={styles.sectionTitle}>My Location</Text>
+            <Text style={styles.sectionSubtitle}>Add your postcode to get local area information</Text>
+            
+            <TouchableOpacity
+              style={styles.settingItem}
+              onPress={() => openEditModal('postcode', userProfile.postcode || '')}
+            >
+              <View style={[styles.settingIcon, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
+                <Ionicons name="location" size={20} color="#EF4444" />
+              </View>
+              <View style={styles.settingContent}>
+                <Text style={styles.settingLabel}>Postcode</Text>
+                <Text style={styles.settingValue}>{userProfile.postcode || 'Not set'}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.settingItem}
+              onPress={() => openEditModal('town', userProfile.town || '')}
+            >
+              <View style={[styles.settingIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                <Ionicons name="business" size={20} color="#10B981" />
+              </View>
+              <View style={styles.settingContent}>
+                <Text style={styles.settingLabel}>Town/City</Text>
+                <Text style={styles.settingValue}>{userProfile.town || 'Not set'}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.settingItem}
+              onPress={() => openEditModal('addressLine1', userProfile.addressLine1 || '')}
+            >
+              <View style={[styles.settingIcon, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
+                <Ionicons name="home" size={20} color="#3B82F6" />
+              </View>
+              <View style={styles.settingContent}>
+                <Text style={styles.settingLabel}>Address (Optional)</Text>
+                <Text style={styles.settingValue} numberOfLines={1}>
+                  {userProfile.addressLine1 || 'Not set'}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </TouchableOpacity>
+
+            {/* Postcode format help */}
+            <View style={styles.postcodeHelp}>
+              <Ionicons name="information-circle" size={16} color="#64748B" />
+              <Text style={styles.postcodeHelpText}>
+                UK postcode format: AA1 1AA or A1 1AA (e.g., SW1A 1AA, M1 1AA)
+              </Text>
+            </View>
+          </View>
         </ScrollView>
 
         {/* Edit Modal */}
