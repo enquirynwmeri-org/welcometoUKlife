@@ -82,6 +82,140 @@ export const guideCategories: GuideSection[] = [
 ];
 
 export const guideItems: GuideItem[] = [
+  // ABOUT UK SECTION
+  {
+    id: 'about-uk-overview',
+    category: 'about-uk',
+    title: 'What is the UK?',
+    icon: 'earth',
+    summary: 'Understanding the United Kingdom',
+    content: [
+      'THE UNITED KINGDOM: The UK consists of 4 countries - England, Scotland, Wales, and Northern Ireland. Great Britain refers to England, Scotland, and Wales only.',
+      'CAPITAL: London is the capital of England and the UK. Edinburgh (Scotland), Cardiff (Wales), and Belfast (Northern Ireland) are the other capitals.',
+      'POPULATION: Approximately 67 million people. England is the most populous with about 56 million.',
+      'LANGUAGE: English is the main language. Welsh is spoken in Wales, Scottish Gaelic in Scotland, and Irish in Northern Ireland.',
+      'CURRENCY: British Pound Sterling (£/GBP). 100 pence = 1 pound.',
+      'TIME ZONE: GMT (Greenwich Mean Time) in winter, BST (British Summer Time, GMT+1) from late March to late October.',
+      'CALLING CODE: +44. Drop the first 0 from UK numbers when dialing from abroad (e.g., 07XXX becomes +44 7XXX).',
+      'DRIVING: Left-hand side of the road. Steering wheel on the right side of car.',
+    ],
+    tips: [
+      'UK and Britain are often used interchangeably but technically different',
+      'Each country has its own identity, traditions, and sometimes laws',
+      'The UK is part of Europe geographically but not the EU',
+      'Scotland has its own legal and education system',
+    ],
+    links: [
+      { title: 'About the UK (GOV.UK)', url: 'https://www.gov.uk/government/organisations' },
+      { title: 'Visit Britain', url: 'https://www.visitbritain.com' },
+    ],
+  },
+  {
+    id: 'about-uk-weather',
+    category: 'about-uk',
+    title: 'UK Weather & Clothing',
+    icon: 'weather-partly-cloudy',
+    summary: 'What to expect and how to dress',
+    content: [
+      'GENERAL: UK weather is famously unpredictable! Four seasons but weather can change within hours. Rain possible any day of year.',
+      'SPRING (Mar-May): 8-15°C. Mix of rain and sunshine. Light jacket and layers recommended.',
+      'SUMMER (Jun-Aug): 15-25°C (occasionally 30°C+). Warmest months but still pack a light rain jacket.',
+      'AUTUMN (Sep-Nov): 8-15°C. Rainy, windy, leaves falling. Waterproof jacket essential.',
+      'WINTER (Dec-Feb): 2-8°C. Cold, dark, occasional snow. Warm coat, scarf, gloves needed.',
+      'RAIN: It drizzles often but heavy downpours are less common. Always carry an umbrella!',
+      'DAYLIGHT: Very long summer days (light until 10pm), very short winter days (dark by 4pm).',
+    ],
+    tips: [
+      'Layer your clothing - you may need to add/remove throughout the day',
+      'Waterproof jacket is essential all year round',
+      'British people discuss weather constantly - it is a conversation starter!',
+      'Central heating is common in homes, but many old buildings can be cold',
+      'SAD (Seasonal Affective Disorder) is common in winter due to lack of sunlight',
+    ],
+    links: [
+      { title: 'Met Office Weather', url: 'https://www.metoffice.gov.uk' },
+      { title: 'BBC Weather', url: 'https://www.bbc.co.uk/weather' },
+    ],
+  },
+  {
+    id: 'about-uk-diversity',
+    category: 'about-uk',
+    title: 'Diversity & Multiculturalism',
+    icon: 'account-group',
+    summary: 'The beauty of UK diversity',
+    content: [
+      'MULTICULTURAL SOCIETY: The UK is one of the most diverse countries in Europe. Major cities have communities from every corner of the world.',
+      'ETHNIC DIVERSITY: Large communities from South Asia (India, Pakistan, Bangladesh), Caribbean, Africa, China, Poland, and many more.',
+      'LANGUAGES: Over 300 languages spoken in the UK. After English, Polish, Punjabi, Urdu, Bengali, and Gujarati are common.',
+      'RELIGIOUS DIVERSITY: Christianity (majority), Islam, Hinduism, Sikhism, Judaism, Buddhism all practiced. Religious freedom protected by law.',
+      'CULTURAL FESTIVALS: Diwali, Eid, Chinese New Year, Hanukkah, Vaisakhi celebrated across major cities.',
+      'FOOD: Every cuisine available - Indian, Chinese, Caribbean, Middle Eastern, African, European. UK has adopted curry as a national dish!',
+      'ANTI-DISCRIMINATION: Equality Act 2010 protects against discrimination based on race, religion, gender, sexuality, disability.',
+    ],
+    tips: [
+      'The UK celebrates diversity - you will find your community',
+      'Major cities have areas with specific ethnic communities',
+      'Discrimination is illegal - report any incidents to police',
+      'Interfaith events are common - great way to meet people',
+    ],
+    links: [
+      { title: 'Equality & Human Rights', url: 'https://www.equalityhumanrights.com' },
+      { title: 'Report Hate Crime', url: 'https://www.report-it.org.uk' },
+    ],
+  },
+  {
+    id: 'about-uk-government',
+    category: 'about-uk',
+    title: 'Government & Elections',
+    icon: 'bank',
+    summary: 'How the UK is governed',
+    content: [
+      'CONSTITUTIONAL MONARCHY: The UK has a King/Queen (currently King Charles III) as head of state, but Parliament holds political power.',
+      'PARLIAMENT: Based in Westminster, London. Consists of House of Commons (elected MPs) and House of Lords (appointed/hereditary).',
+      'PRIME MINISTER: Leader of the government, usually leader of the largest party in House of Commons.',
+      'DEVOLUTION: Scotland, Wales, and Northern Ireland have their own parliaments/assemblies with powers over education, health, etc.',
+      'ELECTIONS: General elections every 5 years (max). Local council elections more frequently.',
+      'VOTING: Must be 18+ and registered to vote. UK citizens, Commonwealth citizens, and Irish citizens resident in UK can vote.',
+      'POLITICAL PARTIES: Conservative, Labour, Liberal Democrats are main parties. SNP in Scotland, Plaid Cymru in Wales.',
+    ],
+    tips: [
+      'Register to vote at gov.uk/register-to-vote if eligible',
+      'Local councils handle bins, roads, planning, local services',
+      'MP (Member of Parliament) represents your area - you can contact them',
+      'Political neutrality expected in workplaces',
+    ],
+    links: [
+      { title: 'UK Parliament', url: 'https://www.parliament.uk' },
+      { title: 'Register to Vote', url: 'https://www.gov.uk/register-to-vote' },
+      { title: 'Find Your MP', url: 'https://members.parliament.uk/FindYourMP' },
+    ],
+  },
+  {
+    id: 'about-uk-public-holidays',
+    category: 'about-uk',
+    title: 'Public Holidays & Celebrations',
+    icon: 'calendar-star',
+    summary: 'Bank holidays and celebrations',
+    content: [
+      'BANK HOLIDAYS (England & Wales): New Year (1 Jan), Good Friday, Easter Monday, Early May, Spring (late May), Summer (late Aug), Christmas (25 Dec), Boxing Day (26 Dec).',
+      'SCOTLAND: Additional holidays - 2nd Jan, St Andrews Day (30 Nov). Some variations.',
+      'NORTHERN IRELAND: Additional - St Patricks Day (17 Mar), Orangemens Day (12 Jul).',
+      'CHRISTMAS: Major holiday. Most businesses closed 25-26 Dec. Many close early on Christmas Eve.',
+      'NEW YEAR: 1 Jan holiday. Hogmanay (New Years Eve) especially big in Scotland.',
+      'REMEMBRANCE DAY: 11 Nov (not a holiday but observed). 2 minutes silence at 11am. Poppies worn.',
+      'GUY FAWKES NIGHT: 5 Nov. Fireworks and bonfires. Not a holiday but widely celebrated.',
+    ],
+    tips: [
+      'Book travel/hotels early for bank holiday weekends',
+      'Shops often have reduced hours on bank holidays',
+      'Many people take holiday around Christmas/New Year',
+      'Schools have half-term breaks in Feb, May, Oct',
+    ],
+    links: [
+      { title: 'UK Bank Holidays', url: 'https://www.gov.uk/bank-holidays' },
+    ],
+  },
+
   // VISA SECTION
   {
     id: 'visa-share-code',
