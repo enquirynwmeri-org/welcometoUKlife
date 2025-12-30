@@ -101,3 +101,174 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Build a comprehensive mobile app (Android and iOS) for people new to the UK - UK Newcomer Guide app with features like journey tracking, document management, address management, weather, transport guides, and more."
+
+backend:
+  - task: "Health Check Endpoint"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/health returns {status: healthy}"
+
+  - task: "Weather API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/weather?city=London returns weather data successfully"
+
+  - task: "User Registration"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/auth/register creates user and returns JWT token"
+
+  - task: "User Login"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "POST /api/auth/login returns JWT token for valid credentials"
+
+  - task: "User Profile (Me)"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "GET /api/auth/me returns user data with valid token"
+
+frontend:
+  - task: "Home Screen with Weather"
+    implemented: true
+    working: true
+    file: "app/(tabs)/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Home screen displays weather based on user's home address or defaults to London"
+
+  - task: "Journey Feature"
+    implemented: true
+    working: true
+    file: "app/(tabs)/journey.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Interactive step-by-step journey guide for UK newcomers"
+
+  - task: "Guide Section"
+    implemented: true
+    working: true
+    file: "app/(tabs)/guide.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Guide categories and articles display correctly including reorganized transport section"
+
+  - task: "Profile with Address Management"
+    implemented: true
+    working: true
+    file: "app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Profile screen with multiple address management (Home, Work, etc.) with Google Maps integration"
+      - working: true
+        agent: "user"
+        comment: "User confirmed address feature was missing for logged-in users - fixed by adding My Addresses section to logged-in user view"
+
+  - task: "Documents Tab"
+    implemented: true
+    working: "NA"
+    file: "app/(tabs)/documents.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "UI implemented, document linking/sharing logic not yet connected"
+
+  - task: "Login Screen"
+    implemented: true
+    working: true
+    file: "app/(auth)/login.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Email/password login working. Google sign-in removed per user request."
+
+  - task: "Register Screen"
+    implemented: true
+    working: true
+    file: "app/(auth)/register.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Email/password registration working. Google sign-in removed per user request."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Home Screen with Weather"
+    - "Profile with Address Management"
+    - "Login Screen"
+    - "Register Screen"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Deployment Health Check - All core services running: Backend (healthy), Frontend (serving), MongoDB (connected). Key features implemented: Authentication (email only, Google removed), Weather API (location-based), Address Management, Journey Guide, Transport Section reorganized, Halal food info updated."
