@@ -2064,18 +2064,33 @@ export const enrollmentTasks: EnrollmentTask[] = [
 
 // Checklist items for newcomers
 export const checklistItems = [
+  // Arrival
   { id: 'register-address', title: 'Register your address', category: 'arrival' },
   { id: 'open-bank', title: 'Open a bank account', category: 'arrival' },
   { id: 'get-sim', title: 'Get a UK SIM card', category: 'arrival' },
   { id: 'register-gp', title: 'Register with a GP', category: 'arrival' },
+  // Work
   { id: 'apply-ni', title: 'Apply for NI number', category: 'work' },
+  { id: 'understand-rights', title: 'Understand your employment rights', category: 'work' },
+  // Housing
   { id: 'council-tax', title: 'Register for council tax', category: 'housing' },
   { id: 'setup-utilities', title: 'Set up utilities', category: 'housing' },
   { id: 'understand-bins', title: 'Understand bin collection', category: 'housing' },
+  // Transport
   { id: 'get-transport', title: 'Get transport card (Oyster/Railcard)', category: 'transport' },
+  { id: 'understand-driving', title: 'Understand UK driving rules', category: 'transport' },
+  // Family
+  { id: 'find-childcare', title: 'Research childcare options', category: 'family' },
+  { id: 'apply-school', title: 'Apply for school places', category: 'family' },
+  { id: 'claim-benefits', title: 'Check benefit eligibility', category: 'family' },
+  // Education
+  { id: 'check-qualifications', title: 'Check qualification recognition', category: 'education' },
+  { id: 'find-esol', title: 'Find English classes if needed', category: 'education' },
+  // Essential
   { id: 'learn-emergency', title: 'Learn emergency numbers', category: 'essential' },
   { id: 'register-embassy', title: 'Register with your embassy', category: 'essential' },
-  { id: 'understand-rights', title: 'Understand your employment rights', category: 'work' },
+  // Lifestyle
+  { id: 'join-library', title: 'Join local library', category: 'lifestyle' },
   { id: 'explore-area', title: 'Explore your local area', category: 'lifestyle' },
   { id: 'make-friends', title: 'Join local community groups', category: 'lifestyle' },
 ];
