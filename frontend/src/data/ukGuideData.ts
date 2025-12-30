@@ -2406,7 +2406,7 @@ export const enrollmentTasks: EnrollmentTask[] = [
         id: 'esol-1',
         title: 'Find local providers',
         description: 'Search for ESOL courses at local colleges',
-        link: 'https://www.gov.uk/improve-english-find-teacher',
+        link: 'https://nationalcareers.service.gov.uk/find-a-course/searchcourse?searchTerm=esol',
       },
       {
         id: 'esol-2',
