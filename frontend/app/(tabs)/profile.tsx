@@ -898,4 +898,51 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
+  // Backup section styles
+  backupSection: {
+    paddingHorizontal: 20,
+    marginBottom: 24,
+  },
+  backupCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 16,
+    padding: 20,
+  },
+  backupHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 12,
+  },
+  backupTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  backupText: {
+    fontSize: 14,
+    color: '#94A3B8',
+    lineHeight: 20,
+    marginBottom: 16,
+  },
+  backupLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 10,
+    gap: 12,
+  },
+  backupLinkText: {
+    flex: 1,
+    fontSize: 15,
+    color: '#FFFFFF',
+  },
+  backupTip: {
+    fontSize: 13,
+    color: '#FCD34D',
+    marginTop: 10,
+    lineHeight: 18,
+  },
 });
