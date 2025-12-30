@@ -250,6 +250,89 @@ export default function HomeScreen() {
           </View>
         </TouchableOpacity>
 
+        {/* My Area Section */}
+        <View style={styles.myAreaSection}>
+          <View style={styles.myAreaHeader}>
+            <View style={styles.myAreaTitleRow}>
+              <Ionicons name="location" size={20} color="#EF4444" />
+              <Text style={styles.myAreaTitle}>My Area</Text>
+            </View>
+            {userProfile.postcode ? (
+              <Text style={styles.myAreaPostcode}>{userProfile.postcode}</Text>
+            ) : (
+              <TouchableOpacity onPress={() => router.push('/(tabs)/profile')}>
+                <Text style={styles.myAreaSetup}>Set postcode →</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.localServicesScroll}>
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.ofcom.org.uk/phones-telecoms-and-internet/coverage')}
+            >
+              <Ionicons name="cellular" size={22} color="#3B82F6" />
+              <Text style={styles.localServiceText}>Mobile Coverage</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.ofcom.org.uk/phones-telecoms-and-internet/coverage/broadband-coverage-checker')}
+            >
+              <Ionicons name="wifi" size={22} color="#10B981" />
+              <Text style={styles.localServiceText}>Broadband</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.nhs.uk/service-search/find-a-gp')}
+            >
+              <Ionicons name="medical" size={22} color="#DC2626" />
+              <Text style={styles.localServiceText}>Find GP</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.nhs.uk/service-search/hospital')}
+            >
+              <Ionicons name="fitness" size={22} color="#EC4899" />
+              <Text style={styles.localServiceText}>Hospitals</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.gov.uk/school-performance-tables')}
+            >
+              <Ionicons name="school" size={22} color="#F59E0B" />
+              <Text style={styles.localServiceText}>Schools</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.traveline.info')}
+            >
+              <Ionicons name="bus" size={22} color="#8B5CF6" />
+              <Text style={styles.localServiceText}>Bus Routes</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.police.uk')}
+            >
+              <Ionicons name="shield" size={22} color="#64748B" />
+              <Text style={styles.localServiceText}>Crime Stats</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={styles.localServiceCard}
+              onPress={() => Linking.openURL('https://www.gov.uk/find-local-council')}
+            >
+              <Ionicons name="business" size={22} color="#0EA5E9" />
+              <Text style={styles.localServiceText}>Council</Text>
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
+
         {/* Progress Card */}
         {user && (
           <TouchableOpacity
