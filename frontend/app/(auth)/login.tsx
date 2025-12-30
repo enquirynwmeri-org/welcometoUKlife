@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../src/context/AuthContext';
+import { UKLogo } from '../../src/components/UKLogo';
 
 export default function LoginScreen() {
   const router = useRouter();
