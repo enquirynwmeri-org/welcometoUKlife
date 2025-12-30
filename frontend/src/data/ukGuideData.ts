@@ -2135,6 +2135,7 @@ export const guideItems: GuideItem[] = [
       'Vegetarian options are always halal-friendly',
     ],
     links: [
+      { title: 'KFC Halal Restaurant Finder', url: 'https://www.kfc.co.uk/halal' },
       { title: 'Zabihah - Halal Restaurant Finder', url: 'https://www.zabihah.com' },
       { title: 'HalalTrip', url: 'https://www.halaltrip.com' },
       { title: 'HMC UK', url: 'https://halalhmc.org' },
