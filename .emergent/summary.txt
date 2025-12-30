@@ -1,0 +1,190 @@
+<analysis>
+
+**original_problem_statement**: The user wants to build a comprehensive, fully functional mobile app (Android and iOS) for people new to the UK.
+
+PRODUCT REQUIREMENTS:
+The application should cover the following topics:
+- **Visa**: Share code information.
+- **Housing**: Overview of house types, utility bills, council tax, bin collection, renting vs. buying, finding agents, and other methods to find housing.
+- **Healthcare**: Overview, GP finder, and prescription system rules.
+- **Bank Account**: Overview, suggestions for high-street and virtual banks (with links), and how to send money internationally.
+- **Work**: Overview of rights and regulations, tips based on visa type, how to apply for a National Insurance (NI) number (with link), how to apply for a Disclosure and Barring Service (DBS) check (with link), and an overview of the UK tax system (including NI and how to claim it back if leaving the UK).
+- **Transport**: Information on driving licenses (provisional, full, motorbike), theory/practical tests, finding instructors, and an overview of other transport modes like cycling and e-bikes.
+- **Family & Education**: Overview of the education system, finding schools, university, adult education (e.g., English learning).
+- **Useful Info**: Day-to-day contacts, embassy links, routes to settlement (ILR), and how to open a business.
+- **Other Systems**: Overview of the police and solicitor systems.
+- **Features**:
+    - Task enrollment system with progress tracking.
+    - Document storage on the user's own device with a user-connected cloud backup.
+    - Both JWT-based custom authentication and guest/social login.
+    - Search functionality.
+    - Regional content for England, Scotland, Wales & NI.
+    - Personal tracking for important dates (e.g., visa expiry).
+    - Emergency quick-dial feature.
+
+**User's preferred language**: English
+
+**what currently exists?**
+A cross-platform Expo mobile app named UK Newcomer Guide has been developed with a FastAPI/MongoDB backend. The app features a tab-based navigation system: Home, Guide, Tasks, Tools, Checklist, and Profile. It includes extensive static content covering most of the user's requested topics, stored in a central data file. Key features implemented include JWT-based user registration/login, a guest mode, a task enrollment screen (UI only), an API for tracking task progress and document metadata, and a basic UI for personal date tracking on the profile screen.
+
+**Last working item**:
+    - Last item agent was working: The agent was in the middle of implementing several high-priority features identified during a critical analysis. It had just finished overwriting the  file to add UI components (date pickers and text inputs) for users to set their Visa Expiry Date and ILR Eligibility Date. It also added a new Wellbeing category and content.
+    - Status: IN PROGRESS
+    - Agent Testing Done: N
+    - Which testing method agent to use? both
+    - User Testing Done: N
+
+**All Pending/In progress Issue list**:
+  - Issue 1: The document management backend API has an Internal Server Error when retrieving documents due to a MongoDB  not being JSON serializable. This was fixed for the  endpoint, but the pattern may exist elsewhere. It should be reviewed. **(P2)**
+  
+  Issues Detail:
+  - Issue 1: 
+     - Attempted fixes: A helper function  was added to  and applied to the  GET endpoint, which resolved the immediate error.
+     - Next debug checklist: Review all backend endpoints in  that return data from MongoDB and ensure the  helper or a similar serialization method is used before returning the response.
+     - Why fix this issue and what will be achieved with the fix? To prevent  crashes on any endpoint that returns database documents, ensuring API stability.
+     - Status:  RESOLVED (for one endpoint), TESTING PENDING (for others)
+     - Is recurring issue? Y
+     - Should Test frontend/backend/both after fix? backend
+     - Blocked on other issue: None
+
+**In progress Task List**:
+  - Task 1: Complete the High-Priority Features implementation (P0)
+
+ Task Detail:
+  - Task 1: 
+     - Where to resume: The agent just added UI elements to . The next steps are to implement the backend logic and connect the frontend to it.
+     - What will be achieved with this? This will address major usability gaps identified in the agent's critical analysis, making the app significantly more useful and personalized.
+     - Status:  IN PROGRESS
+     - Should Test frontend/backend/both after fix? both
+     - Blocked on something: No
+
+**Upcoming and Future Tasks**
+  **Upcoming Tasks (P0):**
+   - **1. Implement Personal Tracking Logic:**
+      - **Backend:** Create  endpoints in  to save and retrieve  and  for the current user.
+      - **Frontend:** In , implement the  handlers to save the dates to the backend.
+      - **Frontend:** Create a Visa Countdown widget (e.g., in ) that uses the saved dates.
+   - **2. Implement Search Functionality:**
+      - **Frontend:** Implement the UI and logic in  and . The logic should filter the  array in .
+   - **3. Implement Regional Selector:**
+      - **Frontend:** Add a UI (e.g., in  or a startup modal) for the user to select their UK region (England, Scotland, Wales, NI).
+      - **Data:** Add a  tag to all relevant content in .
+      - **Frontend:** Filter content displayed throughout the app based on the selected region stored in a context or global state.
+   - **4. Implement Emergency Quick-Dial:**
+      - **Frontend:** Add a button (e.g., on ) that uses  to initiate a phone call to 999.
+   - **5. Add Wellbeing Tab:**
+      - **Frontend:** Add the new Wellbeing screen to the main tab navigator in . Ensure the icon is mapped correctly.
+   - **6. Add Last Updated Dates:**
+      - **Data:** Add a  field to all articles in .
+      - **Frontend:** Display this date on the article detail screen ().
+
+  **Future Tasks (P1/P2):**
+   - **Implement On-Device Document Storage (P1):** The user specifically requested documents be stored on the device. This requires using  to select files and  to copy them to the app's sandboxed directory. The backend should only store metadata and perhaps a cloud backup link.
+   - **Offline Mode (P1):** Cache the content from  and API responses for offline access.
+   - **Personalization Onboarding (P1):** Create an initial setup flow to ask users their visa type, location, etc., to tailor the app experience.
+   - **Multi-Language Support (P2):** Refactor content to support multiple languages.
+   - **Interactive Tools (P2):** Build calculators for tax, rent, benefits eligibility.
+   - **Push Notifications (P2):** Implement reminders for visa expiry, task deadlines, etc.
+
+**Completed work in this session**
+- **Initial Scaffolding:** Created the complete folder structure for the Expo frontend and FastAPI backend.
+- **Authentication:** Implemented JWT-based email/password registration and login, plus a Continue as Guest mode.
+- **Core UI:** Built a tab-based navigation with Home, Guide, Checklist, Tools, and Profile screens.
+- **Content Population:** Added a vast amount of content covering Housing, Visa, Healthcare, Banking, Work, and Transport into a central data file.
+- **Task Enrollment Feature:**
+    - Added a Tasks tab to the UI.
+    - Created backend endpoints to track task progress and save document metadata.
+    - Populated the app with enrollment tasks for driving licenses.
+- **Family & Education Expansion:**
+    - Added new categories and extensive content for Education, Family, Daily Life, and Community.
+    - Added new enrollment tasks for school admission and childcare.
+- **Critical Analysis:** Performed a detailed analysis of the app's gaps and created a prioritized roadmap for improvements.
+
+**Earlier issues found/mentioned but not fixed**
+- The project experienced severe and persistent metro bundler caching issues. The agent had to restart the expo service multiple times. This is a potential risk for the next agent. If changes do not appear, the first step should be expo: ERROR (not running)
+expo: started and/or [11:33:27] Starting project at /app/frontend.
+
+**Known issue recurrence from previous fork**
+- N/A
+
+**Code Architecture**
+
+
+**Key Technical Concepts**
+- **Frontend:** React Native, Expo, Expo Router, Zustand, Axios
+- **Backend:** Python, FastAPI
+- **Database:** MongoDB
+- **Architecture:** Full-stack monorepo with a monolithic content file () on the frontend.
+- **Authentication:** JWT for registered users, with a guest mode option.
+
+**key DB schema**
+  - **users**:
+    - : string (unique)
+    - : string
+    - : object (e.g., )
+    - : array of objects (e.g., )
+    - : object (e.g., ) - **Needs to be added**
+
+**changes in tech stack**
+  - None
+
+**All files of reference**
+- : The single file containing all backend logic. Will need modification for personal tracking endpoints.
+- : A massive file holding all static app content. Will need modification for regional tagging and last updated dates.
+- : Recently overwritten to add UI for personal tracking. Requires logic implementation.
+- : Recently overwritten. Likely intended to host the search bar, emergency button, and/or visa countdown widget. Needs verification and implementation.
+- : New file for search results screen, currently empty.
+- : New file for the search bar component, currently empty.
+- : Needs to be updated to add the Wellbeing tab.
+- : Manages global user state; may need to be updated to store the user's selected region.
+
+**Areas that need refactoring**:
+- The monolithic  file is becoming unmanageable. It should be broken down into smaller, category-specific files. For a more scalable solution, this content should be moved to the database and served via an API.
+
+**key api endpoints**
+- : (POST) User registration.
+- : (POST) User login.
+- : (GET) Get current user data.
+- : (POST) Update task progress for the current user.
+- : (POST) Save document metadata. (GET) Retrieve document metadata.
+- : (GET) Fetches currency exchange rates.
+
+**Critical Info for New Agent**
+- **Metro Cache Issues:** This project has a history of severe metro bundler caching problems. If you make changes and they don't appear in the preview, your first debugging step should be to restart the expo service with expo: stopped
+expo: started. Using [11:33:29] Starting project at /app/frontend is also a good practice.
+- **Monolithic Content:** Be aware that almost all text and structured content is hardcoded in . All content-related changes will happen in this file.
+- **On-Device Storage Not Implemented:** A key user requirement is for documents to be stored *on the device*. The current implementation only saves file *metadata* to the backend. This is a major pending feature.
+- **Immediate Task:** You are in the middle of a multi-part High-Priority feature implementation. The top priority is to finish the work started: implement the full logic for personal tracking, search, regionalization, and the emergency button.
+
+**documents created in this job**
+- N/A
+
+**Last 10 User Messages and any pending HUMAN messages**
+1. : User approved the plan to implement Search, Regionalization, Mental Health section, etc. (Status: **In Progress**)
+2. : User requested a critical analysis of the app. (Status: Completed)
+3. : User requested content on education and family. (Status: Completed)
+4. : User requested content on transport/licenses and a new task/document tracking feature. (Status: Completed)
+5. : User confirmed the choice of authentication methods. (Status: Completed)
+6. : User provided initial requirements clarification. (Status: Completed)
+
+**Project Health Check:**
+- **Broken:** The connection between the personal tracking UI on the profile page and the backend is non-existent. The Search and Wellbeing features have files created but are not implemented or integrated.
+- **Mocked:** All content is effectively mocked in the  file rather than being served from a database.
+
+**3rd Party Integrations**
+- None currently use external API keys, but the currency tool uses .
+
+**Testing status**
+  - Testing agent used after significant changes: NO
+  - Troubleshoot agent used after agent stuck in loop: NO
+  - Test files created: []
+  - Known regressions: []
+
+**Credentials to test flow:**
+- N/A (Can register a new user or use Continue as Guest)
+
+**What agent forgot to execute**
+- The agent has not yet implemented the core user request for **on-device document storage**. The current implementation only saves metadata to the server, which contradicts the user's explicit requirement.
+- The agent created the  screen but forgot to add it to the main tab navigator in , so it is currently inaccessible.
+
+</analysis>
