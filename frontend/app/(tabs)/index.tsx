@@ -23,15 +23,22 @@ const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 
 type Region = 'england' | 'scotland' | 'wales' | 'ni';
 
+interface SavedAddress {
+  id: string;
+  label: string;
+  addressLine1: string;
+  addressLine2?: string;
+  town: string;
+  postcode: string;
+}
+
 interface UserProfile {
   region: Region;
   visaExpiryDate?: string;
   visaType?: string;
   arrivalDate?: string;
   hasChildren?: boolean;
-  postcode?: string;
-  addressLine1?: string;
-  town?: string;
+  addresses?: SavedAddress[];
 }
 
 export default function HomeScreen() {
@@ -42,7 +49,7 @@ export default function HomeScreen() {
   const [showSearch, setShowSearch] = useState(false);
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [showRegionPicker, setShowRegionPicker] = useState(false);
-  const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england' });
+  const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england', addresses: [] });
   const [showEmergency, setShowEmergency] = useState(false);
   const [hasCheckedRegion, setHasCheckedRegion] = useState(false);
 
