@@ -44,6 +44,7 @@ export const guideCategories: GuideSection[] = [
   { id: 'work', title: 'Work & Employment', icon: 'briefcase', color: '#EA580C', description: 'NI number, DBS checks, tax system' },
   { id: 'education', title: 'Education', icon: 'school', color: '#0D9488', description: 'Schools, universities, adult learning' },
   { id: 'family', title: 'Family & Children', icon: 'account-child', color: '#DB2777', description: 'Childcare, schools, family support' },
+  { id: 'wellbeing', title: 'Wellbeing & Support', icon: 'heart', color: '#EC4899', description: 'Mental health, culture shock, crisis help' },
   { id: 'transport', title: 'Transport & Driving', icon: 'train-car', color: '#0891B2', description: 'Driving licence, transport options' },
   { id: 'daily', title: 'Daily Life', icon: 'cart', color: '#84CC16', description: 'Shopping, communication, culture' },
   { id: 'community', title: 'Community', icon: 'account-group', color: '#F97316', description: 'Integration, libraries, support' },
