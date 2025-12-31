@@ -15,7 +15,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../src/context/AuthContext';
-import { UKLogo } from '../../src/components/UKLogo';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -62,9 +61,12 @@ export default function LoginScreen() {
 
           {/* Header */}
           <View style={styles.header}>
-            <UKLogo size={70} showText={false} />
-            <Text style={styles.title}>Welcome Back</Text>
-            <Text style={styles.subtitle}>Sign in to your account</Text>
+            <View style={styles.logoContainer}>
+              <Text style={styles.flagEmoji}>🇬🇧</Text>
+            </View>
+            <Text style={styles.welcomeText}>Welcome to</Text>
+            <Text style={styles.title}>UK Life.</Text>
+            <Text style={styles.subtitle}>Sign in to continue your journey</Text>
           </View>
 
           {/* Form */}
@@ -109,7 +111,10 @@ export default function LoginScreen() {
               {isLoading ? (
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
-                <Text style={styles.loginButtonText}>Sign In</Text>
+                <>
+                  <Text style={styles.loginButtonText}>Sign In</Text>
+                  <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+                </>
               )}
             </TouchableOpacity>
 
@@ -117,17 +122,15 @@ export default function LoginScreen() {
             <View style={styles.registerContainer}>
               <Text style={styles.registerText}>Don't have an account? </Text>
               <TouchableOpacity onPress={() => router.push('/(auth)/register')}>
-                <Text style={styles.registerLink}>Sign Up</Text>
+                <Text style={styles.registerLink}>Create Free Account</Text>
               </TouchableOpacity>
             </View>
 
-            {/* Guest Link */}
-            <TouchableOpacity
-              style={styles.guestButton}
-              onPress={() => router.push('/(tabs)')}
-            >
-              <Text style={styles.guestButtonText}>Continue as Guest</Text>
-            </TouchableOpacity>
+            {/* Free Badge */}
+            <View style={styles.freeBadge}>
+              <Ionicons name="shield-checkmark" size={16} color="#10B981" />
+              <Text style={styles.freeBadgeText}>100% Free • Pro-Level Service • No Hidden Costs</Text>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -159,17 +162,27 @@ const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 40,
   },
-  iconContainer: {
+  logoContainer: {
     width: 80,
     height: 80,
-    borderRadius: 40,
-    backgroundColor: 'rgba(59, 130, 246, 0.15)',
+    borderRadius: 20,
+    backgroundColor: '#0f1f36',
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#3B82F6',
     marginBottom: 20,
   },
+  flagEmoji: {
+    fontSize: 38,
+  },
+  welcomeText: {
+    fontSize: 16,
+    color: '#94A3B8',
+    marginBottom: 4,
+  },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 8,
@@ -206,6 +219,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
   },
   loginButtonDisabled: {
     opacity: 0.7,
@@ -214,37 +230,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 18,
     fontWeight: '600',
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 24,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  dividerText: {
-    color: '#64748B',
-    paddingHorizontal: 16,
-    fontSize: 14,
-  },
-  googleButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    paddingVertical: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-    gap: 12,
-  },
-  googleButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
   },
   registerContainer: {
     flexDirection: 'row',
@@ -260,13 +245,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-  guestButton: {
-    marginTop: 16,
+  freeBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 32,
+    gap: 8,
+    backgroundColor: 'rgba(16, 185, 129, 0.1)',
     paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(16, 185, 129, 0.2)',
   },
-  guestButtonText: {
-    color: '#64748B',
-    fontSize: 14,
-    textAlign: 'center',
+  freeBadgeText: {
+    color: '#10B981',
+    fontSize: 12,
+    fontWeight: '500',
   },
 });
