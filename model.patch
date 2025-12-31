@@ -1,27 +1,48 @@
-diff --git a/frontend/src/data/ukGuideData.ts b/frontend/src/data/ukGuideData.ts
-index 0f0c558..c8916ee 100644
---- a/frontend/src/data/ukGuideData.ts
-+++ b/frontend/src/data/ukGuideData.ts
-@@ -65,8 +65,9 @@ export interface SavedAddress {
- }
+diff --git a/backend/server.py b/backend/server.py
+index c81ecca..ab9ca03 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -330,6 +330,11 @@ async def delete_document(doc_id: str, current_user: User = Depends(get_current_
+ async def root():
+     return {"message": "UK Newcomer Guide API", "version": "1.0.0"}
  
- export const guideCategories: GuideSection[] = [
--  { id: 'visa', title: 'Visa & Immigration', icon: 'card-account-details', color: '#4F46E5', description: 'Share codes, visa types, and immigration info' },
--  { id: 'housing', title: 'Housing', icon: 'home-city', color: '#059669', description: 'Find accommodation, utilities, council tax' },
-+  { id: 'about-uk', title: 'About UK', icon: 'earth', color: '#1E40AF', description: 'General info, weather, culture, government' },
-+  { id: 'visa', title: 'Visa & Immigration', icon: 'passport', color: '#2563EB', description: 'Share codes, visa types, status updates' },
-+  { id: 'housing', title: 'Housing', icon: 'home-city', color: '#059669', description: 'Renting, buying, utilities, council tax' },
-   { id: 'healthcare', title: 'Healthcare', icon: 'hospital-box', color: '#DC2626', description: 'NHS, GP registration, prescriptions' },
-   { id: 'banking', title: 'Banking', icon: 'bank', color: '#7C3AED', description: 'Bank accounts, money transfers' },
-   { id: 'work', title: 'Work & Employment', icon: 'briefcase', color: '#EA580C', description: 'NI number, DBS checks, tax system' },
-@@ -74,8 +75,8 @@ export const guideCategories: GuideSection[] = [
-   { id: 'family', title: 'Family & Children', icon: 'account-child', color: '#DB2777', description: 'Childcare, schools, family support' },
-   { id: 'wellbeing', title: 'Wellbeing & Support', icon: 'heart', color: '#EC4899', description: 'Mental health, culture shock, crisis help' },
-   { id: 'transport', title: 'Transport & Driving', icon: 'train-car', color: '#0891B2', description: 'Driving licence, transport options' },
--  { id: 'daily', title: 'Daily Life', icon: 'cart', color: '#84CC16', description: 'Shopping, communication, culture' },
--  { id: 'community', title: 'Community', icon: 'account-group', color: '#F97316', description: 'Integration, libraries, support' },
-+  { id: 'daily', title: 'Daily Life', icon: 'cart', color: '#84CC16', description: 'Shopping, pharmacies, food, culture' },
-+  { id: 'faith', title: 'Faith & Community', icon: 'account-group', color: '#F97316', description: 'Religious centres, ethnic food, diversity' },
-   { id: 'legal', title: 'Legal System', icon: 'scale-balance', color: '#BE185D', description: 'Police, solicitors, your rights' },
-   { id: 'useful', title: 'Useful Info', icon: 'information', color: '#4338CA', description: 'Embassy, settlement, business' },
- ];
++# Root-level health check for Kubernetes deployment
++@app.get("/health")
++async def root_health_check():
++    return {"status": "healthy"}
++
+ @api_router.get("/health")
+ async def health_check():
+     return {"status": "healthy"}
+diff --git a/model.patch b/model.patch
+index c0f9c72..e69de29 100644
+--- a/model.patch
++++ b/model.patch
+@@ -1,27 +0,0 @@
+-diff --git a/frontend/src/data/ukGuideData.ts b/frontend/src/data/ukGuideData.ts
+-index 0f0c558..c8916ee 100644
+---- a/frontend/src/data/ukGuideData.ts
+-+++ b/frontend/src/data/ukGuideData.ts
+-@@ -65,8 +65,9 @@ export interface SavedAddress {
+- }
+- 
+- export const guideCategories: GuideSection[] = [
+--  { id: 'visa', title: 'Visa & Immigration', icon: 'card-account-details', color: '#4F46E5', description: 'Share codes, visa types, and immigration info' },
+--  { id: 'housing', title: 'Housing', icon: 'home-city', color: '#059669', description: 'Find accommodation, utilities, council tax' },
+-+  { id: 'about-uk', title: 'About UK', icon: 'earth', color: '#1E40AF', description: 'General info, weather, culture, government' },
+-+  { id: 'visa', title: 'Visa & Immigration', icon: 'passport', color: '#2563EB', description: 'Share codes, visa types, status updates' },
+-+  { id: 'housing', title: 'Housing', icon: 'home-city', color: '#059669', description: 'Renting, buying, utilities, council tax' },
+-   { id: 'healthcare', title: 'Healthcare', icon: 'hospital-box', color: '#DC2626', description: 'NHS, GP registration, prescriptions' },
+-   { id: 'banking', title: 'Banking', icon: 'bank', color: '#7C3AED', description: 'Bank accounts, money transfers' },
+-   { id: 'work', title: 'Work & Employment', icon: 'briefcase', color: '#EA580C', description: 'NI number, DBS checks, tax system' },
+-@@ -74,8 +75,8 @@ export const guideCategories: GuideSection[] = [
+-   { id: 'family', title: 'Family & Children', icon: 'account-child', color: '#DB2777', description: 'Childcare, schools, family support' },
+-   { id: 'wellbeing', title: 'Wellbeing & Support', icon: 'heart', color: '#EC4899', description: 'Mental health, culture shock, crisis help' },
+-   { id: 'transport', title: 'Transport & Driving', icon: 'train-car', color: '#0891B2', description: 'Driving licence, transport options' },
+--  { id: 'daily', title: 'Daily Life', icon: 'cart', color: '#84CC16', description: 'Shopping, communication, culture' },
+--  { id: 'community', title: 'Community', icon: 'account-group', color: '#F97316', description: 'Integration, libraries, support' },
+-+  { id: 'daily', title: 'Daily Life', icon: 'cart', color: '#84CC16', description: 'Shopping, pharmacies, food, culture' },
+-+  { id: 'faith', title: 'Faith & Community', icon: 'account-group', color: '#F97316', description: 'Religious centres, ethnic food, diversity' },
+-   { id: 'legal', title: 'Legal System', icon: 'scale-balance', color: '#BE185D', description: 'Police, solicitors, your rights' },
+-   { id: 'useful', title: 'Useful Info', icon: 'information', color: '#4338CA', description: 'Embassy, settlement, business' },
+- ];
