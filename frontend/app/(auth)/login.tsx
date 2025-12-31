@@ -65,7 +65,7 @@ export default function LoginScreen() {
               <Text style={styles.flagEmoji}>🇬🇧</Text>
             </View>
             <Text style={styles.welcomeText}>Welcome to</Text>
-            <Text style={styles.title}>UK Life.</Text>
+            <Text style={styles.title}>Life in UK.</Text>
             <Text style={styles.subtitle}>Sign in to continue your journey</Text>
           </View>
 
