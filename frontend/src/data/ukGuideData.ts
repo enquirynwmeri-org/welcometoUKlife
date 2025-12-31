@@ -3233,7 +3233,7 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
     description: 'Reporting and first day preparations',
     tasks: [
       { id: 'wu-1', title: 'Gather required documents', description: 'Passport, visa/BRP, degree certificates, references', mandatory: true },
-      { id: 'wu-2', title: 'Complete right to work check', description: 'Employer must verify your visa status', mandatory: true, linkedSection: 'work' },
+      { id: 'wu-2', title: 'Complete right to work check', description: 'Employer must verify your visa status', mandatory: true, linkedSection: 'work-rights' },
       { id: 'wu-3', title: 'Provide bank details', description: 'For salary or student finance payments', mandatory: true },
       { id: 'wu-4', title: 'Get ID card/staff pass', description: 'Usually issued on first day', mandatory: true },
       { id: 'wu-5', title: 'Understand tax code', description: 'Check PAYE tax code on first payslip', mandatory: false, linkedSection: 'work-tax' },
@@ -3254,13 +3254,13 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
     description: 'Factors to consider for longer-term housing',
     tasks: [
       { id: 'hf-1', title: 'Consider commute', description: 'Calculate travel time and cost to work/uni', mandatory: true, linkedSection: 'transport-modes-compared' },
-      { id: 'hf-2', title: 'Check transport links', description: 'Tube/train stations, bus routes nearby', mandatory: true, linkedSection: 'transport' },
+      { id: 'hf-2', title: 'Check transport links', description: 'Tube/train stations, bus routes nearby', mandatory: true, linkedSection: 'transport-overview' },
       { id: 'hf-3', title: 'Research area safety', description: 'Check police.uk for local crime statistics', mandatory: true, link: 'https://www.police.uk' },
       { id: 'hf-4', title: 'Find local amenities', description: 'Supermarkets, GP, pharmacy, gym nearby', mandatory: false },
-      { id: 'hf-5', title: 'Consider schools', description: 'If you have children - check school catchment areas', mandatory: false, linkedSection: 'education' },
-      { id: 'hf-6', title: 'Check community', description: 'Cultural/religious centres, community groups', mandatory: false, linkedSection: 'community' },
+      { id: 'hf-5', title: 'Consider schools', description: 'If you have children - check school catchment areas', mandatory: false, linkedSection: 'education-find-school' },
+      { id: 'hf-6', title: 'Check community', description: 'Cultural/religious centres, community groups', mandatory: false, linkedSection: 'community-groups' },
       { id: 'hf-7', title: 'Research neighbourhood', description: 'Visit area at different times of day', mandatory: false },
-      { id: 'hf-8', title: 'Compare rental prices', description: 'Use Rightmove, Zoopla to check market rates', mandatory: true, linkedSection: 'housing-renting' },
+      { id: 'hf-8', title: 'Compare rental prices', description: 'Use Rightmove, Zoopla to check market rates', mandatory: true, linkedSection: 'housing-overview' },
     ],
     tips: [
       'Closer to work = less commute but higher rent',
