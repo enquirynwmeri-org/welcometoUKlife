@@ -274,18 +274,21 @@ export const guideItems: GuideItem[] = [
     summary: 'Understanding UK housing market and options',
     content: [
       'The UK housing market offers various options: renting, buying, and shared accommodation.',
+      'SHORT-STAY OPTIONS: For your first days/weeks, book a hotel, serviced apartment, or Airbnb. This gives you time to find proper accommodation.',
       'Common property types: Flat/Apartment, Terraced House, Semi-detached House, Detached House, Studio, HMO (House in Multiple Occupation).',
       'Rental costs vary significantly by location - London is most expensive, followed by South East.',
       'Most rentals require: deposit (usually 5 weeks rent), first month rent in advance, references, and proof of right to rent.',
       'Tenancy agreements are typically 6-12 months initially, then can become periodic (rolling monthly).',
     ],
     tips: [
+      'Book short-stay accommodation before arriving - gives you a base to search',
       'Always get a written tenancy agreement',
       'Check the EPC (Energy Performance Certificate) rating',
       'Take photos of property condition when moving in',
       'Ensure deposit is protected in a government scheme',
     ],
     links: [
+      { title: 'Book Short Stay Accommodation', url: 'https://www.trip.com/t/A6FN5azauS2' },
       { title: 'Rightmove', url: 'https://www.rightmove.co.uk' },
       { title: 'Zoopla', url: 'https://www.zoopla.co.uk' },
       { title: 'SpareRoom', url: 'https://www.spareroom.co.uk' },
