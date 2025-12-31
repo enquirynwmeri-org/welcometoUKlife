@@ -3190,7 +3190,7 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
     description: 'Priority tasks in your first 7 days',
     tasks: [
       { id: 'fw-1', title: 'Get working SIM', description: 'If not already done - need UK number for everything', mandatory: true },
-      { id: 'fw-2', title: 'Open bank account', description: 'Monzo/Starling easiest for newcomers - apply online', mandatory: true, linkedSection: 'banking' },
+      { id: 'fw-2', title: 'Open bank account', description: 'Monzo/Starling easiest for newcomers - apply online', mandatory: true, linkedSection: 'banking-digital' },
       { id: 'fw-3', title: 'Register with GP', description: 'Find local GP surgery and register', mandatory: true, linkedSection: 'healthcare-gp' },
       { id: 'fw-4', title: 'Apply for NI number', description: 'Call DWP to start application if working', mandatory: true, linkedSection: 'work-ni-number' },
       { id: 'fw-5', title: 'Get Oyster/transport card', description: 'If in London - or railcard for train travel', mandatory: false, linkedSection: 'transport-tfl-london' },
@@ -3211,12 +3211,12 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
     title: 'Settling Into Your Home',
     description: 'Making your accommodation comfortable',
     tasks: [
-      { id: 'st-1', title: 'Understand your tenancy', description: 'Read contract, know notice period, deposit protection', mandatory: true, linkedSection: 'housing-renting' },
+      { id: 'st-1', title: 'Understand your tenancy', description: 'Read contract, know notice period, deposit protection', mandatory: true, linkedSection: 'housing-overview' },
       { id: 'st-2', title: 'Set up utilities', description: 'If not included - gas, electric, water, internet', mandatory: true, linkedSection: 'housing-utilities' },
       { id: 'st-3', title: 'Get contents insurance', description: 'Protect your belongings - often included in bank accounts', mandatory: false },
-      { id: 'st-4', title: 'Learn bin collection', description: 'Check council website for collection days and recycling rules', mandatory: true, linkedSection: 'housing-council-tax' },
+      { id: 'st-4', title: 'Learn bin collection', description: 'Check council website for collection days and recycling rules', mandatory: true, linkedSection: 'housing-bins' },
       { id: 'st-5', title: 'Buy essentials', description: 'Bedding, kitchen items, cleaning supplies from Primark, IKEA, supermarkets', mandatory: false },
-      { id: 'st-6', title: 'Register for council tax', description: 'May be included in rent, check and register if needed', mandatory: false },
+      { id: 'st-6', title: 'Register for council tax', description: 'May be included in rent, check and register if needed', mandatory: false, linkedSection: 'housing-council-tax' },
       { id: 'st-7', title: 'Set up WiFi', description: 'Compare broadband deals - many offer new customer discounts', mandatory: false },
     ],
     tips: [
