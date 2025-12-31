@@ -22,18 +22,12 @@ export default function RegisterScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleRegister = async () => {
-    if (!name || !email || !password || !confirmPassword) {
+    if (!name || !email || !password) {
       Alert.alert('Error', 'Please fill in all fields');
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      Alert.alert('Error', 'Passwords do not match');
       return;
     }
 
@@ -73,11 +67,24 @@ export default function RegisterScreen() {
 
           {/* Header */}
           <View style={styles.header}>
-            <View style={styles.iconContainer}>
-              <Ionicons name="person-add" size={40} color="#3B82F6" />
+            <View style={styles.logoContainer}>
+              <Text style={styles.flagEmoji}>🇬🇧</Text>
+              <View style={styles.crownBadge}>
+                <Text style={styles.crownEmoji}>👑</Text>
+              </View>
             </View>
-            <Text style={styles.title}>Create Account</Text>
-            <Text style={styles.subtitle}>Start your UK journey today</Text>
+            <Text style={styles.welcomeText}>Join</Text>
+            <Text style={styles.title}>UK Life.</Text>
+            <Text style={styles.subtitle}>Create your free account and start your UK journey</Text>
+          </View>
+
+          {/* Free Badge */}
+          <View style={styles.freeBanner}>
+            <Ionicons name="gift" size={20} color="#FCD34D" />
+            <View style={styles.freeBannerText}>
+              <Text style={styles.freeBannerTitle}>100% FREE Forever</Text>
+              <Text style={styles.freeBannerSubtitle}>Full pro-level features, no payment required</Text>
+            </View>
           </View>
 
           {/* Form */}
@@ -90,7 +97,6 @@ export default function RegisterScreen() {
                 placeholderTextColor="#64748B"
                 value={name}
                 onChangeText={setName}
-                autoCapitalize="words"
               />
             </View>
 
@@ -126,18 +132,6 @@ export default function RegisterScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={styles.inputContainer}>
-              <Ionicons name="lock-closed-outline" size={20} color="#64748B" style={styles.inputIcon} />
-              <TextInput
-                style={styles.input}
-                placeholder="Confirm Password"
-                placeholderTextColor="#64748B"
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry={!showPassword}
-              />
-            </View>
-
             <TouchableOpacity
               style={[styles.registerButton, isLoading && styles.registerButtonDisabled]}
               onPress={handleRegister}
@@ -146,7 +140,10 @@ export default function RegisterScreen() {
               {isLoading ? (
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
-                <Text style={styles.registerButtonText}>Create Account</Text>
+                <>
+                  <Text style={styles.registerButtonText}>Create Free Account</Text>
+                  <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+                </>
               )}
             </TouchableOpacity>
 
@@ -156,6 +153,27 @@ export default function RegisterScreen() {
               <TouchableOpacity onPress={() => router.push('/(auth)/login')}>
                 <Text style={styles.loginLink}>Sign In</Text>
               </TouchableOpacity>
+            </View>
+
+            {/* What you get */}
+            <View style={styles.benefitsSection}>
+              <Text style={styles.benefitsTitle}>What you'll get:</Text>
+              <View style={styles.benefitItem}>
+                <Ionicons name="checkmark-circle" size={18} color="#10B981" />
+                <Text style={styles.benefitText}>Step-by-step settlement guide</Text>
+              </View>
+              <View style={styles.benefitItem}>
+                <Ionicons name="checkmark-circle" size={18} color="#10B981" />
+                <Text style={styles.benefitText}>50+ detailed guides on UK life</Text>
+              </View>
+              <View style={styles.benefitItem}>
+                <Ionicons name="checkmark-circle" size={18} color="#10B981" />
+                <Text style={styles.benefitText}>Document checklist & tracking</Text>
+              </View>
+              <View style={styles.benefitItem}>
+                <Ionicons name="checkmark-circle" size={18} color="#10B981" />
+                <Text style={styles.benefitText}>Local area information</Text>
+              </View>
             </View>
           </View>
         </ScrollView>
@@ -186,26 +204,78 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     marginTop: 10,
-    marginBottom: 30,
-  },
-  iconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: 'rgba(59, 130, 246, 0.15)',
-    justifyContent: 'center',
-    alignItems: 'center',
     marginBottom: 20,
   },
+  logoContainer: {
+    width: 80,
+    height: 80,
+    borderRadius: 20,
+    backgroundColor: '#0f1f36',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#3B82F6',
+    marginBottom: 16,
+    position: 'relative',
+  },
+  flagEmoji: {
+    fontSize: 38,
+  },
+  crownBadge: {
+    position: 'absolute',
+    top: -8,
+    right: -8,
+    backgroundColor: '#FCD34D',
+    borderRadius: 12,
+    padding: 3,
+    minWidth: 24,
+    minHeight: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  crownEmoji: {
+    fontSize: 12,
+  },
+  welcomeText: {
+    fontSize: 16,
+    color: '#94A3B8',
+    marginBottom: 4,
+  },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#FFFFFF',
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 14,
     color: '#94A3B8',
+    textAlign: 'center',
+    paddingHorizontal: 20,
+  },
+  freeBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(252, 211, 77, 0.1)',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: 'rgba(252, 211, 77, 0.2)',
+    gap: 12,
+  },
+  freeBannerText: {
+    flex: 1,
+  },
+  freeBannerTitle: {
+    color: '#FCD34D',
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  freeBannerSubtitle: {
+    color: '#94A3B8',
+    fontSize: 12,
+    marginTop: 2,
   },
   form: {
     flex: 1,
@@ -216,7 +286,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
     borderRadius: 12,
     paddingHorizontal: 16,
-    marginBottom: 16,
+    marginBottom: 14,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.1)',
   },
@@ -235,6 +305,14 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+    shadowColor: '#3B82F6',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
   registerButtonDisabled: {
     opacity: 0.7,
@@ -244,41 +322,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
   },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 24,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  dividerText: {
-    color: '#64748B',
-    paddingHorizontal: 16,
-    fontSize: 14,
-  },
-  googleButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    paddingVertical: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-    gap: 12,
-  },
-  googleButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '500',
-  },
   loginContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 24,
+    marginTop: 20,
   },
   loginText: {
     color: '#94A3B8',
@@ -288,5 +335,29 @@ const styles = StyleSheet.create({
     color: '#3B82F6',
     fontSize: 14,
     fontWeight: '600',
+  },
+  benefitsSection: {
+    marginTop: 28,
+    backgroundColor: 'rgba(255, 255, 255, 0.03)',
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.06)',
+  },
+  benefitsTitle: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  benefitItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 10,
+  },
+  benefitText: {
+    color: '#CBD5E1',
+    fontSize: 14,
   },
 });
