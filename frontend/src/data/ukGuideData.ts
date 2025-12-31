@@ -3073,7 +3073,7 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
     description: 'Essential preparations before leaving your country',
     tasks: [
       { id: 'ba-1', title: 'Check visa status', description: 'Ensure your visa is valid and printed/downloaded', mandatory: true, linkedSection: 'visa-share-code' },
-      { id: 'ba-2', title: 'Book accommodation', description: 'At least first week - hotel, Airbnb, or arranged housing', mandatory: true, linkedSection: 'housing-overview' },
+      { id: 'ba-2', title: 'Book accommodation', description: 'At least first week - hotel, Airbnb, or short-stay apartment', mandatory: true, link: 'https://www.trip.com/t/A6FN5azauS2' },
       { id: 'ba-3', title: 'Arrange airport transfer', description: 'Know how you will get from airport to accommodation', mandatory: true, linkedSection: 'transport-modes-compared' },
       { id: 'ba-4', title: 'Get travel insurance', description: 'Cover medical emergencies until NHS access', mandatory: true },
       { id: 'ba-5', title: 'Inform your bank', description: 'Tell bank you are traveling, check international fees', mandatory: true },
