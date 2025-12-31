@@ -326,14 +326,18 @@ async def delete_document(doc_id: str, current_user: User = Depends(get_current_
 
 # ======================= CONTENT ROUTES =======================
 
-@api_router.get("/")
-async def root():
-    return {"message": "UK Newcomer Guide API", "version": "1.0.0"}
+@app.get("/")
+async def app_root():
+    return {"message": "UK Newcomer Guide API", "version": "1.0.0", "status": "running"}
 
 # Root-level health check for Kubernetes deployment
 @app.get("/health")
 async def root_health_check():
     return {"status": "healthy"}
+
+@api_router.get("/")
+async def api_root():
+    return {"message": "UK Newcomer Guide API", "version": "1.0.0"}
 
 @api_router.get("/health")
 async def health_check():
