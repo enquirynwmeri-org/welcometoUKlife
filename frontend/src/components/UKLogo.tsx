@@ -19,7 +19,7 @@ export const UKLogo: React.FC<UKLogoProps> = ({ size = 80, showText = true }) =>
       
       {showText && (
         <View style={styles.textContainer}>
-          <Text style={styles.title}>UK Newcomer Guide</Text>
+          <Text style={styles.title}>UK Life.</Text>
           <Text style={styles.subtitle}>Your Settlement Companion</Text>
         </View>
       )}
