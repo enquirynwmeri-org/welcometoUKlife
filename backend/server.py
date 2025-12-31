@@ -330,6 +330,11 @@ async def delete_document(doc_id: str, current_user: User = Depends(get_current_
 async def root():
     return {"message": "UK Newcomer Guide API", "version": "1.0.0"}
 
+# Root-level health check for Kubernetes deployment
+@app.get("/health")
+async def root_health_check():
+    return {"status": "healthy"}
+
 @api_router.get("/health")
 async def health_check():
     return {"status": "healthy"}
