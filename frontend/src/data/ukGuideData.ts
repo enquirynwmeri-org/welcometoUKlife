@@ -3087,6 +3087,7 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
       { id: 'ba-10', title: 'Download essential apps', description: 'Google Maps, WhatsApp, banking app, Citymapper', mandatory: false },
     ],
     tips: [
+      'Book short-stay accommodation early - hotels or serviced apartments give you time to explore areas',
       'eSIM is often cheaper than buying SIM at airport',
       'Compare eSIM providers: Airalo, Holafly, GiffGaff eSIM',
       'Keep paper copies of documents as backup',
