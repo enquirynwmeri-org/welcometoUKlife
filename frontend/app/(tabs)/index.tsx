@@ -134,24 +134,8 @@ export default function HomeScreen() {
     }
   };
 
-  const getWeatherLocation = (): string => {
-    // Try to get home address town first
-    const homeAddress = userProfile.addresses?.find(addr => addr.label === 'Home');
-    if (homeAddress?.town) {
-      return homeAddress.town;
-    }
-    // Fall back to any address with a town
-    const anyAddress = userProfile.addresses?.find(addr => addr.town);
-    if (anyAddress?.town) {
-      return anyAddress.town;
-    }
-    // Default to London
-    return 'London';
-  };
-
-  const fetchWeather = async () => {
+  const fetchWeather = async (location: string) => {
     try {
-      const location = getWeatherLocation();
       const response = await axios.get(`${API_URL}/api/weather?city=${encodeURIComponent(location)}`);
       setWeather(response.data);
     } catch (error) {
