@@ -51,8 +51,8 @@ export default function DealsScreen() {
               <Text style={styles.cardTitle}>Lloyds</Text>
               <Text style={styles.cardDesc}>UK's largest</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.barclays.co.uk/current-accounts/')}>
-              <Text style={styles.cardTitle}>Barclays</Text>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.natwest.com/current-accounts.html')}>
+              <Text style={styles.cardTitle}>NatWest</Text>
               <Text style={styles.cardDesc}>High street</Text>
             </TouchableOpacity>
           </View>
