@@ -55,9 +55,18 @@ export default function DealsScreen() {
           <Text style={styles.headerSubtitle}>Compare & save on everything in the UK</Text>
           <View style={styles.tipBanner}>
             <Ionicons name="bulb" size={18} color="#FCD34D" />
-            <Text style={styles.tipText}>
-              UK Rule: Always compare before you buy - save £100s every year!
-            </Text>
+            <View style={styles.marqueeContainer}>
+              <Animated.View 
+                style={[
+                  styles.marqueeContent,
+                  { transform: [{ translateX: scrollX }] }
+                ]}
+              >
+                <Text style={styles.marqueeText}>
+                  {wisdomTips.join('   •   ')}   •   {wisdomTips.join('   •   ')}
+                </Text>
+              </Animated.View>
+            </View>
           </View>
         </View>
 
