@@ -308,13 +308,54 @@ export default function DealsScreen() {
           </View>
         </View>
 
+        {/* Financial Wisdom Section */}
+        <View style={styles.wisdomSection}>
+          <Text style={styles.wisdomSectionTitle}>💰 Financial Wisdom for UK Life</Text>
+          <View style={styles.wisdomCard}>
+            <Text style={styles.wisdomEmoji}>🔍</Text>
+            <View style={styles.wisdomTextContainer}>
+              <Text style={styles.wisdomCardTitle}>ALWAYS Compare</Text>
+              <Text style={styles.wisdomCardText}>Never accept the first price. 5 minutes comparing can save you £100s</Text>
+            </View>
+          </View>
+          <View style={styles.wisdomCard}>
+            <Text style={styles.wisdomEmoji}>🛒</Text>
+            <View style={styles.wisdomTextContainer}>
+              <Text style={styles.wisdomCardTitle}>Buy Only What You Need</Text>
+              <Text style={styles.wisdomCardText}>Wants can wait. Needs come first. Don't let sales trick you</Text>
+            </View>
+          </View>
+          <View style={styles.wisdomCard}>
+            <Text style={styles.wisdomEmoji}>🐷</Text>
+            <View style={styles.wisdomTextContainer}>
+              <Text style={styles.wisdomCardTitle}>Save for Your Future</Text>
+              <Text style={styles.wisdomCardText}>Emergency fund, pension, rainy days - your future self will thank you</Text>
+            </View>
+          </View>
+          <View style={styles.wisdomCard}>
+            <Text style={styles.wisdomEmoji}>♻️</Text>
+            <View style={styles.wisdomTextContainer}>
+              <Text style={styles.wisdomCardTitle}>Don't Waste</Text>
+              <Text style={styles.wisdomCardText}>Every penny saved is a penny earned. Small savings add up to big amounts</Text>
+            </View>
+          </View>
+          <View style={styles.wisdomCard}>
+            <Text style={styles.wisdomEmoji}>📅</Text>
+            <View style={styles.wisdomTextContainer}>
+              <Text style={styles.wisdomCardTitle}>Review & Switch</Text>
+              <Text style={styles.wisdomCardText}>Set reminders before contracts end. Never auto-renew without checking</Text>
+            </View>
+          </View>
+        </View>
+
         {/* Pro Tips */}
         <View style={styles.tipSection}>
-          <Text style={styles.tipSectionTitle}>💡 Pro Tips</Text>
-          <Text style={styles.tipItem}>• Set reminders before contracts renew</Text>
-          <Text style={styles.tipItem}>• Use cashback sites for ALL purchases</Text>
-          <Text style={styles.tipItem}>• Never auto-renew - always compare first</Text>
-          <Text style={styles.tipItem}>• Check rates on multiple sites before transferring money</Text>
+          <Text style={styles.tipSectionTitle}>✨ Quick Tips</Text>
+          <Text style={styles.tipItem}>• Compare prices on 2-3 sites before every purchase</Text>
+          <Text style={styles.tipItem}>• Use cashback sites for ALL online shopping</Text>
+          <Text style={styles.tipItem}>• Cook at home - eating out is expensive in UK</Text>
+          <Text style={styles.tipItem}>• Walk or cycle for short trips - save on transport</Text>
+          <Text style={styles.tipItem}>• Build an emergency fund of 3-6 months expenses</Text>
         </View>
 
         <View style={{ height: 100 }} />
