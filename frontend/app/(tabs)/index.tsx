@@ -46,7 +46,6 @@ interface UserProfile {
 export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuth();
-  const [weather, setWeather] = useState<any>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const [searchResults, setSearchResults] = useState<any[]>([]);
@@ -54,64 +53,10 @@ export default function HomeScreen() {
   const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england', addresses: [] });
   const [showEmergency, setShowEmergency] = useState(false);
   const [hasCheckedRegion, setHasCheckedRegion] = useState(false);
-  const [weatherLocation, setWeatherLocation] = useState<string>('London');
-  const [locationSource, setLocationSource] = useState<'gps' | 'home' | 'default'>('default');
 
   useEffect(() => {
     loadUserProfile();
-    getCurrentLocationWeather();
   }, []);
-
-  // Fetch weather when location is determined
-  useEffect(() => {
-    if (weatherLocation) {
-      fetchWeather(weatherLocation);
-    }
-  }, [weatherLocation]);
-
-  // Update weather location when profile loads (fallback to home if no GPS)
-  useEffect(() => {
-    if (locationSource === 'default' && userProfile.addresses?.length) {
-      const homeAddress = userProfile.addresses.find(addr => addr.label === 'Home');
-      if (homeAddress?.town) {
-        setWeatherLocation(homeAddress.town);
-        setLocationSource('home');
-      }
-    }
-  }, [userProfile]);
-
-  const getCurrentLocationWeather = async () => {
-    try {
-      // Request location permission
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      
-      if (status !== 'granted') {
-        console.log('Location permission denied, using home address');
-        return; // Will fallback to home address via useEffect
-      }
-
-      // Get current position
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-
-      // Reverse geocode to get city name
-      const [address] = await Location.reverseGeocodeAsync({
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-      });
-
-      if (address?.city || address?.subregion || address?.region) {
-        const cityName = address.city || address.subregion || address.region || 'London';
-        setWeatherLocation(cityName);
-        setLocationSource('gps');
-        console.log('Weather location from GPS:', cityName);
-      }
-    } catch (error) {
-      console.log('Could not get current location, using fallback:', error);
-      // Will fallback to home address via useEffect
-    }
-  };
 
   const loadUserProfile = async () => {
     try {
