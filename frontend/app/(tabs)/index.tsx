@@ -884,10 +884,20 @@ const styles = StyleSheet.create({
   weatherRight: {
     alignItems: 'flex-end',
   },
+  weatherCityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   weatherCity: {
     fontSize: 16,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  locationBadge: {
+    backgroundColor: 'rgba(148, 163, 184, 0.2)',
+    borderRadius: 8,
+    padding: 4,
   },
   weatherDetails: {
     fontSize: 12,
