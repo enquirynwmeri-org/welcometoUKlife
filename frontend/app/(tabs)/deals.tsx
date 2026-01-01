@@ -197,9 +197,9 @@ export default function DealsScreen() {
               <Text style={styles.cardTitle}>Premier Inn</Text>
               <Text style={styles.cardDesc}>Quality budget</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.booking.com')}>
-              <Text style={styles.cardTitle}>Booking.com</Text>
-              <Text style={styles.cardDesc}>All hotels</Text>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.hotels.com')}>
+              <Text style={styles.cardTitle}>Hotels.com</Text>
+              <Text style={styles.cardDesc}>Rewards program</Text>
             </TouchableOpacity>
           </View>
         </View>
