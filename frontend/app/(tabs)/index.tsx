@@ -229,10 +229,43 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </View>
           
-          <View style={styles.smartSavingsAdvice}>
-            <Text style={styles.adviceText}>
-              💡 <Text style={styles.adviceBold}>UK Rule:</Text> Always compare - never accept the first price!
-            </Text>
+          {/* Rotating Wisdom Banner */}
+          <View style={styles.wisdomBanner}>
+            <View style={styles.wisdomIconContainer}>
+              <Ionicons name="bulb" size={24} color="#FCD34D" />
+            </View>
+            <View style={styles.wisdomContent}>
+              <Text style={styles.wisdomTitle}>💰 Golden Rules of UK Life</Text>
+              <ScrollView 
+                horizontal 
+                showsHorizontalScrollIndicator={false}
+                pagingEnabled
+                style={styles.wisdomScroll}
+              >
+                <View style={styles.wisdomSlide}>
+                  <Text style={styles.wisdomText}>🔍 ALWAYS compare prices - never accept the first offer!</Text>
+                </View>
+                <View style={styles.wisdomSlide}>
+                  <Text style={styles.wisdomText}>🛒 Buy only what you NEED - wants can wait</Text>
+                </View>
+                <View style={styles.wisdomSlide}>
+                  <Text style={styles.wisdomText}>🐷 Save for emergencies, future & pension - your future self will thank you</Text>
+                </View>
+                <View style={styles.wisdomSlide}>
+                  <Text style={styles.wisdomText}>♻️ Don't waste - every penny saved is a penny earned</Text>
+                </View>
+                <View style={styles.wisdomSlide}>
+                  <Text style={styles.wisdomText}>📊 Compare rates on EVERYTHING - SIM, energy, insurance, remittance</Text>
+                </View>
+              </ScrollView>
+              <View style={styles.wisdomDots}>
+                <View style={styles.wisdomDot} />
+                <View style={styles.wisdomDot} />
+                <View style={styles.wisdomDot} />
+                <View style={styles.wisdomDot} />
+                <View style={styles.wisdomDot} />
+              </View>
+            </View>
           </View>
 
           {/* Quick Featured Cards */}
