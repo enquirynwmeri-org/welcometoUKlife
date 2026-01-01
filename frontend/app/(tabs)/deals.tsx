@@ -531,4 +531,47 @@ const styles = StyleSheet.create({
     color: '#CBD5E1',
     lineHeight: 22,
   },
+  // Financial Wisdom Section
+  wisdomSection: {
+    marginHorizontal: 20,
+    marginBottom: 20,
+    backgroundColor: 'rgba(252, 211, 77, 0.05)',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(252, 211, 77, 0.15)',
+  },
+  wisdomSectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#FCD34D',
+    marginBottom: 16,
+    textAlign: 'center',
+  },
+  wisdomCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    marginBottom: 14,
+    paddingBottom: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255, 255, 255, 0.05)',
+  },
+  wisdomEmoji: {
+    fontSize: 24,
+  },
+  wisdomTextContainer: {
+    flex: 1,
+  },
+  wisdomCardTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 2,
+  },
+  wisdomCardText: {
+    fontSize: 12,
+    color: '#94A3B8',
+    lineHeight: 18,
+  },
 });
