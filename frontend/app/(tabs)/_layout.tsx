@@ -63,15 +63,6 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="deals"
-        options={{
-          title: 'Deals',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="pricetag" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="calendar"
         options={{
           title: 'Calendar',
@@ -87,6 +78,13 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person" size={size} color={color} />
           ),
+        }}
+      />
+      {/* Deals accessible from home screen button */}
+      <Tabs.Screen
+        name="deals"
+        options={{
+          href: null,
         }}
       />
       {/* Hidden tabs - accessible via navigation but not in tab bar */}
