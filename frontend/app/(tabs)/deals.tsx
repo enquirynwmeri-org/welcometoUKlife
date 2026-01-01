@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Linking,
+  Animated,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -13,6 +14,33 @@ import { Ionicons } from '@expo/vector-icons';
 
 export default function DealsScreen() {
   const router = useRouter();
+  const scrollX = useRef(new Animated.Value(0)).current;
+  
+  // Wisdom tips for deals page
+  const wisdomTips = [
+    "🔍 ALWAYS compare prices before buying",
+    "💰 Save first, spend later",
+    "📊 Check comparison sites for best rates",
+    "♻️ Every penny saved is a penny earned",
+    "🏷️ Look for student & newcomer discounts",
+  ];
+
+  useEffect(() => {
+    const contentWidth = wisdomTips.join('   •   ').length * 8;
+    
+    const startAnimation = () => {
+      scrollX.setValue(0);
+      Animated.loop(
+        Animated.timing(scrollX, {
+          toValue: -contentWidth,
+          duration: 20000,
+          useNativeDriver: true,
+        })
+      ).start();
+    };
+    
+    startAnimation();
+  }, []);
 
   const openLink = (url: string) => {
     Linking.openURL(url);
