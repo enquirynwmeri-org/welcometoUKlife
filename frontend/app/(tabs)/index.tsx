@@ -9,11 +9,13 @@ import {
   Modal,
   Linking,
   Alert,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Location from 'expo-location';
 import { useAuth } from '../../src/context/AuthContext';
 import { guideCategories, guideItems, checklistItems } from '../../src/data/ukGuideData';
 import { UKLogoCompact } from '../../src/components/UKLogo';
