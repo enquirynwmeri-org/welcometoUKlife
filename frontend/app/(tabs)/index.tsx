@@ -303,7 +303,16 @@ export default function HomeScreen() {
             </View>
           </View>
           <View style={styles.weatherRight}>
-            <Text style={styles.weatherCity}>{weather?.city || 'London'}</Text>
+            <View style={styles.weatherCityRow}>
+              <Text style={styles.weatherCity}>{weatherLocation}</Text>
+              <View style={styles.locationBadge}>
+                <Ionicons 
+                  name={locationSource === 'gps' ? 'navigate' : locationSource === 'home' ? 'home' : 'location'} 
+                  size={10} 
+                  color="#94A3B8" 
+                />
+              </View>
+            </View>
             <Text style={styles.weatherDetails}>Humidity: {weather?.humidity || '--'}%</Text>
             <View style={styles.weatherLinkContainer}>
               <Text style={styles.weatherLink}>Met Office</Text>
