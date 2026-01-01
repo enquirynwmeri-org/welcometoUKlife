@@ -1,0 +1,493 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Linking,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+
+export default function DealsScreen() {
+  const router = useRouter();
+
+  const openLink = (url: string) => {
+    Linking.openURL(url);
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Smart Savings Hub</Text>
+          <Text style={styles.headerSubtitle}>Compare & save on everything in the UK</Text>
+          <View style={styles.tipBanner}>
+            <Ionicons name="bulb" size={18} color="#FCD34D" />
+            <Text style={styles.tipText}>
+              UK Rule: Always compare before you buy - save £100s every year!
+            </Text>
+          </View>
+        </View>
+
+        {/* BANKING SECTION */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="wallet" size={22} color="#3B82F6" />
+            <Text style={styles.sectionTitle}>Open a Bank Account</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Free accounts - no monthly fees</Text>
+          
+          <Text style={styles.categoryLabel}>🏦 Traditional Banks</Text>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.hsbc.co.uk/current-accounts/')}>
+              <Text style={styles.cardTitle}>HSBC</Text>
+              <Text style={styles.cardDesc}>Global bank</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.lloydsbank.com/current-accounts.html')}>
+              <Text style={styles.cardTitle}>Lloyds</Text>
+              <Text style={styles.cardDesc}>UK's largest</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.barclays.co.uk/current-accounts/')}>
+              <Text style={styles.cardTitle}>Barclays</Text>
+              <Text style={styles.cardDesc}>High street</Text>
+            </TouchableOpacity>
+          </View>
+          
+          <Text style={styles.categoryLabel}>📱 Digital Banks (Easy Setup)</Text>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://wise.com')}>
+              <Text style={styles.cardTitle}>Wise</Text>
+              <Text style={styles.cardDesc}>Best for international</Text>
+              <View style={styles.badge}><Text style={styles.badgeText}>Recommended</Text></View>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.revolut.com/en-GB')}>
+              <Text style={styles.cardTitle}>Revolut</Text>
+              <Text style={styles.cardDesc}>Multi-currency</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* SEND MONEY HOME */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="swap-horizontal" size={22} color="#10B981" />
+            <Text style={styles.sectionTitle}>Send Money Home</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Compare rates before every transfer</Text>
+          
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://wise.com')}>
+              <Text style={styles.cardTitle}>Wise</Text>
+              <Text style={styles.cardDesc}>Best rates</Text>
+              <View style={[styles.badge, {backgroundColor: '#10B981'}]}><Text style={styles.badgeText}>Best Rate</Text></View>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.acemoneytransfer.com')}>
+              <Text style={styles.cardTitle}>Ace Transfer</Text>
+              <Text style={styles.cardDesc}>South Asia</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.taptapsend.com')}>
+              <Text style={styles.cardTitle}>TapTap Send</Text>
+              <Text style={styles.cardDesc}>Africa</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.remitly.com')}>
+              <Text style={styles.cardTitle}>Remitly</Text>
+              <Text style={styles.cardDesc}>Fast delivery</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.worldremit.com')}>
+              <Text style={styles.cardTitle}>WorldRemit</Text>
+              <Text style={styles.cardDesc}>Cash pickup</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.card, {backgroundColor: 'rgba(16, 185, 129, 0.1)'}]} onPress={() => openLink('https://www.monito.com')}>
+              <Text style={styles.cardTitle}>Compare All</Text>
+              <Text style={styles.cardDesc}>Monito</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* TRANSPORT & TICKETS */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="car" size={22} color="#8B5CF6" />
+            <Text style={styles.sectionTitle}>Transport & Tickets</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Book taxis, trains, buses & more</Text>
+          
+          <Text style={styles.categoryLabel}>🚕 Taxi & Rides</Text>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.uber.com/gb/en/')}>
+              <Text style={styles.cardTitle}>Uber</Text>
+              <Text style={styles.cardDesc}>Rides & delivery</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://bolt.eu/en-gb/')}>
+              <Text style={styles.cardTitle}>Bolt</Text>
+              <Text style={styles.cardDesc}>Often cheaper</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.freenow.com/uk/')}>
+              <Text style={styles.cardTitle}>FREE NOW</Text>
+              <Text style={styles.cardDesc}>Black cabs too</Text>
+            </TouchableOpacity>
+          </View>
+          
+          <Text style={styles.categoryLabel}>🚆 Trains & Coaches</Text>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://www.trainline.com')}>
+              <Text style={styles.cardTitle}>Trainline</Text>
+              <Text style={styles.cardDesc}>Split ticketing</Text>
+              <View style={[styles.badge, {backgroundColor: '#6366F1'}]}><Text style={styles.badgeText}>Save 50%</Text></View>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.nationalexpress.com')}>
+              <Text style={styles.cardTitle}>National Express</Text>
+              <Text style={styles.cardDesc}>Coach travel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://uk.megabus.com')}>
+              <Text style={styles.cardTitle}>Megabus</Text>
+              <Text style={styles.cardDesc}>From £1</Text>
+            </TouchableOpacity>
+          </View>
+
+          <Text style={styles.categoryLabel}>🚌 Bus Tickets</Text>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.firstbus.co.uk')}>
+              <Text style={styles.cardTitle}>First Bus</Text>
+              <Text style={styles.cardDesc}>Mobile tickets</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.stagecoachbus.com')}>
+              <Text style={styles.cardTitle}>Stagecoach</Text>
+              <Text style={styles.cardDesc}>Day passes</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.arrivabus.co.uk')}>
+              <Text style={styles.cardTitle}>Arriva</Text>
+              <Text style={styles.cardDesc}>Regional buses</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* TRAVEL & HOTELS */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="airplane" size={22} color="#06B6D4" />
+            <Text style={styles.sectionTitle}>Flights & Hotels</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Always compare before booking</Text>
+          
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://www.skyscanner.net')}>
+              <Text style={styles.cardTitle}>Skyscanner</Text>
+              <Text style={styles.cardDesc}>Compare flights</Text>
+              <View style={[styles.badge, {backgroundColor: '#06B6D4'}]}><Text style={styles.badgeText}>Flights</Text></View>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://www.trip.com/t/A6FN5azauS2')}>
+              <Text style={styles.cardTitle}>Trip.com</Text>
+              <Text style={styles.cardDesc}>Hotels & flights</Text>
+              <View style={[styles.badge, {backgroundColor: '#EC4899'}]}><Text style={styles.badgeText}>Hotels</Text></View>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.cardRow}>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.travelodge.co.uk')}>
+              <Text style={styles.cardTitle}>Travelodge</Text>
+              <Text style={styles.cardDesc}>Budget hotels</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.premierinn.com')}>
+              <Text style={styles.cardTitle}>Premier Inn</Text>
+              <Text style={styles.cardDesc}>Quality budget</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.booking.com')}>
+              <Text style={styles.cardTitle}>Booking.com</Text>
+              <Text style={styles.cardDesc}>All hotels</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* MOBILE & SIM */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="phone-portrait" size={22} color="#3B82F6" />
+            <Text style={styles.sectionTitle}>Mobile & SIM Deals</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Compare before you commit</Text>
+          
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={styles.actionButton} onPress={() => openLink('https://www.gocompare.com/mobile-phone/sim-only-deals/')}>
+              <Ionicons name="card-outline" size={20} color="#3B82F6" />
+              <Text style={styles.actionButtonText}>Compare SIM Only</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.actionButton} onPress={() => openLink('https://www.uswitch.com/mobiles/')}>
+              <Ionicons name="phone-portrait-outline" size={20} color="#8B5CF6" />
+              <Text style={styles.actionButtonText}>Compare Phones</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* HOME & UTILITIES */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="home" size={22} color="#F59E0B" />
+            <Text style={styles.sectionTitle}>Home & Utilities</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Switch & save on bills</Text>
+          
+          <View style={styles.gridContainer}>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/energy/')}>
+              <Ionicons name="flash" size={24} color="#F59E0B" />
+              <Text style={styles.gridTitle}>Energy</Text>
+              <Text style={styles.gridDesc}>Gas & Electric</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/broadband/')}>
+              <Ionicons name="wifi" size={24} color="#8B5CF6" />
+              <Text style={styles.gridTitle}>Broadband</Text>
+              <Text style={styles.gridDesc}>Internet</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/home-insurance/')}>
+              <Ionicons name="shield-checkmark" size={24} color="#10B981" />
+              <Text style={styles.gridTitle}>Home Insurance</Text>
+              <Text style={styles.gridDesc}>Contents</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.confused.com/tv-packages')}>
+              <Ionicons name="tv" size={24} color="#EF4444" />
+              <Text style={styles.gridTitle}>TV Packages</Text>
+              <Text style={styles.gridDesc}>Sky, Virgin</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* INSURANCE */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="shield" size={22} color="#EF4444" />
+            <Text style={styles.sectionTitle}>Insurance</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Protect what matters</Text>
+          
+          <View style={styles.gridContainer}>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/car-insurance/')}>
+              <Ionicons name="car" size={24} color="#EF4444" />
+              <Text style={styles.gridTitle}>Car</Text>
+              <Text style={styles.gridDesc}>Save £100s</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/travel-insurance/')}>
+              <Ionicons name="globe" size={24} color="#06B6D4" />
+              <Text style={styles.gridTitle}>Travel</Text>
+              <Text style={styles.gridDesc}>Trip cover</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/life-insurance/')}>
+              <Ionicons name="heart" size={24} color="#EC4899" />
+              <Text style={styles.gridTitle}>Life</Text>
+              <Text style={styles.gridDesc}>Family protection</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.gridCard} onPress={() => openLink('https://www.comparethemarket.com/pet-insurance/')}>
+              <Ionicons name="paw" size={24} color="#F59E0B" />
+              <Text style={styles.gridTitle}>Pet</Text>
+              <Text style={styles.gridDesc}>Vet bills</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* CASHBACK */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="cash" size={22} color="#10B981" />
+            <Text style={styles.sectionTitle}>Cashback & Rewards</Text>
+          </View>
+          <Text style={styles.sectionDesc}>Get money back on purchases</Text>
+          
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={styles.actionButton} onPress={() => openLink('https://www.topcashback.co.uk')}>
+              <Ionicons name="cash-outline" size={20} color="#10B981" />
+              <Text style={styles.actionButtonText}>TopCashback</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.actionButton} onPress={() => openLink('https://www.quidco.com')}>
+              <Ionicons name="gift-outline" size={20} color="#F59E0B" />
+              <Text style={styles.actionButtonText}>Quidco</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Pro Tips */}
+        <View style={styles.tipSection}>
+          <Text style={styles.tipSectionTitle}>💡 Pro Tips</Text>
+          <Text style={styles.tipItem}>• Set reminders before contracts renew</Text>
+          <Text style={styles.tipItem}>• Use cashback sites for ALL purchases</Text>
+          <Text style={styles.tipItem}>• Never auto-renew - always compare first</Text>
+          <Text style={styles.tipItem}>• Check rates on multiple sites before transferring money</Text>
+        </View>
+
+        <View style={{ height: 100 }} />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0a1628',
+  },
+  header: {
+    padding: 20,
+    paddingTop: 10,
+  },
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: '#94A3B8',
+    marginBottom: 16,
+  },
+  tipBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: 'rgba(252, 211, 77, 0.1)',
+    padding: 12,
+    borderRadius: 10,
+    borderLeftWidth: 3,
+    borderLeftColor: '#FCD34D',
+  },
+  tipText: {
+    flex: 1,
+    fontSize: 13,
+    color: '#E2E8F0',
+  },
+  section: {
+    paddingHorizontal: 20,
+    marginBottom: 28,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 4,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  sectionDesc: {
+    fontSize: 13,
+    color: '#94A3B8',
+    marginBottom: 14,
+  },
+  categoryLabel: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#CBD5E1',
+    marginBottom: 10,
+    marginTop: 8,
+  },
+  cardRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 10,
+  },
+  card: {
+    flex: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  cardFeatured: {
+    borderColor: 'rgba(59, 130, 246, 0.3)',
+    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+  },
+  cardTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 2,
+  },
+  cardDesc: {
+    fontSize: 11,
+    color: '#94A3B8',
+  },
+  badge: {
+    backgroundColor: '#3B82F6',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    alignSelf: 'flex-start',
+    marginTop: 8,
+  },
+  badgeText: {
+    fontSize: 9,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  actionButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    paddingVertical: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  actionButtonText: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#FFFFFF',
+  },
+  gridContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  gridCard: {
+    width: '48%',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  gridTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginTop: 8,
+    marginBottom: 2,
+  },
+  gridDesc: {
+    fontSize: 11,
+    color: '#94A3B8',
+  },
+  tipSection: {
+    marginHorizontal: 20,
+    backgroundColor: 'rgba(252, 211, 77, 0.08)',
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(252, 211, 77, 0.15)',
+  },
+  tipSectionTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#FCD34D',
+    marginBottom: 10,
+  },
+  tipItem: {
+    fontSize: 13,
+    color: '#CBD5E1',
+    lineHeight: 22,
+  },
+});
