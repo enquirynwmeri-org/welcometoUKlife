@@ -431,6 +431,18 @@ const styles = StyleSheet.create({
     borderLeftWidth: 3,
     borderLeftColor: '#FCD34D',
   },
+  marqueeContainer: {
+    flex: 1,
+    height: 20,
+    overflow: 'hidden',
+  },
+  marqueeContent: {
+    flexDirection: 'row',
+  },
+  marqueeText: {
+    fontSize: 13,
+    color: '#E2E8F0',
+  },
   tipText: {
     flex: 1,
     fontSize: 13,
