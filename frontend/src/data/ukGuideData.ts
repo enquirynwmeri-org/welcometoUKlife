@@ -3243,6 +3243,7 @@ export const arrivalJourney: ArrivalJourneyStep[] = [
       { id: 'fw-6', title: 'Learn local area', description: 'Find nearest supermarket, pharmacy, GP, station', mandatory: false },
       { id: 'fw-7', title: 'Report to work/university', description: 'Check in with employer or university as required', mandatory: true },
       { id: 'fw-8', title: 'Update family back home', description: 'Let them know you arrived safely, share UK number', mandatory: false },
+      { id: 'fw-9', title: 'Set up money transfer', description: 'Compare rates for sending money home - Wise, Ace, TapTap Send', mandatory: false, linkedSection: 'banking-money-transfer' },
     ],
     tips: [
       'Monzo/Starling bank accounts can be opened same day with just passport',
