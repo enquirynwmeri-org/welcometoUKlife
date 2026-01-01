@@ -932,6 +932,57 @@ const styles = StyleSheet.create({
     color: '#3B82F6',
     fontWeight: '500',
   },
+  // Wisdom Banner
+  wisdomBanner: {
+    flexDirection: 'row',
+    backgroundColor: 'rgba(252, 211, 77, 0.08)',
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(252, 211, 77, 0.2)',
+  },
+  wisdomIconContainer: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: 'rgba(252, 211, 77, 0.15)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  wisdomContent: {
+    flex: 1,
+  },
+  wisdomTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#FCD34D',
+    marginBottom: 8,
+  },
+  wisdomScroll: {
+    flexGrow: 0,
+  },
+  wisdomSlide: {
+    width: 260,
+    paddingRight: 16,
+  },
+  wisdomText: {
+    fontSize: 13,
+    color: '#E2E8F0',
+    lineHeight: 18,
+  },
+  wisdomDots: {
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 10,
+  },
+  wisdomDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'rgba(252, 211, 77, 0.4)',
+  },
   smartSavingsAdvice: {
     backgroundColor: 'rgba(252, 211, 77, 0.1)',
     padding: 12,
