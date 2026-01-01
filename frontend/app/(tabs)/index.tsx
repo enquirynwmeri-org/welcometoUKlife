@@ -75,15 +75,6 @@ export default function HomeScreen() {
     }
   };
 
-  const fetchWeather = async (location: string) => {
-    try {
-      const response = await axios.get(`${API_URL}/api/weather?city=${encodeURIComponent(location)}`);
-      setWeather(response.data);
-    } catch (error) {
-      console.error('Error fetching weather:', error);
-    }
-  };
-
   const handleSearch = (query: string) => {
     setSearchQuery(query);
     if (query.length < 2) {
