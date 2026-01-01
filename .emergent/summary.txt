@@ -1,190 +1,226 @@
 <analysis>
 
-**original_problem_statement**: The user wants to build a comprehensive, fully functional mobile app (Android and iOS) for people new to the UK.
+**original_problem_statement**: The user wants to build a comprehensive mobile app for people new to the UK.
 
-PRODUCT REQUIREMENTS:
-The application should cover the following topics:
-- **Visa**: Share code information.
-- **Housing**: Overview of house types, utility bills, council tax, bin collection, renting vs. buying, finding agents, and other methods to find housing.
-- **Healthcare**: Overview, GP finder, and prescription system rules.
-- **Bank Account**: Overview, suggestions for high-street and virtual banks (with links), and how to send money internationally.
-- **Work**: Overview of rights and regulations, tips based on visa type, how to apply for a National Insurance (NI) number (with link), how to apply for a Disclosure and Barring Service (DBS) check (with link), and an overview of the UK tax system (including NI and how to claim it back if leaving the UK).
-- **Transport**: Information on driving licenses (provisional, full, motorbike), theory/practical tests, finding instructors, and an overview of other transport modes like cycling and e-bikes.
-- **Family & Education**: Overview of the education system, finding schools, university, adult education (e.g., English learning).
-- **Useful Info**: Day-to-day contacts, embassy links, routes to settlement (ILR), and how to open a business.
-- **Other Systems**: Overview of the police and solicitor systems.
-- **Features**:
-    - Task enrollment system with progress tracking.
-    - Document storage on the user's own device with a user-connected cloud backup.
-    - Both JWT-based custom authentication and guest/social login.
-    - Search functionality.
-    - Regional content for England, Scotland, Wales & NI.
-    - Personal tracking for important dates (e.g., visa expiry).
-    - Emergency quick-dial feature.
+Over this session, the user's focus shifted from adding new core features (like a calendar) to a series of rapid UI/UX improvements, branding changes, bug fixes, and monetization strategies.
+
+Key requests addressed in this session:
+- **Rebranding:** Renamed the app to Welcome to Life in UK, redesigned the welcome/login screens to be more marketable, and removed guest access.
+- **Content Reorganization:** Restructured the Transport guide section for better logical flow.
+- **Bug Fixes:**
+    - Restored the missing add address functionality on the profile screen for logged-in users.
+    - Fixed dozens of broken links in the Journey checklist that pointed to non-existent guide articles.
+    - Resolved a deployment-blocking issue by adding a root-level  endpoint to the backend for Kubernetes health checks.
+- **Feature Changes:**
+    - Removed a non-functional Google Sign-In button.
+    - Updated the Halal Food guide with more accurate information.
+    - Initially updated the weather widget to use the device's current location, but then completely **removed the weather feature** at the user's request.
+- **Monetization/Savings Hub:**
+    - Replaced the weather widget on the home screen with a Smart Savings section.
+    - This section was expanded and then moved to its own dedicated Deals tab to avoid cluttering the home screen.
+    - The Deals page and home screen now feature numerous affiliate links for banking, mobile plans, travel, etc.
+    - A rotating financial wisdom banner was added to the home screen.
+    - Added a detailed guide on Sending Money Home with affiliate links.
 
 **User's preferred language**: English
 
 **what currently exists?**
-A cross-platform Expo mobile app named UK Newcomer Guide has been developed with a FastAPI/MongoDB backend. The app features a tab-based navigation system: Home, Guide, Tasks, Tools, Checklist, and Profile. It includes extensive static content covering most of the user's requested topics, stored in a central data file. Key features implemented include JWT-based user registration/login, a guest mode, a task enrollment screen (UI only), an API for tracking task progress and document metadata, and a basic UI for personal date tracking on the profile screen.
+The application, now titled Welcome to Life in UK, is an Expo mobile app with a FastAPI/MongoDB backend. The branding and initial user experience have been significantly revamped to be more marketing-oriented, with mandatory user registration.
+
+- **Home Screen ():** Redesigned to be a welcoming dashboard. It features a new rotating Financial Wisdom banner, a simplified Smart Savings section with a few key affiliate links, and a button to navigate to the full Deals page. The weather widget has been removed.
+- **Deals Tab ():** A new tab containing a comprehensive Smart Savings Hub. It's a large, scrollable page with numerous categories (Banking, Mobile, Insurance, Travel) and affiliate links, designed to be the app's monetization engine.
+- **Journey Tab ():** The interactive checklist is now more robust, as all its internal links to guide articles have been verified and fixed.
+- **Guide Tab ():** The content remains extensive, with the Transport section now logically reordered. New detailed content on Sending Money Home has been added to the Banking section.
+- **Profile Tab ():** The UI for adding multiple addresses has been restored for logged-in users, but the backend to save this data is still missing.
+- **Authentication:** Registration is now mandatory. The Continue as Guest and Sign in with Google options have been removed.
 
 **Last working item**:
-    - Last item agent was working: The agent was in the middle of implementing several high-priority features identified during a critical analysis. It had just finished overwriting the  file to add UI components (date pickers and text inputs) for users to set their Visa Expiry Date and ILR Eligibility Date. It also added a new Wellbeing category and content.
-    - Status: IN PROGRESS
+    - Last item agent was working: The agent performed a major UX overhaul based on user feedback. It simplified the home screen by moving the overwhelming Smart Savings hub to a dedicated Deals tab, added a rotating financial wisdom banner to the home screen, and removed specific providers (Barclays, Booking.com) from the deals list.
+    - Status: USER VERIFICATION PENDING
     - Agent Testing Done: N
-    - Which testing method agent to use? both
+    - Which testing method agent to use? screenshot tool
     - User Testing Done: N
 
 **All Pending/In progress Issue list**:
-  - Issue 1: The document management backend API has an Internal Server Error when retrieving documents due to a MongoDB  not being JSON serializable. This was fixed for the  endpoint, but the pattern may exist elsewhere. It should be reviewed. **(P2)**
+  - Issue 1: Implement the Calendar and Push Notification feature (P1)
+  - Issue 2: Implement backend logic for new Profile features (P1)
+  - Issue 3: Implement logic for the Document Checklist (P1)
+  - Issue 4: Implement editable tasks and deadlines (P2)
   
   Issues Detail:
   - Issue 1: 
-     - Attempted fixes: A helper function  was added to  and applied to the  GET endpoint, which resolved the immediate error.
-     - Next debug checklist: Review all backend endpoints in  that return data from MongoDB and ensure the  helper or a similar serialization method is used before returning the response.
-     - Why fix this issue and what will be achieved with the fix? To prevent  crashes on any endpoint that returns database documents, ensuring API stability.
-     - Status:  RESOLVED (for one endpoint), TESTING PENDING (for others)
-     - Is recurring issue? Y
-     - Should Test frontend/backend/both after fix? backend
+     - Attempted fixes: Basic file structure and dependencies were put in place in a previous session, but no further progress was made. This task was superseded by user requests for UI changes.
+     - Next debug checklist: 
+       - In , build the UI using .
+       - Create backend endpoints in  to persist appointments (, , ).
+       - Connect the frontend to these endpoints.
+       - Configure  to request permissions and schedule notifications for saved events.
+     - Why fix this issue and what will be achieved with the fix? This is a core requested feature to help users track important dates.
+     - Status:  NOT STARTED
+     - Is recurring issue? N
+     - Should Test frontend/backend/both after fix? both
+     - Blocked on other issue: None
+  - Issue 2: 
+     - Attempted fixes: The frontend UI was fixed to show the address management components. However, the backend was not touched.
+     - Next debug checklist: 
+       - In , modify the  model to support an array of addresses.
+       - Create API endpoints (, , ) to manage addresses.
+       - In , connect the UI to these new backend endpoints to make address changes persistent.
+     - Why fix this issue and what will be achieved with the fix? Currently, any addresses a user adds are stored only in local state and are lost on app restart. This fix will persist user data.
+     - Status:  IN PROGRESS (Frontend UI done, Backend not started)
+     - Is recurring issue? N
+     - Should Test frontend/backend/both after fix? both
+     - Blocked on other issue: None
+  - Issue 3: 
+     - Attempted fixes: None in this session. The UI was created in a previous session.
+     - Next debug checklist: 
+       - Implement the Attach button's  handler to use .
+       - Create backend endpoints to store and retrieve document metadata/links.
+       - Implement the Share button functionality using  or .
+     - Why fix this issue and what will be achieved with the fix? To make the Docs tab functional.
+     - Status:  NOT STARTED
+     - Is recurring issue? N
+     - Should Test frontend/backend/both after fix? both
+     - Blocked on other issue: None
+  - Issue 4: 
+     - Attempted fixes: None.
+     - Next debug checklist: 
+       - Design a new data structure for user-specific tasks.
+       - Design UI components for adding/editing custom tasks.
+       - Create backend endpoints to manage these custom tasks for each user.
+     - Why fix this issue and what will be achieved with the fix? Fulfills a user request for more personalization in the Journey/checklist feature.
+     - Status:  NOT STARTED
+     - Is recurring issue? N
+     - Should Test frontend/backend/both after fix? both
      - Blocked on other issue: None
 
 **In progress Task List**:
-  - Task 1: Complete the High-Priority Features implementation (P0)
-
- Task Detail:
-  - Task 1: 
-     - Where to resume: The agent just added UI elements to . The next steps are to implement the backend logic and connect the frontend to it.
-     - What will be achieved with this? This will address major usability gaps identified in the agent's critical analysis, making the app significantly more useful and personalized.
-     - Status:  IN PROGRESS
-     - Should Test frontend/backend/both after fix? both
-     - Blocked on something: No
+ - None. The last task of revamping the deals/home screen was finished, pending user verification.
 
 **Upcoming and Future Tasks**
-  **Upcoming Tasks (P0):**
-   - **1. Implement Personal Tracking Logic:**
-      - **Backend:** Create  endpoints in  to save and retrieve  and  for the current user.
-      - **Frontend:** In , implement the  handlers to save the dates to the backend.
-      - **Frontend:** Create a Visa Countdown widget (e.g., in ) that uses the saved dates.
-   - **2. Implement Search Functionality:**
-      - **Frontend:** Implement the UI and logic in  and . The logic should filter the  array in .
-   - **3. Implement Regional Selector:**
-      - **Frontend:** Add a UI (e.g., in  or a startup modal) for the user to select their UK region (England, Scotland, Wales, NI).
-      - **Data:** Add a  tag to all relevant content in .
-      - **Frontend:** Filter content displayed throughout the app based on the selected region stored in a context or global state.
-   - **4. Implement Emergency Quick-Dial:**
-      - **Frontend:** Add a button (e.g., on ) that uses  to initiate a phone call to 999.
-   - **5. Add Wellbeing Tab:**
-      - **Frontend:** Add the new Wellbeing screen to the main tab navigator in . Ensure the icon is mapped correctly.
-   - **6. Add Last Updated Dates:**
-      - **Data:** Add a  field to all articles in .
-      - **Frontend:** Display this date on the article detail screen ().
-
-  **Future Tasks (P1/P2):**
-   - **Implement On-Device Document Storage (P1):** The user specifically requested documents be stored on the device. This requires using  to select files and  to copy them to the app's sandboxed directory. The backend should only store metadata and perhaps a cloud backup link.
-   - **Offline Mode (P1):** Cache the content from  and API responses for offline access.
-   - **Personalization Onboarding (P1):** Create an initial setup flow to ask users their visa type, location, etc., to tailor the app experience.
-   - **Multi-Language Support (P2):** Refactor content to support multiple languages.
-   - **Interactive Tools (P2):** Build calculators for tax, rent, benefits eligibility.
-   - **Push Notifications (P2):** Implement reminders for visa expiry, task deadlines, etc.
+  **Upcoming Tasks:**
+    - **(P0) Backend for Profile Addresses:** Implement the API and database changes to save user addresses.
+    - **(P1) Calendar Feature:** Build the calendar UI and backend to allow users to save appointments.
+    - **(P1) Document Checklist Logic:** Implement the file linking and sharing functionality for the Docs tab.
+  
+  **Future Tasks:**
+    - **(P2) Editable Journey Tasks:** Allow users to add their own custom tasks to the checklists.
+    - **(P2) Content Migration to Backend:** The  and the new  content should be moved from the frontend to the database and served via an API. This would improve performance and make content management easier.
+    - **(P2) Search Functionality:** The search bar UI exists, but the logic to filter guide/deal content needs to be implemented.
 
 **Completed work in this session**
-- **Initial Scaffolding:** Created the complete folder structure for the Expo frontend and FastAPI backend.
-- **Authentication:** Implemented JWT-based email/password registration and login, plus a Continue as Guest mode.
-- **Core UI:** Built a tab-based navigation with Home, Guide, Checklist, Tools, and Profile screens.
-- **Content Population:** Added a vast amount of content covering Housing, Visa, Healthcare, Banking, Work, and Transport into a central data file.
-- **Task Enrollment Feature:**
-    - Added a Tasks tab to the UI.
-    - Created backend endpoints to track task progress and save document metadata.
-    - Populated the app with enrollment tasks for driving licenses.
-- **Family & Education Expansion:**
-    - Added new categories and extensive content for Education, Family, Daily Life, and Community.
-    - Added new enrollment tasks for school admission and childcare.
-- **Critical Analysis:** Performed a detailed analysis of the app's gaps and created a prioritized roadmap for improvements.
+- **App Rebranding:**
+  - Renamed app to Welcome to Life in UK in  and UI components.
+  - Revamped , , and  for a more marketing-focused feel.
+  - Removed Continue as Guest option, making registration mandatory.
+- **New Deals Feature & Monetization:**
+  - Created a Smart Savings Hub with numerous affiliate links for banks, mobile, travel, etc.
+  - Created a new  screen for the hub.
+  - Added a Deals tab to the main navigation in .
+  - Added a rotating financial wisdom banner to the home screen.
+- **Bug Fixes & Refinements:**
+  - **Deployment Blocker Fixed:** Added a root  endpoint in  to satisfy Kubernetes health checks.
+  - **Profile UI Fixed:** Restored the missing address management UI for logged-in users in .
+  - **Journey Links Fixed:** Corrected all broken  IDs in .
+  - **Content Updated:** Reorganized the Transport section, updated Halal Food info, and added a detailed article on Sending Money Home.
+- **Feature Removals/Changes:**
+  - Removed the non-functional Sign in with Google button.
+  - Added and then subsequently **removed the entire weather feature** from the home screen ().
 
 **Earlier issues found/mentioned but not fixed**
-- The project experienced severe and persistent metro bundler caching issues. The agent had to restart the expo service multiple times. This is a potential risk for the next agent. If changes do not appear, the first step should be expo: ERROR (not running)
-expo: started and/or [11:33:27] Starting project at /app/frontend.
+   - Issue 1: **Metro Bundler Caching Issues:** The agent repeatedly encountered severe caching problems where code changes did not reflect in the preview.
+     - Debug checklist: The primary fix remains to frequently stop the expo server and restart it with the cache-clearing flag: [20:57:12] Starting project at /app/frontend. The next agent must be aware of this and use it as a default.
+     - Why to solve this issue and what will be achieved with this? This is an environmental hazard. Being aware of it saves significant time.
+     - Is recurring issue? Y
 
 **Known issue recurrence from previous fork**
-- N/A
+  - None observed, but the underlying issue of  serialization may still exist if new backend endpoints are created without proper handling.
 
 **Code Architecture**
 
 
 **Key Technical Concepts**
-- **Frontend:** React Native, Expo, Expo Router, Zustand, Axios
+- **Frontend:** React Native, Expo, Expo Router, Zustand, Axios, 
 - **Backend:** Python, FastAPI
 - **Database:** MongoDB
-- **Architecture:** Full-stack monorepo with a monolithic content file () on the frontend.
-- **Authentication:** JWT for registered users, with a guest mode option.
+- **Architecture:** Full-stack monorepo. Content is almost entirely hardcoded in frontend files (, ), which is a growing technical debt.
 
 **key DB schema**
-  - **users**:
-    - : string (unique)
-    - : string
-    - : object (e.g., )
-    - : array of objects (e.g., )
-    - : object (e.g., ) - **Needs to be added**
+  - **users**: (No changes made, but the following are needed)
+    - , 
+    - : **** (NEEDS TO BE ADDED TO BACKEND)
+    - : **** (NEEDS TO BE ADDED TO BACKEND)
+    - : **** (NEEDS TO BE ADDED TO BACKEND)
 
 **changes in tech stack**
-  - None
+  - **Added:**  for geolocation.
+  - **Removed:** The Google Sign-In flow and any related (uninstalled) packages are now irrelevant.
 
 **All files of reference**
-- : The single file containing all backend logic. Will need modification for personal tracking endpoints.
-- : A massive file holding all static app content. Will need modification for regional tagging and last updated dates.
-- : Recently overwritten to add UI for personal tracking. Requires logic implementation.
-- : Recently overwritten. Likely intended to host the search bar, emergency button, and/or visa countdown widget. Needs verification and implementation.
-- : New file for search results screen, currently empty.
-- : New file for the search bar component, currently empty.
-- : Needs to be updated to add the Wellbeing tab.
-- : Manages global user state; may need to be updated to store the user's selected region.
+- : Heavily modified to remove the weather feature and add the new Smart Savings highlights and rotating banner.
+- : A new, large file containing the comprehensive list of affiliate links and deals.
+- : Heavily modified to reorder transport, fix journey links, and add new content for money transfers.
+- : Modified to restore the address management UI for logged-in users.
+-  & : Overwritten with new branding and simplified logic (no guest/Google).
+- : Modified to add the  endpoint to fix a deployment issue.
+- : Modified to add the new Deals tab to the navigation bar.
+- : Modified to change the display name of the app.
 
 **Areas that need refactoring**:
-- The monolithic  file is becoming unmanageable. It should be broken down into smaller, category-specific files. For a more scalable solution, this content should be moved to the database and served via an API.
+- **Critical:** The content in  and now  is becoming unmanageable. This content should be migrated to the backend and served via an API. This would also make the Smart Savings section dynamically configurable.
+- The home screen () contains the logic for the rotating banner ( with ). This should be extracted into a custom hook () for cleanliness.
 
 **key api endpoints**
-- : (POST) User registration.
-- : (POST) User login.
-- : (GET) Get current user data.
-- : (POST) Update task progress for the current user.
-- : (POST) Save document metadata. (GET) Retrieve document metadata.
-- : (GET) Fetches currency exchange rates.
+- : **(NEW)** A root-level health check for Kubernetes.
+- : The original namespaced health check.
+- **NEEDED:**
+  -  (POST, PUT, DELETE)
+  -  (GET, POST, DELETE)
+  -  (POST, GET)
 
 **Critical Info for New Agent**
-- **Metro Cache Issues:** This project has a history of severe metro bundler caching problems. If you make changes and they don't appear in the preview, your first debugging step should be to restart the expo service with expo: stopped
-expo: started. Using [11:33:29] Starting project at /app/frontend is also a good practice.
-- **Monolithic Content:** Be aware that almost all text and structured content is hardcoded in . All content-related changes will happen in this file.
-- **On-Device Storage Not Implemented:** A key user requirement is for documents to be stored *on the device*. The current implementation only saves file *metadata* to the backend. This is a major pending feature.
-- **Immediate Task:** You are in the middle of a multi-part High-Priority feature implementation. The top priority is to finish the work started: implement the full logic for personal tracking, search, regionalization, and the emergency button.
+- **Focus on Backend:** The frontend has undergone massive changes, but the backend has not kept up. The most critical pending tasks (saving addresses, calendar events) are all backend-dependent. Do not build more UI features without building the APIs to support them.
+- **Monetization is Key:** The user's focus has heavily shifted towards monetization via affiliate links in the Deals tab. Be prepared for more requests related to this section.
+- **Content is Hardcoded:** All deals, guide articles, and journey steps are hardcoded in the frontend (, ). Be extremely careful when editing these large files. A migration to the backend should be proposed to the user.
+- **Metro Cache is Unreliable:** If your changes don't appear, restart the server with [20:57:12] Starting project at /app/frontend. This is a known, persistent environmental issue.
 
 **documents created in this job**
-- N/A
+-  was updated with health check results.
 
-**Last 10 User Messages and any pending HUMAN messages**
-1. : User approved the plan to implement Search, Regionalization, Mental Health section, etc. (Status: **In Progress**)
-2. : User requested a critical analysis of the app. (Status: Completed)
-3. : User requested content on education and family. (Status: Completed)
-4. : User requested content on transport/licenses and a new task/document tracking feature. (Status: Completed)
-5. : User confirmed the choice of authentication methods. (Status: Completed)
-6. : User provided initial requirements clarification. (Status: Completed)
+**Last 10 User Messages and any pending HUMAN messages** 
+ 1. : User requested a new guide article on remittances. (Status: **Completed**)
+ 2. : User requested to remove the weather feature and replace it with a Smart Savings section. (Status: **Completed**)
+ 3. : User requested a major expansion of the Smart Savings section with more categories and links. (Status: **Completed**)
+ 4. : User provided UX feedback that the home screen was too cluttered. (Status: **Completed**, agent moved content to a new Deals tab).
+ 5. : User requested a rotating banner and removal of specific affiliate links. (Status: **In Progress**, last item worked on).
+ 6. : User asked for clarification on the app's platform. (Status: **Answered**)
+ 7. : User asked about custom domains. (Status: **Answered**)
+ 8. : User was confused about preview vs deployed URLs and requested a rebrand. (Status: **Completed**)
+ 9. : User continued to express confusion about deployment and domains. (Status: **Answered**, agent explained deployment process).
+ 10. : User asked for a cost-benefit analysis of mobile-only vs. web+mobile. (Status: **Answered**)
 
 **Project Health Check:**
-- **Broken:** The connection between the personal tracking UI on the profile page and the backend is non-existent. The Search and Wellbeing features have files created but are not implemented or integrated.
-- **Mocked:** All content is effectively mocked in the  file rather than being served from a database.
+- **Broken:** Backend persistence for user-specific data (addresses, and by extension, the planned calendar/document features) is completely missing. The UI allows for input, but the data is lost.
+- **Mocked:** All application content, including guide articles and the entire Deals/monetization hub, is hardcoded in frontend files. There is no CMS.
 
 **3rd Party Integrations**
-- None currently use external API keys, but the currency tool uses .
+- : To get device's current location (functionality was added then removed, but package is still installed).
+- The app links out to numerous third-party affiliate sites (Wise, Trip.com, Skyscanner, etc.) but does not have any direct API integrations with them.
 
 **Testing status**
   - Testing agent used after significant changes: NO
   - Troubleshoot agent used after agent stuck in loop: NO
   - Test files created: []
-  - Known regressions: []
+  - Known regressions: None, the agent fixed a regression where the address UI was missing.
 
 **Credentials to test flow:**
-- N/A (Can register a new user or use Continue as Guest)
+- User registration is now required. Register a new user to test the app.
 
 **What agent forgot to execute**
-- The agent has not yet implemented the core user request for **on-device document storage**. The current implementation only saves metadata to the server, which contradicts the user's explicit requirement.
-- The agent created the  screen but forgot to add it to the main tab navigator in , so it is currently inaccessible.
+The agent did not forget, but was redirected by the user away from the original plan. The following major features from the start of the session remain unimplemented:
+- **Calendar & Notifications Feature:** Was the top priority, but never started.
+- **Backend for Profile Addresses:** The UI was fixed, but the backend persistence, which is the core of the task, was not done.
+- **Document Checklist Logic:** The UI exists, but no logic was implemented.
+- **Editable Tasks Feature:** Acknowledged but never started.
 
 </analysis>
