@@ -976,28 +976,18 @@ const styles = StyleSheet.create({
     color: '#FCD34D',
     marginBottom: 8,
   },
-  wisdomScroll: {
-    flexGrow: 0,
+  // Marquee styles
+  marqueeContainer: {
+    height: 22,
+    overflow: 'hidden',
   },
-  wisdomSlide: {
-    width: 260,
-    paddingRight: 16,
+  marqueeContent: {
+    flexDirection: 'row',
   },
-  wisdomText: {
+  marqueeText: {
     fontSize: 13,
     color: '#E2E8F0',
     lineHeight: 18,
-  },
-  wisdomDots: {
-    flexDirection: 'row',
-    gap: 6,
-    marginTop: 10,
-  },
-  wisdomDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(252, 211, 77, 0.4)',
   },
   smartSavingsAdvice: {
     backgroundColor: 'rgba(252, 211, 77, 0.1)',
