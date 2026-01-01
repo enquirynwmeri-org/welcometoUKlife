@@ -51,6 +51,37 @@ export default function HomeScreen() {
   const [userProfile, setUserProfile] = useState<UserProfile>({ region: 'england', addresses: [] });
   const [showEmergency, setShowEmergency] = useState(false);
   const [hasCheckedRegion, setHasCheckedRegion] = useState(false);
+  
+  // Animated marquee for wisdom tips
+  const scrollX = useRef(new Animated.Value(0)).current;
+  const screenWidth = Dimensions.get('window').width;
+  
+  // Wisdom tips without pig emoji
+  const wisdomTips = [
+    "🔍 ALWAYS compare prices - never accept the first offer!",
+    "🛒 Buy only what you NEED - wants can wait",
+    "💰 Save for emergencies, future & pension - your future self will thank you",
+    "♻️ Don't waste - every penny saved is a penny earned",
+    "📊 Compare rates on EVERYTHING - SIM, energy, insurance, remittance",
+  ];
+  
+  // Create continuous marquee effect
+  useEffect(() => {
+    const contentWidth = wisdomTips.join('   •   ').length * 8; // Approximate width
+    
+    const startAnimation = () => {
+      scrollX.setValue(0);
+      Animated.loop(
+        Animated.timing(scrollX, {
+          toValue: -contentWidth,
+          duration: 25000, // 25 seconds for full scroll
+          useNativeDriver: true,
+        })
+      ).start();
+    };
+    
+    startAnimation();
+  }, []);
 
   useEffect(() => {
     loadUserProfile();
