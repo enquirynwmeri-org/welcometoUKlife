@@ -285,41 +285,130 @@ export default function HomeScreen() {
           </TouchableOpacity>
         )}
 
-        {/* Weather Card */}
-        <TouchableOpacity 
-          style={styles.weatherCard}
-          onPress={() => Linking.openURL('https://www.metoffice.gov.uk/weather/forecast')}
-          activeOpacity={0.8}
-        >
-          <View style={styles.weatherLeft}>
-            <Ionicons
-              name={weather?.condition?.includes('Cloud') ? 'cloudy' : weather?.condition?.includes('Rain') ? 'rainy' : 'sunny'}
-              size={40}
-              color="#FCD34D"
-            />
-            <View style={styles.weatherInfo}>
-              <Text style={styles.weatherTemp}>{weather?.temp_c || '--'}°C</Text>
-              <Text style={styles.weatherCondition}>{weather?.condition || 'Loading...'}</Text>
+        {/* Smart Savings Section */}
+        <View style={styles.smartSavingsSection}>
+          <View style={styles.smartSavingsHeader}>
+            <View style={styles.smartSavingsTitleRow}>
+              <Ionicons name="bulb" size={22} color="#FCD34D" />
+              <Text style={styles.smartSavingsTitle}>Save Smart in UK</Text>
             </View>
+            <Text style={styles.smartSavingsSubtitle}>
+              Always compare before you buy. Never overspend!
+            </Text>
           </View>
-          <View style={styles.weatherRight}>
-            <View style={styles.weatherCityRow}>
-              <Text style={styles.weatherCity}>{weatherLocation}</Text>
-              <View style={styles.locationBadge}>
-                <Ionicons 
-                  name={locationSource === 'gps' ? 'navigate' : locationSource === 'home' ? 'home' : 'location'} 
-                  size={10} 
-                  color="#94A3B8" 
-                />
+          
+          <Text style={styles.smartSavingsAdvice}>
+            💡 In the UK, comparison is key! Prices vary hugely between providers. Taking 5 minutes to compare can save you hundreds of pounds.
+          </Text>
+
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.compareScroll}>
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.uswitch.com/mobiles/sim-only-deals/')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
+                <Ionicons name="phone-portrait" size={20} color="#3B82F6" />
               </View>
-            </View>
-            <Text style={styles.weatherDetails}>Humidity: {weather?.humidity || '--'}%</Text>
-            <View style={styles.weatherLinkContainer}>
-              <Text style={styles.weatherLink}>Met Office</Text>
-              <Ionicons name="open-outline" size={12} color="#3B82F6" />
-            </View>
+              <Text style={styles.compareTitle}>SIM Deals</Text>
+              <Text style={styles.compareDesc}>Save up to £200/yr</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.comparethemarket.com/broadband/')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(139, 92, 246, 0.15)' }]}>
+                <Ionicons name="wifi" size={20} color="#8B5CF6" />
+              </View>
+              <Text style={styles.compareTitle}>Broadband</Text>
+              <Text style={styles.compareDesc}>Find best speed & price</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.monito.com')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                <Ionicons name="swap-horizontal" size={20} color="#10B981" />
+              </View>
+              <Text style={styles.compareTitle}>Remittance</Text>
+              <Text style={styles.compareDesc}>Best exchange rates</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.comparethemarket.com/energy/')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]}>
+                <Ionicons name="flash" size={20} color="#F59E0B" />
+              </View>
+              <Text style={styles.compareTitle}>Energy Bills</Text>
+              <Text style={styles.compareDesc}>Gas & electricity</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.moneysupermarket.com/current-accounts/')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(236, 72, 153, 0.15)' }]}>
+                <Ionicons name="card" size={20} color="#EC4899" />
+              </View>
+              <Text style={styles.compareTitle}>Bank Accounts</Text>
+              <Text style={styles.compareDesc}>Cashback & perks</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.skyscanner.net')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(6, 182, 212, 0.15)' }]}>
+                <Ionicons name="airplane" size={20} color="#06B6D4" />
+              </View>
+              <Text style={styles.compareTitle}>Flights</Text>
+              <Text style={styles.compareDesc}>Cheapest fares</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.comparethemarket.com/car-insurance/')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
+                <Ionicons name="car" size={20} color="#EF4444" />
+              </View>
+              <Text style={styles.compareTitle}>Car Insurance</Text>
+              <Text style={styles.compareDesc}>Save £100s</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.trainline.com')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(99, 102, 241, 0.15)' }]}>
+                <Ionicons name="train" size={20} color="#6366F1" />
+              </View>
+              <Text style={styles.compareTitle}>Train Tickets</Text>
+              <Text style={styles.compareDesc}>Split ticketing</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              style={styles.compareCard}
+              onPress={() => Linking.openURL('https://www.comparethemarket.com/home-insurance/')}
+            >
+              <View style={[styles.compareIcon, { backgroundColor: 'rgba(20, 184, 166, 0.15)' }]}>
+                <Ionicons name="home" size={20} color="#14B8A6" />
+              </View>
+              <Text style={styles.compareTitle}>Home Insurance</Text>
+              <Text style={styles.compareDesc}>Contents & buildings</Text>
+            </TouchableOpacity>
+          </ScrollView>
+
+          <View style={styles.savingsTip}>
+            <Ionicons name="information-circle" size={16} color="#94A3B8" />
+            <Text style={styles.savingsTipText}>
+              Pro tip: Set calendar reminders before contracts end to compare & switch!
+            </Text>
           </View>
-        </TouchableOpacity>
+        </View>
 
         {/* My Area Section */}
         <View style={styles.myAreaSection}>
