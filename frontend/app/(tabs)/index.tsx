@@ -873,28 +873,31 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#94A3B8',
   },
-  // Smart Savings Hub
+  // Smart Savings Hub - Simplified
   smartSavingsSection: {
     marginHorizontal: 20,
     marginBottom: 20,
   },
   smartSavingsHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 12,
   },
   smartSavingsTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 4,
   },
   smartSavingsTitle: {
     fontSize: 20,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
-  smartSavingsSubtitle: {
-    fontSize: 13,
-    color: '#94A3B8',
+  viewAllLink: {
+    fontSize: 14,
+    color: '#3B82F6',
+    fontWeight: '500',
   },
   smartSavingsAdvice: {
     backgroundColor: 'rgba(252, 211, 77, 0.1)',
@@ -913,153 +916,65 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#FCD34D',
   },
-  // Featured Sections
-  featuredSection: {
-    marginBottom: 20,
-    position: 'relative',
-  },
-  featuredBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(252, 211, 77, 0.2)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 6,
-    gap: 4,
-    marginBottom: 8,
-  },
-  featuredBadgeText: {
-    fontSize: 10,
-    fontWeight: 'bold',
-    color: '#FCD34D',
-    letterSpacing: 0.5,
-  },
-  sectionLabel: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
-    marginBottom: 4,
-  },
-  sectionDesc: {
-    fontSize: 12,
-    color: '#94A3B8',
-    marginBottom: 12,
-  },
-  // Bank/Service Cards
-  bankScroll: {
+  // Featured Cards Scroll
+  featuredScroll: {
     marginHorizontal: -4,
+    marginBottom: 14,
   },
-  bankCard: {
+  featuredCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 12,
+    borderRadius: 14,
     padding: 14,
-    marginHorizontal: 4,
-    width: 110,
+    marginHorizontal: 5,
+    width: 130,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
   },
-  bankCardFeatured: {
-    borderColor: 'rgba(59, 130, 246, 0.3)',
-    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+  featuredIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
   },
-  bankName: {
-    fontSize: 14,
+  featuredTitle: {
+    fontSize: 13,
     fontWeight: '600',
     color: '#FFFFFF',
     marginBottom: 4,
   },
-  bankDesc: {
+  featuredDesc: {
     fontSize: 11,
     color: '#94A3B8',
   },
-  bankBadge: {
+  featuredBadge: {
     backgroundColor: '#3B82F6',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
     alignSelf: 'flex-start',
     marginTop: 8,
   },
-  bankBadgeText: {
+  featuredBadgeText: {
     fontSize: 9,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
-  // Compare Sections
-  compareSection: {
-    marginBottom: 20,
-  },
-  compareRow: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  compareButton: {
-    flex: 1,
+  // View All Button
+  viewAllButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 10,
+    backgroundColor: '#3B82F6',
+    borderRadius: 12,
     paddingVertical: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
-  compareButtonText: {
-    fontSize: 13,
-    fontWeight: '500',
-    color: '#FFFFFF',
-  },
-  // Grid Cards
-  compareGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  gridCard: {
-    width: '48%',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 12,
-    padding: 14,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-  },
-  gridCardTitle: {
-    fontSize: 13,
+  viewAllButtonText: {
+    fontSize: 14,
     fontWeight: '600',
     color: '#FFFFFF',
-    marginTop: 8,
-    marginBottom: 2,
-  },
-  gridCardDesc: {
-    fontSize: 11,
-    color: '#94A3B8',
-  },
-  // Pro Tips
-  savingsTip: {
-    flexDirection: 'row',
-    gap: 10,
-    backgroundColor: 'rgba(252, 211, 77, 0.08)',
-    padding: 14,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(252, 211, 77, 0.15)',
-  },
-  savingsTipContent: {
-    flex: 1,
-  },
-  savingsTipTitle: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#FCD34D',
-    marginBottom: 6,
-  },
-  savingsTipText: {
-    fontSize: 12,
-    color: '#CBD5E1',
-    lineHeight: 18,
   },
   weatherCard: {
     marginHorizontal: 20,
