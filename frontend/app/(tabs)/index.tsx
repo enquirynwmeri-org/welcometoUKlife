@@ -1054,7 +1054,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#94A3B8',
   },
-  // Smart Savings Section
+  // Smart Savings Hub
   smartSavingsSection: {
     marginHorizontal: 20,
     marginBottom: 20,
@@ -1069,7 +1069,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   smartSavingsTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
@@ -1078,61 +1078,169 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
   },
   smartSavingsAdvice: {
-    fontSize: 14,
-    color: '#E2E8F0',
     backgroundColor: 'rgba(252, 211, 77, 0.1)',
     padding: 12,
     borderRadius: 10,
-    marginBottom: 14,
-    lineHeight: 20,
+    marginBottom: 16,
     borderLeftWidth: 3,
     borderLeftColor: '#FCD34D',
   },
-  compareScroll: {
+  adviceText: {
+    fontSize: 14,
+    color: '#E2E8F0',
+    lineHeight: 20,
+  },
+  adviceBold: {
+    fontWeight: 'bold',
+    color: '#FCD34D',
+  },
+  // Featured Sections
+  featuredSection: {
+    marginBottom: 20,
+    position: 'relative',
+  },
+  featuredBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(252, 211, 77, 0.2)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    gap: 4,
+    marginBottom: 8,
+  },
+  featuredBadgeText: {
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: '#FCD34D',
+    letterSpacing: 0.5,
+  },
+  sectionLabel: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  sectionDesc: {
+    fontSize: 12,
+    color: '#94A3B8',
     marginBottom: 12,
   },
-  compareCard: {
+  // Bank/Service Cards
+  bankScroll: {
+    marginHorizontal: -4,
+  },
+  bankCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
     borderRadius: 12,
     padding: 14,
-    marginRight: 10,
+    marginHorizontal: 4,
     width: 110,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  bankCardFeatured: {
+    borderColor: 'rgba(59, 130, 246, 0.3)',
+    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+  },
+  bankName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  bankDesc: {
+    fontSize: 11,
+    color: '#94A3B8',
+  },
+  bankBadge: {
+    backgroundColor: '#3B82F6',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    alignSelf: 'flex-start',
+    marginTop: 8,
+  },
+  bankBadgeText: {
+    fontSize: 9,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  // Compare Sections
+  compareSection: {
+    marginBottom: 20,
+  },
+  compareRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  compareButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 10,
+    paddingVertical: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  compareButtonText: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#FFFFFF',
+  },
+  // Grid Cards
+  compareGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  gridCard: {
+    width: '48%',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 12,
+    padding: 14,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
   },
-  compareIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  compareTitle: {
-    fontSize: 12,
+  gridCardTitle: {
+    fontSize: 13,
     fontWeight: '600',
     color: '#FFFFFF',
+    marginTop: 8,
     marginBottom: 2,
-    textAlign: 'center',
   },
-  compareDesc: {
-    fontSize: 10,
-    color: '#94A3B8',
-    textAlign: 'center',
-  },
-  savingsTip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(148, 163, 184, 0.1)',
-    padding: 10,
-    borderRadius: 8,
-  },
-  savingsTipText: {
+  gridCardDesc: {
     fontSize: 11,
     color: '#94A3B8',
+  },
+  // Pro Tips
+  savingsTip: {
+    flexDirection: 'row',
+    gap: 10,
+    backgroundColor: 'rgba(252, 211, 77, 0.08)',
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(252, 211, 77, 0.15)',
+  },
+  savingsTipContent: {
     flex: 1,
+  },
+  savingsTipTitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#FCD34D',
+    marginBottom: 6,
+  },
+  savingsTipText: {
+    fontSize: 12,
+    color: '#CBD5E1',
+    lineHeight: 18,
   },
   weatherCard: {
     marginHorizontal: 20,
