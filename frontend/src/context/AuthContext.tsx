@@ -2,7 +2,8 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 
-const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+// Use empty string for API_URL - the proxy will handle routing /api/* requests to the backend
+const API_URL = '';
 
 interface User {
   id: string;
