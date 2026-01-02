@@ -710,4 +710,64 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     lineHeight: 18,
   },
+  // Travel Card Styles
+  travelCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  travelCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  travelCardTitleContainer: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  travelCardTitle: {
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  travelCardPartner: {
+    fontSize: 12,
+    color: '#06B6D4',
+    marginTop: 2,
+  },
+  travelCardDesc: {
+    fontSize: 13,
+    color: '#CBD5E1',
+    lineHeight: 20,
+  },
+  benefitsBox: {
+    marginTop: 12,
+    backgroundColor: 'rgba(16, 185, 129, 0.08)',
+    borderRadius: 10,
+    padding: 12,
+    borderLeftWidth: 3,
+    borderLeftColor: '#10B981',
+  },
+  benefitsTitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#10B981',
+    marginBottom: 6,
+  },
+  howToTitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#3B82F6',
+    marginTop: 10,
+    marginBottom: 6,
+  },
+  benefitItem: {
+    fontSize: 12,
+    color: '#CBD5E1',
+    lineHeight: 20,
+    marginLeft: 4,
+  },
 });
