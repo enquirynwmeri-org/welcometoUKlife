@@ -205,40 +205,127 @@ export default function DealsScreen() {
           </View>
         </View>
 
-        {/* TRAVEL & HOTELS */}
+        {/* TRAVEL & TRANSPORT - Trip.com */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="airplane" size={22} color="#06B6D4" />
-            <Text style={styles.sectionTitle}>Flights & Hotels</Text>
+            <Text style={styles.sectionTitle}>Travel & Transport</Text>
           </View>
-          <Text style={styles.sectionDesc}>Always compare before booking</Text>
+          <Text style={styles.sectionDesc}>Book everything in one place with Trip.com</Text>
           
-          <View style={styles.cardRow}>
-            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://www.skyscanner.net')}>
-              <Text style={styles.cardTitle}>Skyscanner</Text>
-              <Text style={styles.cardDesc}>Compare flights</Text>
-              <View style={[styles.badge, {backgroundColor: '#06B6D4'}]}><Text style={styles.badgeText}>Flights</Text></View>
-            </TouchableOpacity>
-            <TouchableOpacity style={[styles.card, styles.cardFeatured]} onPress={() => openLink('https://www.trip.com/t/A6FN5azauS2')}>
-              <Text style={styles.cardTitle}>Trip.com</Text>
-              <Text style={styles.cardDesc}>Hotels & flights</Text>
-              <View style={[styles.badge, {backgroundColor: '#EC4899'}]}><Text style={styles.badgeText}>Hotels</Text></View>
-            </TouchableOpacity>
-          </View>
-          <View style={styles.cardRow}>
-            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.travelodge.co.uk')}>
-              <Text style={styles.cardTitle}>Travelodge</Text>
-              <Text style={styles.cardDesc}>Budget hotels</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.premierinn.com')}>
-              <Text style={styles.cardTitle}>Premier Inn</Text>
-              <Text style={styles.cardDesc}>Quality budget</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.card} onPress={() => openLink('https://www.hotels.com')}>
-              <Text style={styles.cardTitle}>Hotels.com</Text>
-              <Text style={styles.cardDesc}>Rewards program</Text>
-            </TouchableOpacity>
-          </View>
+          {/* Flights */}
+          <TouchableOpacity style={styles.travelCard} onPress={() => openLink('https://www.trip.com/t/cUKDGIkDwS2')}>
+            <View style={styles.travelCardHeader}>
+              <Ionicons name="airplane" size={28} color="#06B6D4" />
+              <View style={styles.travelCardTitleContainer}>
+                <Text style={styles.travelCardTitle}>✈️ Flights</Text>
+                <Text style={styles.travelCardPartner}>via Trip.com</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </View>
+            <Text style={styles.travelCardDesc}>Compare & book cheap flights worldwide. Best price guarantee on international & domestic flights.</Text>
+          </TouchableOpacity>
+
+          {/* Trains */}
+          <TouchableOpacity style={styles.travelCard} onPress={() => openLink('https://www.trip.com/t/0RbUqUeDwS2')}>
+            <View style={styles.travelCardHeader}>
+              <Ionicons name="train" size={28} color="#10B981" />
+              <View style={styles.travelCardTitleContainer}>
+                <Text style={styles.travelCardTitle}>🚆 Train Tickets</Text>
+                <Text style={styles.travelCardPartner}>via Trip.com</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </View>
+            <Text style={styles.travelCardDesc}>Book UK & European train tickets. Easy booking, e-tickets, and great deals on rail travel.</Text>
+          </TouchableOpacity>
+
+          {/* Car Hire */}
+          <TouchableOpacity style={styles.travelCard} onPress={() => openLink('https://www.trip.com/t/9J4d7DsDwS2')}>
+            <View style={styles.travelCardHeader}>
+              <Ionicons name="car-sport" size={28} color="#F59E0B" />
+              <View style={styles.travelCardTitleContainer}>
+                <Text style={styles.travelCardTitle}>🚗 Self-Drive Car Hire</Text>
+                <Text style={styles.travelCardPartner}>via Trip.com</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </View>
+            <Text style={styles.travelCardDesc}>Rent a car and explore at your own pace!</Text>
+            <View style={styles.benefitsBox}>
+              <Text style={styles.benefitsTitle}>Benefits:</Text>
+              <Text style={styles.benefitItem}>• Freedom to explore remote areas & countryside</Text>
+              <Text style={styles.benefitItem}>• Cost-effective for groups & families</Text>
+              <Text style={styles.benefitItem}>• No waiting for public transport</Text>
+              <Text style={styles.benefitItem}>• Door-to-door convenience</Text>
+              <Text style={styles.howToTitle}>How to book:</Text>
+              <Text style={styles.benefitItem}>1. Enter pickup location & dates</Text>
+              <Text style={styles.benefitItem}>2. Compare cars & prices</Text>
+              <Text style={styles.benefitItem}>3. Book online, collect at location</Text>
+              <Text style={styles.benefitItem}>4. Show ID + driving licence at pickup</Text>
+            </View>
+          </TouchableOpacity>
+
+          {/* Airport Transfer */}
+          <TouchableOpacity style={styles.travelCard} onPress={() => openLink('https://www.trip.com/t/k1ZIf0yDwS2')}>
+            <View style={styles.travelCardHeader}>
+              <Ionicons name="car" size={28} color="#8B5CF6" />
+              <View style={styles.travelCardTitleContainer}>
+                <Text style={styles.travelCardTitle}>🚐 Airport Transfers</Text>
+                <Text style={styles.travelCardPartner}>via Trip.com</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </View>
+            <Text style={styles.travelCardDesc}>Pre-book your airport pickup for stress-free travel!</Text>
+            <View style={styles.benefitsBox}>
+              <Text style={styles.benefitsTitle}>Benefits:</Text>
+              <Text style={styles.benefitItem}>• Driver waiting for you at arrivals</Text>
+              <Text style={styles.benefitItem}>• Fixed price - no meter surprises</Text>
+              <Text style={styles.benefitItem}>• Flight tracking - driver adjusts to delays</Text>
+              <Text style={styles.benefitItem}>• Comfortable, clean vehicles</Text>
+              <Text style={styles.howToTitle}>How to book:</Text>
+              <Text style={styles.benefitItem}>1. Enter airport & destination address</Text>
+              <Text style={styles.benefitItem}>2. Select vehicle type (sedan/MPV/van)</Text>
+              <Text style={styles.benefitItem}>3. Add flight number for tracking</Text>
+              <Text style={styles.benefitItem}>4. Pay online, meet driver at arrivals</Text>
+            </View>
+          </TouchableOpacity>
+
+          {/* Tourist Attractions */}
+          <TouchableOpacity style={styles.travelCard} onPress={() => openLink('https://www.trip.com/t/8IK9FR1EwS2')}>
+            <View style={styles.travelCardHeader}>
+              <Ionicons name="ticket" size={28} color="#EC4899" />
+              <View style={styles.travelCardTitleContainer}>
+                <Text style={styles.travelCardTitle}>🎡 Tourist Attractions</Text>
+                <Text style={styles.travelCardPartner}>via Trip.com</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </View>
+            <Text style={styles.travelCardDesc}>Skip the queue with pre-booked attraction tickets!</Text>
+            <View style={styles.benefitsBox}>
+              <Text style={styles.benefitsTitle}>Benefits:</Text>
+              <Text style={styles.benefitItem}>• Skip-the-line entry at popular spots</Text>
+              <Text style={styles.benefitItem}>• Often cheaper than on-the-day prices</Text>
+              <Text style={styles.benefitItem}>• Mobile tickets - no printing needed</Text>
+              <Text style={styles.benefitItem}>• Bundle deals for multiple attractions</Text>
+              <Text style={styles.howToTitle}>How to book:</Text>
+              <Text style={styles.benefitItem}>1. Search for attraction by city</Text>
+              <Text style={styles.benefitItem}>2. Choose date & ticket type</Text>
+              <Text style={styles.benefitItem}>3. Book online, receive e-ticket</Text>
+              <Text style={styles.benefitItem}>4. Show QR code at entrance</Text>
+            </View>
+          </TouchableOpacity>
+
+          {/* Hotels */}
+          <TouchableOpacity style={styles.travelCard} onPress={() => openLink('https://www.trip.com/t/A6FN5azauS2')}>
+            <View style={styles.travelCardHeader}>
+              <Ionicons name="bed" size={28} color="#3B82F6" />
+              <View style={styles.travelCardTitleContainer}>
+                <Text style={styles.travelCardTitle}>🏨 Hotels</Text>
+                <Text style={styles.travelCardPartner}>via Trip.com</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#64748B" />
+            </View>
+            <Text style={styles.travelCardDesc}>Compare hotels worldwide. Best price guarantee, free cancellation on most bookings.</Text>
+          </TouchableOpacity>
         </View>
 
         {/* MOBILE & SIM */}
