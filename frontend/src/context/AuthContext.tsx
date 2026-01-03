@@ -76,26 +76,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const login = async (email: string, password: string) => {
-    const response = await axios.post(`${API_URL}/api/auth/login`, {
-      email,
-      password,
-    });
-    const { access_token, user: userData } = response.data;
-    await AsyncStorage.setItem('auth_token', access_token);
-    setToken(access_token);
-    setUser(userData);
+    console.log('Attempting login to:', `${API_URL}/api/auth/login`);
+    try {
+      const response = await axios.post(`${API_URL}/api/auth/login`, {
+        email,
+        password,
+      });
+      console.log('Login successful');
+      const { access_token, user: userData } = response.data;
+      await AsyncStorage.setItem('auth_token', access_token);
+      setToken(access_token);
+      setUser(userData);
+    } catch (error: any) {
+      console.error('Login error:', error.message);
+      console.error('Login error response:', error.response?.data);
+      throw error;
+    }
   };
 
   const register = async (email: string, password: string, name: string) => {
-    const response = await axios.post(`${API_URL}/api/auth/register`, {
-      email,
-      password,
-      name,
-    });
-    const { access_token, user: userData } = response.data;
-    await AsyncStorage.setItem('auth_token', access_token);
-    setToken(access_token);
-    setUser(userData);
+    console.log('Attempting register to:', `${API_URL}/api/auth/register`);
+    try {
+      const response = await axios.post(`${API_URL}/api/auth/register`, {
+        email,
+        password,
+        name,
+      });
+      console.log('Registration successful');
+      const { access_token, user: userData } = response.data;
+      await AsyncStorage.setItem('auth_token', access_token);
+      setToken(access_token);
+      setUser(userData);
+    } catch (error: any) {
+      console.error('Register error:', error.message);
+      console.error('Register error response:', error.response?.data);
+      throw error;
+    }
   };
 
   const googleLogin = async (idToken: string, email: string, name: string, picture?: string) => {
