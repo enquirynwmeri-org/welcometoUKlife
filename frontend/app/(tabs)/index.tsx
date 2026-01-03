@@ -284,96 +284,126 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          {/* Quick Featured Cards */}
+          {/* Quick Featured Cards - Trip.com Travel Deals */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.featuredScroll}>
-            {/* Open Bank Account */}
+            {/* Flights - Trip.com */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(6, 182, 212, 0.3)' }]}
+              onPress={() => Linking.openURL('https://www.trip.com/t/cUKDGIkDwS2')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(6, 182, 212, 0.15)' }]}>
+                <Ionicons name="airplane" size={22} color="#06B6D4" />
+              </View>
+              <Text style={styles.featuredTitle}>✈️ Cheap Flights</Text>
+              <Text style={styles.featuredDesc}>Trip.com</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#06B6D4' }]}>
+                <Text style={styles.featuredBadgeText}>COMPARE</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Train Tickets - Trip.com */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(16, 185, 129, 0.3)' }]}
+              onPress={() => Linking.openURL('https://www.trip.com/t/0RbUqUeDwS2')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                <Ionicons name="train" size={22} color="#10B981" />
+              </View>
+              <Text style={styles.featuredTitle}>🚆 Train Tickets</Text>
+              <Text style={styles.featuredDesc}>Trip.com</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#10B981' }]}>
+                <Text style={styles.featuredBadgeText}>BOOK NOW</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Car Hire - Trip.com */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(245, 158, 11, 0.3)' }]}
+              onPress={() => Linking.openURL('https://www.trip.com/t/9J4d7DsDwS2')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]}>
+                <Ionicons name="car-sport" size={22} color="#F59E0B" />
+              </View>
+              <Text style={styles.featuredTitle}>🚗 Car Hire</Text>
+              <Text style={styles.featuredDesc}>Trip.com</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#F59E0B' }]}>
+                <Text style={styles.featuredBadgeText}>SELF-DRIVE</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Airport Transfer - Trip.com */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(139, 92, 246, 0.3)' }]}
+              onPress={() => Linking.openURL('https://www.trip.com/t/k1ZIf0yDwS2')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(139, 92, 246, 0.15)' }]}>
+                <Ionicons name="car" size={22} color="#8B5CF6" />
+              </View>
+              <Text style={styles.featuredTitle}>🚐 Airport Transfer</Text>
+              <Text style={styles.featuredDesc}>Trip.com</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#8B5CF6' }]}>
+                <Text style={styles.featuredBadgeText}>FIXED PRICE</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Tourist Attractions - Trip.com */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(236, 72, 153, 0.3)' }]}
+              onPress={() => Linking.openURL('https://www.trip.com/t/8IK9FR1EwS2')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(236, 72, 153, 0.15)' }]}>
+                <Ionicons name="ticket" size={22} color="#EC4899" />
+              </View>
+              <Text style={styles.featuredTitle}>🎡 Attractions</Text>
+              <Text style={styles.featuredDesc}>Trip.com</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#EC4899' }]}>
+                <Text style={styles.featuredBadgeText}>SKIP QUEUE</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Hotels - Trip.com */}
             <TouchableOpacity 
               style={[styles.featuredCard, { borderColor: 'rgba(59, 130, 246, 0.3)' }]}
-              onPress={() => Linking.openURL('https://wise.com')}
+              onPress={() => Linking.openURL('https://www.trip.com/t/A6FN5azauS2')}
             >
               <View style={[styles.featuredIcon, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
-                <Ionicons name="wallet" size={22} color="#3B82F6" />
+                <Ionicons name="bed" size={22} color="#3B82F6" />
+              </View>
+              <Text style={styles.featuredTitle}>🏨 Hotels</Text>
+              <Text style={styles.featuredDesc}>Trip.com</Text>
+              <View style={styles.featuredBadge}>
+                <Text style={styles.featuredBadgeText}>BEST PRICE</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Open Bank Account */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(99, 102, 241, 0.3)' }]}
+              onPress={() => Linking.openURL('https://wise.com')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(99, 102, 241, 0.15)' }]}>
+                <Ionicons name="wallet" size={22} color="#6366F1" />
               </View>
               <Text style={styles.featuredTitle}>Open Free Bank</Text>
               <Text style={styles.featuredDesc}>Wise, HSBC, Lloyds</Text>
-              <View style={styles.featuredBadge}>
+              <View style={[styles.featuredBadge, { backgroundColor: '#6366F1' }]}>
                 <Text style={styles.featuredBadgeText}>FREE</Text>
               </View>
             </TouchableOpacity>
 
             {/* Send Money */}
             <TouchableOpacity 
-              style={[styles.featuredCard, { borderColor: 'rgba(16, 185, 129, 0.3)' }]}
+              style={[styles.featuredCard, { borderColor: 'rgba(239, 68, 68, 0.3)' }]}
               onPress={() => Linking.openURL('https://www.monito.com')}
             >
-              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
-                <Ionicons name="swap-horizontal" size={22} color="#10B981" />
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
+                <Ionicons name="swap-horizontal" size={22} color="#EF4444" />
               </View>
               <Text style={styles.featuredTitle}>Send Money Home</Text>
               <Text style={styles.featuredDesc}>Compare best rates</Text>
-              <View style={[styles.featuredBadge, { backgroundColor: '#10B981' }]}>
+              <View style={[styles.featuredBadge, { backgroundColor: '#EF4444' }]}>
                 <Text style={styles.featuredBadgeText}>SAVE £50+</Text>
               </View>
-            </TouchableOpacity>
-
-            {/* Book Transport */}
-            <TouchableOpacity 
-              style={[styles.featuredCard, { borderColor: 'rgba(139, 92, 246, 0.3)' }]}
-              onPress={() => Linking.openURL('https://www.uber.com/gb/en/')}
-            >
-              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(139, 92, 246, 0.15)' }]}>
-                <Ionicons name="car" size={22} color="#8B5CF6" />
-              </View>
-              <Text style={styles.featuredTitle}>Book Taxi</Text>
-              <Text style={styles.featuredDesc}>Uber, Bolt, FREE NOW</Text>
-            </TouchableOpacity>
-
-            {/* Train Tickets */}
-            <TouchableOpacity 
-              style={[styles.featuredCard, { borderColor: 'rgba(99, 102, 241, 0.3)' }]}
-              onPress={() => Linking.openURL('https://www.trainline.com')}
-            >
-              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(99, 102, 241, 0.15)' }]}>
-                <Ionicons name="train" size={22} color="#6366F1" />
-              </View>
-              <Text style={styles.featuredTitle}>Train Tickets</Text>
-              <Text style={styles.featuredDesc}>Split tickets save 50%</Text>
-            </TouchableOpacity>
-
-            {/* Hotels */}
-            <TouchableOpacity 
-              style={[styles.featuredCard, { borderColor: 'rgba(236, 72, 153, 0.3)' }]}
-              onPress={() => Linking.openURL('https://www.trip.com/t/A6FN5azauS2')}
-            >
-              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(236, 72, 153, 0.15)' }]}>
-                <Ionicons name="bed" size={22} color="#EC4899" />
-              </View>
-              <Text style={styles.featuredTitle}>Book Hotels</Text>
-              <Text style={styles.featuredDesc}>Trip.com deals</Text>
-            </TouchableOpacity>
-
-            {/* Flights */}
-            <TouchableOpacity 
-              style={[styles.featuredCard, { borderColor: 'rgba(6, 182, 212, 0.3)' }]}
-              onPress={() => Linking.openURL('https://www.skyscanner.net')}
-            >
-              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(6, 182, 212, 0.15)' }]}>
-                <Ionicons name="airplane" size={22} color="#06B6D4" />
-              </View>
-              <Text style={styles.featuredTitle}>Cheap Flights</Text>
-              <Text style={styles.featuredDesc}>Skyscanner</Text>
-            </TouchableOpacity>
-
-            {/* SIM Deals */}
-            <TouchableOpacity 
-              style={[styles.featuredCard, { borderColor: 'rgba(245, 158, 11, 0.3)' }]}
-              onPress={() => Linking.openURL('https://www.gocompare.com/mobile-phone/sim-only-deals/')}
-            >
-              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]}>
-                <Ionicons name="phone-portrait" size={22} color="#F59E0B" />
-              </View>
-              <Text style={styles.featuredTitle}>SIM Deals</Text>
-              <Text style={styles.featuredDesc}>Compare & save</Text>
             </TouchableOpacity>
           </ScrollView>
 
