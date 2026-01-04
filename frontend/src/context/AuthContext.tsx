@@ -2,15 +2,18 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 
-// For web, use relative URL (proxy handles routing)
-// For mobile (Expo Go), use the full backend URL
+// Get the API URL based on platform
 const getApiUrl = () => {
   if (Platform.OS === 'web') {
     return ''; // Web uses proxy
   }
-  // Mobile uses the preview URL directly
-  return 'https://dev-19668629-8f51-48b5-80d9-e3af5ecedbd0.preview.emergentagent.com';
+  // For mobile, use the environment variable or fallback
+  const backendUrl = Constants.expoConfig?.extra?.backendUrl || 
+                     process.env.EXPO_PUBLIC_BACKEND_URL || 
+                     '';
+  return backendUrl;
 };
 
 const API_URL = getApiUrl();
