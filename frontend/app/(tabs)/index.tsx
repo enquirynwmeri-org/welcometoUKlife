@@ -376,17 +376,47 @@ export default function HomeScreen() {
               </View>
             </TouchableOpacity>
 
-            {/* Open Bank Account */}
+            {/* SIM Deals - Uswitch */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(16, 185, 129, 0.3)' }]}
+              onPress={() => Linking.openURL('https://www.uswitch.com/mobiles/compare/sim_only_deals/')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                <Ionicons name="card" size={22} color="#10B981" />
+              </View>
+              <Text style={styles.featuredTitle}>📱 SIM Deals</Text>
+              <Text style={styles.featuredDesc}>Uswitch Compare</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#10B981' }]}>
+                <Text style={styles.featuredBadgeText}>COMPARE</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Mobile Phones - Uswitch */}
             <TouchableOpacity 
               style={[styles.featuredCard, { borderColor: 'rgba(99, 102, 241, 0.3)' }]}
-              onPress={() => Linking.openURL('https://wise.com')}
+              onPress={() => Linking.openURL('https://www.uswitch.com/mobiles/')}
             >
               <View style={[styles.featuredIcon, { backgroundColor: 'rgba(99, 102, 241, 0.15)' }]}>
-                <Ionicons name="wallet" size={22} color="#6366F1" />
+                <Ionicons name="phone-portrait" size={22} color="#6366F1" />
+              </View>
+              <Text style={styles.featuredTitle}>📲 Mobile Phones</Text>
+              <Text style={styles.featuredDesc}>Uswitch Compare</Text>
+              <View style={[styles.featuredBadge, { backgroundColor: '#6366F1' }]}>
+                <Text style={styles.featuredBadgeText}>DEALS</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Open Bank Account */}
+            <TouchableOpacity 
+              style={[styles.featuredCard, { borderColor: 'rgba(59, 130, 246, 0.3)' }]}
+              onPress={() => Linking.openURL('https://wise.com')}
+            >
+              <View style={[styles.featuredIcon, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
+                <Ionicons name="wallet" size={22} color="#3B82F6" />
               </View>
               <Text style={styles.featuredTitle}>Open Free Bank</Text>
               <Text style={styles.featuredDesc}>Wise, HSBC, Lloyds</Text>
-              <View style={[styles.featuredBadge, { backgroundColor: '#6366F1' }]}>
+              <View style={[styles.featuredBadge, { backgroundColor: '#3B82F6' }]}>
                 <Text style={styles.featuredBadgeText}>FREE</Text>
               </View>
             </TouchableOpacity>
