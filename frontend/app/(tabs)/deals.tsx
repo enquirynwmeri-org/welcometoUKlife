@@ -337,7 +337,7 @@ export default function DealsScreen() {
           <Text style={styles.sectionDesc}>Compare before you commit</Text>
           
           <View style={styles.buttonRow}>
-            <TouchableOpacity style={styles.actionButton} onPress={() => openLink('https://www.gocompare.com/mobile-phone/sim-only-deals/')}>
+            <TouchableOpacity style={styles.actionButton} onPress={() => openLink('https://www.uswitch.com/mobiles/compare/sim_only_deals/')}>
               <Ionicons name="card-outline" size={20} color="#3B82F6" />
               <Text style={styles.actionButtonText}>Compare SIM Only</Text>
             </TouchableOpacity>
