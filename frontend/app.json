@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Welcome to Life in UK",
-    "slug": "welcome-to-life-uk",
+    "name": "Welcome to UK Life",
+    "slug": "welcome-to-uk-life",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "welcometolifeuk",
+    "scheme": "welcometouklife",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.lifeinuk.welcome"
+      "bundleIdentifier": "uk.co.welcometouklife.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "backgroundColor": "#0a1628"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.lifeinuk.welcome"
+      "package": "uk.co.welcometouklife.app"
     },
     "web": {
       "bundler": "metro",
@@ -42,7 +42,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "your-project-id"
+        "projectId": "welcome-to-uk-life"
       }
     }
   }
