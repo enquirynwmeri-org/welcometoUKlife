@@ -4,7 +4,7 @@ import axios from 'axios';
 import { Platform } from 'react-native';
 
 // Production backend URL - your deployed Emergent app
-const API_URL = 'https://welcometolife.uk';
+const API_URL = 'https://welcometouklife.co.uk';
 
 interface User {
   id: string;
