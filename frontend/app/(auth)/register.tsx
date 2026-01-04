@@ -74,7 +74,7 @@ export default function RegisterScreen() {
               </View>
             </View>
             <Text style={styles.welcomeText}>Join</Text>
-            <Text style={styles.title}>Life in UK.</Text>
+            <Text style={styles.title}>UK Life.</Text>
             <Text style={styles.subtitle}>Create your free account and start your UK journey</Text>
           </View>
 
