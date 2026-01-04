@@ -2,21 +2,9 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import { Platform } from 'react-native';
-import Constants from 'expo-constants';
 
-// Get the API URL based on platform
-const getApiUrl = () => {
-  if (Platform.OS === 'web') {
-    return ''; // Web uses proxy
-  }
-  // For mobile, use the environment variable or fallback
-  const backendUrl = Constants.expoConfig?.extra?.backendUrl || 
-                     process.env.EXPO_PUBLIC_BACKEND_URL || 
-                     '';
-  return backendUrl;
-};
-
-const API_URL = getApiUrl();
+// Production backend URL - your deployed Emergent app
+const API_URL = 'https://welcometolife.uk';
 
 interface User {
   id: string;
