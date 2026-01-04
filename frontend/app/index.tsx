@@ -46,7 +46,7 @@ export default function Index() {
           
           {/* Main Title */}
           <Text style={styles.welcomeText}>Welcome to</Text>
-          <Text style={styles.title}>Life in UK.</Text>
+          <Text style={styles.title}>UK Life.</Text>
           
           {/* Tagline */}
           <Text style={styles.tagline}>
